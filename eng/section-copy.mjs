@@ -1,16 +1,23 @@
 // SKILL.md repeats a guidance section of the Producer agent. An agent that coordinates from the skill
 // alone reads only SKILL.md, and a plugin cannot share one file between an agent and a skill.
-// This check keeps the two copies identical. It fails closed: each file has one exact heading line
-// outside code blocks, no other line names the section, and the section contains only a bullet list.
-// Thus no Markdown form, for example a code fence or a heading in another form, can hide a difference.
+// This check keeps the two copies identical. It fails closed: the files contain no HTML, each file has
+// one exact heading line outside code blocks, no other line names the section, and the section is only a
+// bullet list. Thus a code fence or a heading in another form cannot hide a difference. Like the other
+// checks, it finds mistakes in reviewed changes; it is no defense against deliberate obfuscation, for
+// example look-alike characters.
 
 const BLANK = /^[ \t]*$/;
+const LIST_ITEM = /^- \S/;
 // A list item, or an indented continuation line of a list item.
 const LIST_LINE = /^(?:- \S| {2,}\S)/;
 // A heading of level 1 or 2 ends the section.
 const SECTION_END = /^#{1,2}(?:[ \t]|$)/;
 // A code fence: up to three spaces, then three or more backticks or tildes.
 const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+// Block-quote and list markers before the content of a line.
+const CONTAINER_PREFIX = /^(?:[ \t]*(?:>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t])))*[ \t]*/;
+const ATX_HEADING = /^#{1,6}(?:[ \t]|$)/;
+const SETEXT_UNDERLINE = /^ {0,3}(?:=+|-+)[ \t]*$/;
 
 function opensFence(match) {
   return match !== null && !(match[1][0] === '`' && match[2].includes('`'));
@@ -36,11 +43,21 @@ function fencedLines(lines) {
   });
 }
 
-// A line names the section when its letters spell the section name, for example "### Blockers",
-// "- Blockers:" or "## _Blockers_".
-function namesSection(line, heading) {
+// A line names the section when its letters spell the section name, for example "- Blockers:" or
+// "## _Blockers_", or when it is a heading that contains the name, for example "## [Blockers](#x)".
+function namesSection(line, nextLine, heading) {
   const letters = (text) => text.replace(/[^\p{L}]/gu, '').toLowerCase();
-  return letters(line) === letters(heading);
+  const isHeading = ATX_HEADING.test(line.replace(CONTAINER_PREFIX, ''))
+    || (!BLANK.test(line) && SETEXT_UNDERLINE.test(nextLine ?? ''));
+  return letters(line) === letters(heading)
+    || (isHeading && new RegExp(`(?<!\\p{L})${heading}(?!\\p{L})`, 'iu').test(line));
+}
+
+// HTML blocks and comments can hide a fence or a heading from a line-based check.
+function htmlErrors(label, lines) {
+  return lines.flatMap((line, index) => (line.includes('<!--') || line.replace(CONTAINER_PREFIX, '').startsWith('<')
+    ? [`${label} line ${index + 1} has HTML, which this check cannot read. The file must not contain HTML.`]
+    : []));
 }
 
 function withoutBlankEnds(lines) {
@@ -56,20 +73,28 @@ function withoutBlankEnds(lines) {
 }
 
 function otherNameErrors(label, lines, headingIndex, heading) {
-  return lines.flatMap((line, index) => (index !== headingIndex && namesSection(line, heading)
+  return lines.flatMap((line, index) => (index !== headingIndex && namesSection(line, lines[index + 1], heading)
     ? [`${label} line ${index + 1} also names the "${heading}" section. Keep one heading, exactly "## ${heading}".`]
     : []));
 }
 
 function listErrors(label, body, firstLineNumber, heading) {
-  return body.flatMap((line, index) => (BLANK.test(line) || LIST_LINE.test(line)
+  const first = body.findIndex((line) => !BLANK.test(line));
+  const start = first !== -1 && !LIST_ITEM.test(body[first])
+    ? [`${label} line ${firstLineNumber + first}: the "## ${heading}" section must start with a "- " list item.`]
+    : [];
+  return [...start, ...body.flatMap((line, index) => (BLANK.test(line) || LIST_LINE.test(line)
     ? []
-    : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]));
+    : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]))];
 }
 
 // Returns the errors and the section lines of one file.
 function readSection(label, text, heading) {
   const lines = text.split('\n');
+  const html = htmlErrors(label, lines);
+  if (html.length > 0) {
+    return { errors: html };
+  }
   const fenced = fencedLines(lines);
   const starts = lines.flatMap((line, index) => (line === `## ${heading}` && !fenced[index] ? [index] : []));
   if (starts.length !== 1) {
