@@ -47,6 +47,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 - The validator implements the needed Agent Plugins 1.0 manifest rules without a JSON Schema library. Accepted in #18.
 - The plugin `README.md` is the user README: the marketplace description and the delegation guidance. The root `README.md` serves repository visitors and links to the plugin README. Accepted in #18.
 - The validator reads every Markdown link form in the raw text, code examples included, without a Markdown parser. In plugin Markdown, it also reads URL attributes outside HTML tags. Thus a code example or a sentence that looks like a broken link gives a diagnostic. Rephrase it, or use an existing target or a full URL. Reason: in #18, each code-aware scanner let a link leave the installed plugin. Accepted in #18.
+- `SKILL.md` repeats the `## Blockers` section of the Producer agent. An agent that coordinates from the skill alone reads only `SKILL.md`, and a plugin cannot share one file between an agent and a skill. `eng/section-copy.mjs` requires one exact heading, a plain bullet list and identical lines. Do not report the duplication. Accepted in #25.
 
 ## Recurring findings (check these first)
 
@@ -68,6 +69,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 - Correctness of the package contract and Maintainability of documents and tests dominate. Security matters for secrets and personal data in records. Performance rarely applies.
 - For a change to agent guidance, Security and Safety also covers authorization. Keep three decisions separate: the verification of evidence, the acceptance of equivalent evidence by the owner of the rule, and the authorization of a deployment. A guidance change needs a behavioral check of its scenarios, for example a blind-graded tabletop run.
+- For credentials, keep the use of an existing credential apart from its creation, change or disclosure. An exemption for one kind, for example an authorized read, must not remove the approval for another. See #25.
 
 ## Architecture and drift watch
 
