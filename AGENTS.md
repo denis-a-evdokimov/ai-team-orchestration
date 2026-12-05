@@ -7,7 +7,7 @@ This repository is the source and the distribution of the AI Team Orchestration 
 The following rules are invariants:
 
 - Keep exactly one copy of the plugin content, in the plugin root. Do not add generated copies, generators or export tooling.
-- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/validate.mjs`: `plugin.json`, `README.md`, the three agent files, and the skill with its four references and its `NOTICE`. All are regular UTF-8 files, with no links or hard links. To add or remove a plugin file, update that list in the same change.
+- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/layout.mjs`: `plugin.json`, `README.md`, the three agent files, and the skill with its four references and its `NOTICE`. All are regular UTF-8 files, with no links or hard links. To add or remove a plugin file, update that list in the same change.
 - The skill folder keeps `NOTICE`. It gives the MIT notice of GitHub, Inc. for the material that [github/awesome-copilot#2946](https://github.com/github/awesome-copilot/pull/2946) added to the four references. A skill install copies only the skill folder, so the notice stays there. A copyright line in the root `LICENSE` points to it, and `npm run validate` checks both. Above the permission notice, `LICENSE` has only the title, blank lines and lines that start with `Copyright`. In a test, another line made GitHub report "Other" instead of the MIT License. Material from another source needs its notice in `NOTICE` too. [ADR 0002](./docs/decisions/0002-third-party-notice.md) records this decision.
 - `plugin.json` uses the Agent Plugins 1.0 `$schema` and only Agent Plugins 1.0 fields. The plugin name is `ai-team-orchestration`.
 - The skill folder is `skills/ai-team-orchestration`, and its `SKILL.md` frontmatter name is exactly `ai-team-orchestration`.
@@ -17,7 +17,7 @@ The following rules are invariants:
 - `SKILL.md` and the Producer agent have identical `## Blockers` sections. The Producer needs the text in its own instructions, and an agent that coordinates from the skill alone reads only `SKILL.md`. Change both sections together. `npm run validate` requires that they are identical.
 - Local file links in plugin Markdown point only to files in the plugin root. Installed copies do not contain other repository files. Use full URLs for other targets. This rule also applies to link forms and URL attributes in code examples. Plugin Markdown contains no parent-directory path (`../`) and no root-relative link target, also not in code examples.
 
-`eng/validate.mjs` enforces these invariants.
+`eng/validate.mjs` and the modules that it runs enforce these invariants.
 
 ## File ownership boundaries
 

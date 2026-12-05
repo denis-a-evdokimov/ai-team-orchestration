@@ -15,7 +15,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Sacred invariants (automatic BLOCKER)
 
 - Exactly one copy of the plugin, in `plugins/ai-team-orchestration/`. No generated copy, generator or exporter.
-- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/validate.mjs`, as regular files without links or hard links. Installs copy this whole folder, recursively.
+- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/layout.mjs`, as regular files without links or hard links. Installs copy this whole folder, recursively.
 - `plugin.json` has the Agent Plugins 1.0 `$schema`, only Agent Plugins 1.0 fields, and the name `ai-team-orchestration`.
 - The agent IDs are `ai-team-dev`, `ai-team-producer` and `ai-team-qa`, in `com.github.copilot/agents/<id>.md`.
 - The skill is `skills/ai-team-orchestration`, with the frontmatter name `ai-team-orchestration`.
@@ -27,12 +27,12 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Stack pins and conventions
 
 - Node.js 20 or newer. No third-party package dependencies.
-- `npm run validate` (`eng/validate.mjs`) and `npm test` (`node --test`) are the checks. Continuous integration (CI) runs both on Ubuntu.
+- `npm run validate` (`eng/validate.mjs` and its modules in `eng/`) and `npm test` (`node --test`) are the checks. Continuous integration (CI) runs both on Ubuntu.
 - Merge commits only. Text for humans follows the ASD-STE100-based writing style.
 
 ## Scale context
 
-- Eleven plugin files. One validator of about 850 lines, with the helper modules `eng/path-safety.mjs` and `eng/section-copy.mjs`. Performance is not a material risk.
+- Eleven plugin files. A validator of about 1,100 lines in ten modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
 
 ## Privacy and end-user identifiable information (EUII) surface
 
@@ -73,5 +73,6 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 States: watch, escalate, resolved.
 
-- `eng/validate.mjs` - growing file - about 855 lines after #25 (about 850 after #19, about 790 after #18); each function within a complexity of 10. #25 put its new check in the module `eng/section-copy.mjs` and added only the call here - **escalate**: split it by concern (payload, manifest, links, license) before the next new check
+- `eng/validate.mjs` - growing file - about 850 lines after #19 (about 790 after #18). #25 split it by concern into `layout`, `report`, `payload`, `manifest`, `repository`, `license` and `links` modules, without a change to the output; `validate.mjs` keeps the frontmatter, single-copy and legacy checks and the run order, about 230 lines - **resolved**
+- `eng/links.mjs` - the largest validator module, about 240 lines after #25 - **watch**
 - Root `README.md` and plugin `README.md` - duplication cluster - the quick start prompts exist in both - **watch**
