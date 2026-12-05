@@ -45,11 +45,11 @@ copilot plugin install ai-team-orchestration@awesome-copilot
 copilot plugin update ai-team-orchestration
 ```
 
-The second command updates an existing installation. Until the `awesome-copilot` entry points to this repository, it serves version 2.0.0 from its own copy. That copy has the same skill guidance as version 2.1.2. Its agents do not have the `include-custom-instructions: true` setting from version 2.1.0. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
+The second command updates an existing installation. The `awesome-copilot` marketplace lists the plugin as an [external entry](https://github.com/github/awesome-copilot/blob/main/plugins/external.json). The entry points to a pinned commit of this repository. A new version on `main` reaches the marketplace only after Awesome Copilot updates that pin. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. This repository has not verified VS Code with the version 2.1.2 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. This repository has not verified VS Code with the version 2.2.0 package.
 
 ### Local development
 
@@ -113,6 +113,8 @@ Keep the stable agent IDs:
 Adapt role personalities and project perspectives as needed. QA and independent review are optional unless repository policy or risk makes them necessary.
 
 ## Versions
+
+Version 2.2.0 adds a **Blockers** section to the Producer agent. Before the Producer reports a blocker, it checks the real prerequisite of the blocked step. It uses available authoritative evidence before it asks the user to copy that evidence. It labels derived evidence as derived, and it does not edit evidence, records or criteria to make a check pass. While one step waits, it keeps authorized independent work moving. The skill, its references and the other agents do not change.
 
 Version 2.1.2 adds `NOTICE` to the skill folder. It gives the MIT notice of GitHub, Inc. for the material that [github/awesome-copilot#2946](https://github.com/github/awesome-copilot/pull/2946) added to the four references. The agent and skill guidance does not change. [ADR 0002](./docs/decisions/0002-third-party-notice.md) records the reasons.
 
