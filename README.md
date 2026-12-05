@@ -45,7 +45,7 @@ copilot plugin install ai-team-orchestration@awesome-copilot
 copilot plugin update ai-team-orchestration
 ```
 
-The second command updates an existing installation. Until the `awesome-copilot` entry points to this repository, it serves version 2.0.0 from its own copy. That copy has the same skill guidance as version 2.1.2. Its agents do not have the `include-custom-instructions: true` setting from version 2.1.0. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
+The second command updates an existing installation. The `awesome-copilot` marketplace lists the plugin as an [external entry](https://github.com/github/awesome-copilot/blob/main/plugins/external.json). The entry points to a pinned commit of this repository. A new version on `main` reaches the marketplace only after Awesome Copilot updates that pin. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
 
 ### VS Code
 
