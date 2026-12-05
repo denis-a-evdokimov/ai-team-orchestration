@@ -16,6 +16,7 @@ import {
   createRootInfo,
   isContainedPath,
 } from './path-safety.mjs';
+import { sectionCopyErrors } from './section-copy.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN_NAME = 'ai-team-orchestration';
@@ -831,6 +832,9 @@ for (const agentId of EXPECTED_AGENT_IDS) {
   validateAgent(payload, agentId);
 }
 validateSkill(payload);
+const payloadSection = (relativePath) => ({ label: payloadLabel(relativePath), text: readPayloadText(payload, relativePath) });
+sectionCopyErrors('Blockers', payloadSection(`${AGENTS_PATH}/ai-team-producer.md`), payloadSection(`${SKILL_PATH}/SKILL.md`))
+  .forEach((message) => addError(message));
 const inventory = walkRepository(REPO_ROOT, '', { entries: [], files: new Set(), directories: new Set() });
 validateSingleCopy(inventory, payload);
 validateLicenseNotice(inventory, payload);

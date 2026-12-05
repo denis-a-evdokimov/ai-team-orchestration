@@ -32,7 +32,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 ## Scale context
 
-- Eleven plugin files and one validator of about 850 lines. Performance is not a material risk.
+- Eleven plugin files. One validator of about 850 lines, with the helper modules `eng/path-safety.mjs` and `eng/section-copy.mjs`. Performance is not a material risk.
 
 ## Privacy and end-user identifiable information (EUII) surface
 
@@ -73,5 +73,5 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 States: watch, escalate, resolved.
 
-- `eng/validate.mjs` - growing file - about 850 lines after #19 (about 790 after #18); each function within a complexity of 10 - **escalate**: split it by concern (payload, manifest, links, license) before the next new check
+- `eng/validate.mjs` - growing file - about 855 lines after #25 (about 850 after #19, about 790 after #18); each function within a complexity of 10. #25 put its new check in the module `eng/section-copy.mjs` and added only the call here - **escalate**: split it by concern (payload, manifest, links, license) before the next new check
 - Root `README.md` and plugin `README.md` - duplication cluster - the quick start prompts exist in both - **watch**

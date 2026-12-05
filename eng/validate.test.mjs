@@ -181,6 +181,19 @@ test('validator enforces the skill identity and frontmatter', async (context) =>
   }
 });
 
+test('validator keeps the Blockers section of SKILL.md equal to the Producer agent', async (context) => {
+  for (const [name, file, oldText, newText, pattern] of [
+    ['changed bullet in SKILL.md', [...SKILL, 'SKILL.md'], 'report that exact decision.', 'report the decision.', /SKILL\.md "## Blockers" section must equal the one in plugins\/ai-team-orchestration\/com\.github\.copilot\/agents\/ai-team-producer\.md\. They differ first in section line 5\./],
+    ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one "## Blockers" section; it contains 0\./],
+  ]) {
+    await context.test(name, (subtest) => {
+      const targetRoot = createRepositoryCopy(subtest);
+      mutateText(pluginPath(targetRoot, ...file), oldText, newText);
+      assertRejected(targetRoot, pattern);
+    });
+  }
+});
+
 test('validator rejects unresolved relative Markdown links', (context) => {
   const targetRoot = createRepositoryCopy(context);
   mutateText(
