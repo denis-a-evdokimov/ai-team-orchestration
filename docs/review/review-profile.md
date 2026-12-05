@@ -67,6 +67,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Lens weighting
 
 - Correctness of the package contract and Maintainability of documents and tests dominate. Security matters for secrets and personal data in records. Performance rarely applies.
+- For a change to agent guidance, Security and Safety also covers authorization. Keep three decisions separate: the verification of evidence, the acceptance of equivalent evidence by the owner of the rule, and the authorization of a deployment. A guidance change needs a behavioral check of its scenarios, for example a blind-graded tabletop run.
 
 ## Architecture and drift watch
 
