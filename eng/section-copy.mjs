@@ -3,29 +3,38 @@
 // This check keeps the two copies identical. It reads lines, not Markdown, so it fails closed on the
 // forms that a line-based reader cannot follow: the files contain no HTML, no code fence comes before
 // the end of the section, each file has the heading line once, no other line or heading names the
-// section, and the section is a plain bullet list. Like the other checks, it finds mistakes in reviewed
-// changes; it is no defense against deliberate obfuscation, for example look-alike characters.
+// section, and the section is a plain bullet list without reference links or footnotes. It accepts
+// false positives instead of parsing, as the link checks do. Like the other checks, it finds mistakes in
+// reviewed changes; it is no defense against deliberate obfuscation, for example look-alike characters.
 
 const BLANK = /^[ \t]*$/;
 // A list item, or an indented continuation line of a list item.
 const LIST_ITEM = /^- \S/;
 const LIST_LINE = /^(?:- \S| {2,}\S)/;
 const THEMATIC_BREAK = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
-// A heading of level 1 or 2 ends the section.
-const SECTION_END = /^#{1,2}(?:[ \t]|$)/;
+// A heading of level 1 or 2 with a title ends the section. An empty heading stays in the section.
+const SECTION_END = /^#{1,2}[ \t]+(?=.*[\p{L}\p{N}])/u;
 // Block-quote and list markers before the content of a line.
 const CONTAINER_PREFIX = /^(?:[ \t]*(?:>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t])))*[ \t]*/;
 const FENCE_START = /^(?:`{3,}|~{3,})/;
 const ATX_HEADING = /^#{1,6}(?:[ \t]|$)/;
-const SETEXT_UNDERLINE = /^ {0,3}(?:=+|-+)[ \t]*$/;
+const SETEXT_UNDERLINE = /^(?:=+|-+)[ \t]*$/;
+// An inline link or image. Other brackets are reference links or footnotes, whose targets lie elsewhere.
+const INLINE_LINK = /!?\[[^\]\n]*\]\([^)\n]*\)/g;
 
 const content = (line) => line.replace(CONTAINER_PREFIX, '');
-const letters = (text) => text.normalize('NFKC').replace(/[^\p{L}]/gu, '').toLowerCase();
-const hasWord = (line, word) => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu').test(line.normalize('NFKC'));
+const codePoint = (value) => (value > 0 && value <= 0x10ffff ? String.fromCodePoint(value) : '\uFFFD');
+// The text of a line as a reader sees it: numeric character references decoded, compatibility forms folded.
+const readable = (line) => line
+  .replace(/&#(\d{1,7});/g, (_, decimal) => codePoint(Number(decimal)))
+  .replace(/&#[xX]([0-9a-fA-F]{1,6});/g, (_, hex) => codePoint(Number.parseInt(hex, 16)))
+  .normalize('NFKC');
+const letters = (text) => readable(text).replace(/[^\p{L}]/gu, '').toLowerCase();
+const hasWord = (line, word) => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu').test(readable(line));
 
-// HTML blocks and comments can hide a fence or a heading from a line-based check.
+// HTML can hide a fence or a heading from a line-based check, or add a heading of its own.
 function htmlErrors(label, lines) {
-  return lines.flatMap((line, index) => (line.includes('<!--') || content(line).startsWith('<')
+  return lines.flatMap((line, index) => (/<[A-Za-z!/?]/.test(line) || content(line).startsWith('<')
     ? [`${label} line ${index + 1} has HTML, which this check cannot read. The file must not contain HTML.`]
     : []));
 }
@@ -37,9 +46,10 @@ function fenceErrors(label, lines, end, heading) {
     : []));
 }
 
-// The first line of the paragraph that ends at a setext underline, or -1.
+// The first line of the lines that end at a setext underline, or -1. It may include more lines than
+// the paragraph of the heading; a false positive only asks for a rephrased line.
 function setextStart(lines, underline) {
-  if (underline === 0 || !SETEXT_UNDERLINE.test(lines[underline]) || BLANK.test(lines[underline - 1])) {
+  if (underline === 0 || !SETEXT_UNDERLINE.test(content(lines[underline])) || BLANK.test(lines[underline - 1])) {
     return -1;
   }
   let start = underline - 1;
@@ -81,6 +91,12 @@ function listErrors(label, body, firstLineNumber, heading) {
     : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]))];
 }
 
+function referenceErrors(label, body, firstLineNumber, heading) {
+  return body.flatMap((line, index) => (line.replace(INLINE_LINK, '').includes('[')
+    ? [`${label} line ${firstLineNumber + index} has a reference link or a footnote. Its target lies outside the "## ${heading}" section; use an inline link.`]
+    : []));
+}
+
 function withoutBlankEnds(lines) {
   let start = 0;
   let end = lines.length;
@@ -112,6 +128,7 @@ function readSection(label, text, heading) {
     ...fenceErrors(label, lines, end, heading),
     ...otherNameErrors(label, lines, starts[0], heading),
     ...listErrors(label, body, starts[0] + 2, heading),
+    ...referenceErrors(label, body, starts[0] + 2, heading),
     ...(section.length === 0 ? [`${label} has an empty "## ${heading}" section.`] : []),
   ];
   return { errors, section };
