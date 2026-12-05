@@ -33,6 +33,7 @@ Do not change Awesome Copilot from this repository. A change to its catalog entr
 1. Work only on feature branches. Never write or push directly to `main`.
 2. Change the plugin only in `plugins/ai-team-orchestration/`.
 3. Give each change to the plugin root a new `version` in `plugin.json`.
+4. Record follow-ups and bugs as GitHub issues in this repository. Report a suspected vulnerability privately, as [.github/SECURITY.md](./.github/SECURITY.md) says.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the smoke test and the release procedure.
 
