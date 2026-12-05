@@ -17,6 +17,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { sectionCopyErrors } from './section-copy.mjs';
+
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AGENTS = ['com.github.copilot', 'agents'];
 const SKILL = ['skills', 'ai-team-orchestration'];
@@ -184,12 +186,43 @@ test('validator enforces the skill identity and frontmatter', async (context) =>
 test('validator keeps the Blockers section of SKILL.md equal to the Producer agent', async (context) => {
   for (const [name, file, oldText, newText, pattern] of [
     ['changed bullet in SKILL.md', [...SKILL, 'SKILL.md'], 'report that exact decision.', 'report the decision.', /SKILL\.md "## Blockers" section must equal the one in plugins\/ai-team-orchestration\/com\.github\.copilot\/agents\/ai-team-producer\.md\. They differ first in section line 5\./],
-    ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one "## Blockers" section; it contains 0\./],
+    ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one line "## Blockers"; it contains 0\./],
   ]) {
     await context.test(name, (subtest) => {
       const targetRoot = createRepositoryCopy(subtest);
       mutateText(pluginPath(targetRoot, ...file), oldText, newText);
       assertRejected(targetRoot, pattern);
+    });
+  }
+});
+
+test('section copy check fails closed on forms that can hide a difference', async (context) => {
+  const list = '- One.\n- Two.';
+  const fenced = (item) => `${list}\n\n\`\`\`\n# note\n\`\`\`\n${item}`;
+  const agent = (body) => ({ label: 'agent.md', text: `# Agent\n\n## Blockers\n\n${body}\n\n## Next\n` });
+  const skill = (text) => ({ label: 'SKILL.md', text });
+  const withBody = (body) => skill(`# Skill\n\n## Blockers\n\n${body}\n\n## Next\n`);
+  const onlyFenced = (title) => `# ${title}\n\n\`\`\`\n## Blockers\n\n${list}\n\`\`\`\n`;
+  for (const [name, source, copy, pattern] of [
+    ['an equal copy', agent(list), withBody(list), null],
+    ['an equal copy at the end of the file', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n`), null],
+    ['an indented first item', agent(list), withBody(`  ${list}`), /differ first in section line 1\./],
+    ['an extra item', agent(list), withBody(`${list}\n- Three.`), /differ first in section line 3\./],
+    ['a difference after a fenced heading line', agent(fenced('- Three.')), withBody(fenced('- Four.')), /SKILL\.md line 8 is not part of a bullet list/],
+    ['sections only in code fences', { label: 'agent.md', text: onlyFenced('Agent') }, skill(onlyFenced('Skill')), /SKILL\.md line 8 is not part of a bullet list/],
+    ['a second heading in another form', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\n### Blockers\n\n- Other.\n`), /SKILL\.md line 10 also names the "Blockers" section/],
+    ['a setext heading with the name', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\nBlockers\n--------\n`), /SKILL\.md line 10 also names the "Blockers" section/],
+    ['a heading with a trailing space', agent(list), skill(`# Skill\n\n## Blockers \n\n${list}\n`), /SKILL\.md must contain exactly one line "## Blockers"; it contains 0\./],
+    ['two exact headings', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Blockers\n\n${list}\n`), /it contains 2\./],
+    ['an empty section', agent(list), withBody(''), /SKILL\.md has an empty "## Blockers" section/],
+  ]) {
+    await context.test(name, () => {
+      const errors = sectionCopyErrors('Blockers', source, copy);
+      if (pattern === null) {
+        assert.deepEqual(errors, []);
+      } else {
+        assert.match(errors.join('\n'), pattern);
+      }
     });
   }
 });

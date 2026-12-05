@@ -1,20 +1,63 @@
 // SKILL.md repeats a guidance section of the Producer agent. An agent that coordinates from the skill
 // alone reads only SKILL.md, and a plugin cannot share one file between an agent and a skill.
-// This check keeps the two copies identical.
+// This check keeps the two copies identical. It fails closed: each file has one exact heading line,
+// no other line names the section, and the section contains only a bullet list. Thus no Markdown form,
+// for example a code fence or a heading in another form, can hide a difference.
 
-// A section ends at the next heading of level 1 or 2.
+const BLANK = /^[ \t]*$/;
+// A list item, or an indented continuation line of a list item.
+const LIST_LINE = /^(?:- \S| {2,}\S)/;
+// A heading of level 1 or 2 ends the section.
 const SECTION_END = /^#{1,2}(?:[ \t]|$)/;
+// Container and heading marks before a section name, and marks after it.
+const NAME_PREFIX = /^[\s>*+\-#\d.)]+/;
+const NAME_SUFFIX = /[\s#*:.]+$/;
 
-function sectionBody(text, heading) {
+function namesSection(line, heading) {
+  return line.replace(NAME_PREFIX, '').replace(NAME_SUFFIX, '').toLowerCase() === heading.toLowerCase();
+}
+
+function withoutBlankEnds(lines) {
+  let start = 0;
+  let end = lines.length;
+  while (start < end && BLANK.test(lines[start])) {
+    start += 1;
+  }
+  while (end > start && BLANK.test(lines[end - 1])) {
+    end -= 1;
+  }
+  return lines.slice(start, end);
+}
+
+function otherNameErrors(label, lines, headingIndex, heading) {
+  return lines.flatMap((line, index) => (index !== headingIndex && namesSection(line, heading)
+    ? [`${label} line ${index + 1} also names the "${heading}" section. Keep one heading, exactly "## ${heading}".`]
+    : []));
+}
+
+function listErrors(label, body, firstLineNumber, heading) {
+  return body.flatMap((line, index) => (BLANK.test(line) || LIST_LINE.test(line)
+    ? []
+    : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]));
+}
+
+// Returns the errors and the section lines of one file.
+function readSection(label, text, heading) {
   const lines = text.split('\n');
   const starts = lines.flatMap((line, index) => (line === `## ${heading}` ? [index] : []));
   if (starts.length !== 1) {
-    return { count: starts.length };
+    return { errors: [`${label} must contain exactly one line "## ${heading}"; it contains ${starts.length}.`] };
   }
-
   const rest = lines.slice(starts[0] + 1);
   const end = rest.findIndex((line) => SECTION_END.test(line));
-  return { count: 1, body: rest.slice(0, end === -1 ? rest.length : end).join('\n').trim() };
+  const body = rest.slice(0, end === -1 ? rest.length : end);
+  const section = withoutBlankEnds(body);
+  const errors = [
+    ...otherNameErrors(label, lines, starts[0], heading),
+    ...listErrors(label, body, starts[0] + 2, heading),
+    ...(section.length === 0 ? [`${label} has an empty "## ${heading}" section.`] : []),
+  ];
+  return { errors, section };
 }
 
 // source and copy are { label, text } with LF line endings. A null text means that the payload check
@@ -23,23 +66,15 @@ export function sectionCopyErrors(heading, source, copy) {
   if (source.text === null || copy.text === null) {
     return [];
   }
-
-  const errors = [];
-  const bodies = [source, copy].map(({ label, text }) => {
-    const { count, body } = sectionBody(text, heading);
-    if (count !== 1) {
-      errors.push(`${label} must contain exactly one "## ${heading}" section; it contains ${count}.`);
-    } else if (body === '') {
-      errors.push(`${label} has an empty "## ${heading}" section.`);
-    }
-    return body;
-  });
-  if (errors.length === 0 && bodies[0] !== bodies[1]) {
-    const sourceLines = bodies[0].split('\n');
-    const copyLines = bodies[1].split('\n');
-    const index = sourceLines.findIndex((line, lineIndex) => line !== copyLines[lineIndex]);
-    const firstDifference = (index === -1 ? sourceLines.length : index) + 1;
-    errors.push(`${copy.label} "## ${heading}" section must equal the one in ${source.label}. They differ first in section line ${firstDifference}.`);
+  const [sourceSection, copySection] = [source, copy].map(({ label, text }) => readSection(label, text, heading));
+  const errors = [...sourceSection.errors, ...copySection.errors];
+  if (errors.length > 0) {
+    return errors;
   }
-  return errors;
+  const length = Math.max(sourceSection.section.length, copySection.section.length);
+  const index = Array.from({ length }, (_, line) => line)
+    .find((line) => sourceSection.section[line] !== copySection.section[line]);
+  return index === undefined
+    ? []
+    : [`${copy.label} "## ${heading}" section must equal the one in ${source.label}. They differ first in section line ${index + 1}.`];
 }
