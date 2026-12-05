@@ -68,7 +68,7 @@ The team agents set `include-custom-instructions: true`. This setting tells the 
 | --- | --- |
 | Copilot CLI 1.0.86 or later | Yes. The Copilot CLI documentation describes this setting. |
 | Copilot CLI before 1.0.86 | No. These versions do not support the setting. |
-| GitHub Copilot app | Expected. In our tests with app 1.4.3 (Copilot runtime 1.0.106), a project agent with this setting got the files. We did not test the installed plugin yet. |
+| GitHub Copilot app | Yes. In our test on 2026-12-05 with app 1.6.2 (Copilot runtime 1.0.119-3), each team agent of the installed plugin 2.1.2 ran as a subagent and got the complete `AGENTS.md`. |
 | VS Code | Do not rely on the setting. VS Code does not forward it when it converts agent files. Check how subagents get instructions in the harness that you use. |
 
 If you start Copilot CLI with `--no-custom-instructions`, no agent gets the repository instruction files. This setting does not change that.
