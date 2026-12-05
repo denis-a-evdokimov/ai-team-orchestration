@@ -186,7 +186,7 @@ test('validator enforces the skill identity and frontmatter', async (context) =>
 test('validator keeps the Blockers section of SKILL.md equal to the Producer agent', async (context) => {
   for (const [name, file, oldText, newText, pattern] of [
     ['changed bullet in SKILL.md', [...SKILL, 'SKILL.md'], 'report that exact decision.', 'report the decision.', /SKILL\.md "## Blockers" section must equal the one in plugins\/ai-team-orchestration\/com\.github\.copilot\/agents\/ai-team-producer\.md\. They differ first in section line 5\./],
-    ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one line "## Blockers" outside code blocks; it contains 0\./],
+    ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one line "## Blockers"; it contains 0\./],
   ]) {
     await context.test(name, (subtest) => {
       const targetRoot = createRepositoryCopy(subtest);
@@ -209,16 +209,19 @@ test('section copy check fails closed on forms that can hide a difference', asyn
     ['an indented first item', agent(list), withBody(`  ${list}`), /SKILL\.md line 5: the "## Blockers" section must start with a "- " list item/],
     ['trailing spaces on the last item', agent(list), withBody(`${list}  `), /differ first in section line 2\./],
     ['an extra item', agent(list), withBody(`${list}\n- Three.`), /differ first in section line 3\./],
-    ['a difference after a fenced heading line', agent(fenced('- Three.')), withBody(fenced('- Four.')), /SKILL\.md line 8 is not part of a bullet list/],
-    ['sections only in code fences', { label: 'agent.md', text: onlyFenced('Agent') }, skill(onlyFenced('Skill')), /SKILL\.md must contain exactly one line "## Blockers" outside code blocks; it contains 0\./],
-    ['a fence around the heading and the next heading', agent(list), skill(`# Skill\n\n\`\`\`\n## Blockers\n\n${list}\n\n## Next\n\`\`\`\n`), /SKILL\.md must contain exactly one line "## Blockers" outside code blocks; it contains 0\./],
+    ['a difference after a fenced heading line', agent(fenced('- Three.')), withBody(fenced('- Four.')), /SKILL\.md line 8 has a code fence before the end of the "## Blockers" section/],
+    ['sections only in code fences', { label: 'agent.md', text: onlyFenced('Agent') }, skill(onlyFenced('Skill')), /SKILL\.md line 3 has a code fence before the end of the "## Blockers" section/],
+    ['a fence around the heading and the next heading', agent(list), skill(`# Skill\n\n\`\`\`\n## Blockers\n\n${list}\n\n## Next\n\`\`\`\n`), /SKILL\.md line 3 has a code fence before the end of the "## Blockers" section/],
+    ['a list-item code example before the section', agent(list), skill(`# Skill\n\n- Example:\n  \`\`\`text\n  code\n\`\`\`\n\n## Blockers\n\n${list}\n\n## Next\n`), /SKILL\.md line 4 has a code fence before the end of the "## Blockers" section/],
     ['a second heading in another form', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\n### Blockers\n\n- Other.\n`), /SKILL\.md line 10 also names the "Blockers" section/],
     ['a second heading with emphasis', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\n## _Blockers_\n\n- Other.\n`), /SKILL\.md line 10 also names the "Blockers" section/],
     ['a second heading with a link', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\n## [Blockers](#next)\n\n- Other.\n`), /SKILL\.md line 10 also names the "Blockers" section/],
     ['an HTML comment that hides a fence', agent(list), skill(`# Skill\n\n<!--\n\`\`\`\n-->\n\`\`\`\n## Blockers\n\n${list}\n\n## Next\n\`\`\`\n`), /SKILL\.md line 3 has HTML/],
     ['indented lines without a list item', agent('  Prose.'), withBody('  Prose.'), /SKILL\.md line 5: the "## Blockers" section must start with a "- " list item/],
+    ['a thematic break as the first item', agent('- - -\n\n  Prose.'), withBody('- - -\n\n  Prose.'), /SKILL\.md line 5: the "## Blockers" section must start with a "- " list item/],
     ['a setext heading with the name', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\nBlockers\n--------\n`), /SKILL\.md line 10 also names the "Blockers" section/],
-    ['a heading with a trailing space', agent(list), skill(`# Skill\n\n## Blockers \n\n${list}\n`), /SKILL\.md must contain exactly one line "## Blockers" outside code blocks; it contains 0\./],
+    ['a setext heading over two lines', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Next\n\nBlockers and\nfollow-ups\n----------\n\n- Other.\n`), /SKILL\.md line 10 also names the "Blockers" section/],
+    ['a heading with a trailing space', agent(list), skill(`# Skill\n\n## Blockers \n\n${list}\n`), /SKILL\.md must contain exactly one line "## Blockers"; it contains 0\./],
     ['two exact headings', agent(list), skill(`# Skill\n\n## Blockers\n\n${list}\n\n## Blockers\n\n${list}\n`), /it contains 2\./],
     ['an empty section', agent(list), withBody(''), /SKILL\.md has an empty "## Blockers" section/],
   ]) {

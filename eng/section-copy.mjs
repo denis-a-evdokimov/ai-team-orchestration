@@ -1,63 +1,84 @@
 // SKILL.md repeats a guidance section of the Producer agent. An agent that coordinates from the skill
 // alone reads only SKILL.md, and a plugin cannot share one file between an agent and a skill.
-// This check keeps the two copies identical. It fails closed: the files contain no HTML, each file has
-// one exact heading line outside code blocks, no other line names the section, and the section is only a
-// bullet list. Thus a code fence or a heading in another form cannot hide a difference. Like the other
-// checks, it finds mistakes in reviewed changes; it is no defense against deliberate obfuscation, for
-// example look-alike characters.
+// This check keeps the two copies identical. It reads lines, not Markdown, so it fails closed on the
+// forms that a line-based reader cannot follow: the files contain no HTML, no code fence comes before
+// the end of the section, each file has the heading line once, no other line or heading names the
+// section, and the section is a plain bullet list. Like the other checks, it finds mistakes in reviewed
+// changes; it is no defense against deliberate obfuscation, for example look-alike characters.
 
 const BLANK = /^[ \t]*$/;
-const LIST_ITEM = /^- \S/;
 // A list item, or an indented continuation line of a list item.
+const LIST_ITEM = /^- \S/;
 const LIST_LINE = /^(?:- \S| {2,}\S)/;
+const THEMATIC_BREAK = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
 // A heading of level 1 or 2 ends the section.
 const SECTION_END = /^#{1,2}(?:[ \t]|$)/;
-// A code fence: up to three spaces, then three or more backticks or tildes.
-const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 // Block-quote and list markers before the content of a line.
 const CONTAINER_PREFIX = /^(?:[ \t]*(?:>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t])))*[ \t]*/;
+const FENCE_START = /^(?:`{3,}|~{3,})/;
 const ATX_HEADING = /^#{1,6}(?:[ \t]|$)/;
 const SETEXT_UNDERLINE = /^ {0,3}(?:=+|-+)[ \t]*$/;
 
-function opensFence(match) {
-  return match !== null && !(match[1][0] === '`' && match[2].includes('`'));
-}
-
-function closesFence(match, fence) {
-  return match !== null && match[1][0] === fence[0] && match[1].length >= fence.length && BLANK.test(match[2]);
-}
-
-// Returns, for each line, whether a fenced code block contains it. An unclosed fence runs to the end.
-function fencedLines(lines) {
-  let fence = null;
-  return lines.map((line) => {
-    const match = FENCE.exec(line);
-    if (fence === null) {
-      fence = opensFence(match) ? match[1] : null;
-      return fence !== null;
-    }
-    if (closesFence(match, fence)) {
-      fence = null;
-    }
-    return true;
-  });
-}
-
-// A line names the section when its letters spell the section name, for example "- Blockers:" or
-// "## _Blockers_", or when it is a heading that contains the name, for example "## [Blockers](#x)".
-function namesSection(line, nextLine, heading) {
-  const letters = (text) => text.replace(/[^\p{L}]/gu, '').toLowerCase();
-  const isHeading = ATX_HEADING.test(line.replace(CONTAINER_PREFIX, ''))
-    || (!BLANK.test(line) && SETEXT_UNDERLINE.test(nextLine ?? ''));
-  return letters(line) === letters(heading)
-    || (isHeading && new RegExp(`(?<!\\p{L})${heading}(?!\\p{L})`, 'iu').test(line));
-}
+const content = (line) => line.replace(CONTAINER_PREFIX, '');
+const letters = (text) => text.normalize('NFKC').replace(/[^\p{L}]/gu, '').toLowerCase();
+const hasWord = (line, word) => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu').test(line.normalize('NFKC'));
 
 // HTML blocks and comments can hide a fence or a heading from a line-based check.
 function htmlErrors(label, lines) {
-  return lines.flatMap((line, index) => (line.includes('<!--') || line.replace(CONTAINER_PREFIX, '').startsWith('<')
+  return lines.flatMap((line, index) => (line.includes('<!--') || content(line).startsWith('<')
     ? [`${label} line ${index + 1} has HTML, which this check cannot read. The file must not contain HTML.`]
     : []));
+}
+
+// A code fence before the end of the section can put the heading or the section into a code block.
+function fenceErrors(label, lines, end, heading) {
+  return lines.slice(0, end).flatMap((line, index) => (FENCE_START.test(content(line))
+    ? [`${label} line ${index + 1} has a code fence before the end of the "## ${heading}" section. Move the code below the section.`]
+    : []));
+}
+
+// The first line of the paragraph that ends at a setext underline, or -1.
+function setextStart(lines, underline) {
+  if (underline === 0 || !SETEXT_UNDERLINE.test(lines[underline]) || BLANK.test(lines[underline - 1])) {
+    return -1;
+  }
+  let start = underline - 1;
+  while (start > 0 && !BLANK.test(lines[start - 1])) {
+    start -= 1;
+  }
+  return start;
+}
+
+// Lines that name the section: their letters spell the name, as in "- Blockers:" or "## _Blockers_", or
+// they are part of a heading that contains the name, as in "## [Blockers](#x)" or a setext heading.
+function otherNameErrors(label, lines, headingIndex, heading) {
+  const named = new Set(lines.flatMap((line, index) => (
+    letters(line) === letters(heading) || (ATX_HEADING.test(content(line)) && hasWord(line, heading)) ? [index] : [])));
+  lines.forEach((_, underline) => {
+    const start = setextStart(lines, underline);
+    for (let index = start; index >= 0 && index < underline; index += 1) {
+      if (hasWord(lines[index], heading)) {
+        named.add(index);
+      }
+    }
+  });
+  named.delete(headingIndex);
+  return [...named].sort((a, b) => a - b).map((index) => (
+    `${label} line ${index + 1} also names the "${heading}" section. Keep one heading, exactly "## ${heading}".`));
+}
+
+function isListLine(line) {
+  return LIST_LINE.test(line) && !THEMATIC_BREAK.test(line);
+}
+
+function listErrors(label, body, firstLineNumber, heading) {
+  const first = body.findIndex((line) => !BLANK.test(line));
+  const start = first !== -1 && !(LIST_ITEM.test(body[first]) && isListLine(body[first]))
+    ? [`${label} line ${firstLineNumber + first}: the "## ${heading}" section must start with a "- " list item.`]
+    : [];
+  return [...start, ...body.flatMap((line, index) => (BLANK.test(line) || isListLine(line)
+    ? []
+    : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]))];
 }
 
 function withoutBlankEnds(lines) {
@@ -72,22 +93,6 @@ function withoutBlankEnds(lines) {
   return lines.slice(start, end);
 }
 
-function otherNameErrors(label, lines, headingIndex, heading) {
-  return lines.flatMap((line, index) => (index !== headingIndex && namesSection(line, lines[index + 1], heading)
-    ? [`${label} line ${index + 1} also names the "${heading}" section. Keep one heading, exactly "## ${heading}".`]
-    : []));
-}
-
-function listErrors(label, body, firstLineNumber, heading) {
-  const first = body.findIndex((line) => !BLANK.test(line));
-  const start = first !== -1 && !LIST_ITEM.test(body[first])
-    ? [`${label} line ${firstLineNumber + first}: the "## ${heading}" section must start with a "- " list item.`]
-    : [];
-  return [...start, ...body.flatMap((line, index) => (BLANK.test(line) || LIST_LINE.test(line)
-    ? []
-    : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]))];
-}
-
 // Returns the errors and the section lines of one file.
 function readSection(label, text, heading) {
   const lines = text.split('\n');
@@ -95,15 +100,16 @@ function readSection(label, text, heading) {
   if (html.length > 0) {
     return { errors: html };
   }
-  const fenced = fencedLines(lines);
-  const starts = lines.flatMap((line, index) => (line === `## ${heading}` && !fenced[index] ? [index] : []));
+  const starts = lines.flatMap((line, index) => (line === `## ${heading}` ? [index] : []));
   if (starts.length !== 1) {
-    return { errors: [`${label} must contain exactly one line "## ${heading}" outside code blocks; it contains ${starts.length}.`] };
+    return { errors: [`${label} must contain exactly one line "## ${heading}"; it contains ${starts.length}.`] };
   }
-  const end = lines.findIndex((line, index) => index > starts[0] && !fenced[index] && SECTION_END.test(line));
-  const body = lines.slice(starts[0] + 1, end === -1 ? lines.length : end);
+  const next = lines.findIndex((line, index) => index > starts[0] && SECTION_END.test(line));
+  const end = next === -1 ? lines.length : next;
+  const body = lines.slice(starts[0] + 1, end);
   const section = withoutBlankEnds(body);
   const errors = [
+    ...fenceErrors(label, lines, end, heading),
     ...otherNameErrors(label, lines, starts[0], heading),
     ...listErrors(label, body, starts[0] + 2, heading),
     ...(section.length === 0 ? [`${label} has an empty "## ${heading}" section.`] : []),
