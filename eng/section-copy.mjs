@@ -3,7 +3,7 @@
 // This check keeps the two copies identical. It reads lines, not Markdown, so it fails closed on the
 // forms that a line-based reader cannot follow: the files contain no HTML, no code fence comes before
 // the end of the section, each file has the heading line once, no other line or heading names the
-// section, and the section is a plain bullet list without reference links or footnotes. It accepts
+// section, and the section is a plain bullet list without square brackets. It accepts
 // false positives instead of parsing, as the link checks do. Like the other checks, it finds mistakes in
 // reviewed changes; it is no defense against deliberate obfuscation, for example look-alike characters.
 
@@ -19,8 +19,6 @@ const CONTAINER_PREFIX = /^(?:[ \t]*(?:>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t])))*[
 const FENCE_START = /^(?:`{3,}|~{3,})/;
 const ATX_HEADING = /^#{1,6}(?:[ \t]|$)/;
 const SETEXT_UNDERLINE = /^(?:=+|-+)[ \t]*$/;
-// An inline link or image. Other brackets are reference links or footnotes, whose targets lie elsewhere.
-const INLINE_LINK = /!?\[[^\]\n]*\]\([^)\n]*\)/g;
 
 const content = (line) => line.replace(CONTAINER_PREFIX, '');
 const codePoint = (value) => (value > 0 && value <= 0x10ffff ? String.fromCodePoint(value) : '\uFFFD');
@@ -91,9 +89,10 @@ function listErrors(label, body, firstLineNumber, heading) {
     : [`${label} line ${firstLineNumber + index} is not part of a bullet list. The "## ${heading}" section may contain only a bullet list.`]))];
 }
 
-function referenceErrors(label, body, firstLineNumber, heading) {
-  return body.flatMap((line, index) => (line.replace(INLINE_LINK, '').includes('[')
-    ? [`${label} line ${firstLineNumber + index} has a reference link or a footnote. Its target lies outside the "## ${heading}" section; use an inline link.`]
+// A link or a footnote can take text from outside the section, also in a form that looks like an inline link.
+function bracketErrors(label, body, firstLineNumber, heading) {
+  return body.flatMap((line, index) => (/[[\]]/.test(line)
+    ? [`${label} line ${firstLineNumber + index} has a square bracket. A link or a footnote in the "## ${heading}" section can take text from outside it; write the text without brackets.`]
     : []));
 }
 
@@ -128,7 +127,7 @@ function readSection(label, text, heading) {
     ...fenceErrors(label, lines, end, heading),
     ...otherNameErrors(label, lines, starts[0], heading),
     ...listErrors(label, body, starts[0] + 2, heading),
-    ...referenceErrors(label, body, starts[0] + 2, heading),
+    ...bracketErrors(label, body, starts[0] + 2, heading),
     ...(section.length === 0 ? [`${label} has an empty "## ${heading}" section.`] : []),
   ];
   return { errors, section };
