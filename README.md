@@ -49,7 +49,7 @@ The second command updates an existing installation. The `awesome-copilot` marke
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. This repository has not verified VS Code with the version 2.2.0 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. This repository has not verified VS Code with the version 2.3.0 package.
 
 ### Local development
 
@@ -113,6 +113,8 @@ Keep the stable agent IDs:
 Adapt role personalities and project perspectives as needed. QA and independent review are optional unless repository policy or risk makes them necessary.
 
 ## Versions
+
+Version 2.3.0 adds the same **Blockers** section to the skill. An agent that coordinates from the skill without the Producer agent now gets this guidance. `npm run validate` keeps the two sections identical. The approval rule of the Producer now says that a read that the repository permissions allow is not credential-bearing if it does not reveal a credential. Before, "credential-bearing" could cover an authenticated read, for example `gh run view`. The Dev and QA agents and the references do not change.
 
 Version 2.2.0 adds a **Blockers** section to the Producer agent. Before the Producer reports a blocker, it checks the real prerequisite of the blocked step. It tries the relevant authorized routes to authoritative evidence before it asks the user to copy that evidence. It labels derived evidence as derived. If a rule requires the original evidence, the owner of the rule decides whether the derived evidence is equivalent. A mismatch fails the check, and the steps that depend on it stay blocked until the check passes. The Producer finds the cause first. It does not edit or propose to edit evidence, records or criteria so that they match. It changes a record only when evidence about the record itself shows that the record is wrong. While one step waits, the Producer keeps authorized independent work moving. The skill, its references and the other agents do not change.
 

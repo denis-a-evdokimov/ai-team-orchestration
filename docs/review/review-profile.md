@@ -15,7 +15,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Sacred invariants (automatic BLOCKER)
 
 - Exactly one copy of the plugin, in `plugins/ai-team-orchestration/`. No generated copy, generator or exporter.
-- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/validate.mjs`, as regular files without links or hard links. Installs copy this whole folder, recursively.
+- The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/layout.mjs`, as regular files without links or hard links. Installs copy this whole folder, recursively.
 - `plugin.json` has the Agent Plugins 1.0 `$schema`, only Agent Plugins 1.0 fields, and the name `ai-team-orchestration`.
 - The agent IDs are `ai-team-dev`, `ai-team-producer` and `ai-team-qa`, in `com.github.copilot/agents/<id>.md`.
 - The skill is `skills/ai-team-orchestration`, with the frontmatter name `ai-team-orchestration`.
@@ -27,12 +27,12 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Stack pins and conventions
 
 - Node.js 20 or newer. No third-party package dependencies.
-- `npm run validate` (`eng/validate.mjs`) and `npm test` (`node --test`) are the checks. Continuous integration (CI) runs both on Ubuntu.
+- `npm run validate` (`eng/validate.mjs` and its modules in `eng/`) and `npm test` (`node --test`) are the checks. Continuous integration (CI) runs both on Ubuntu.
 - Merge commits only. Text for humans follows the ASD-STE100-based writing style.
 
 ## Scale context
 
-- Eleven plugin files and one validator of about 850 lines. Performance is not a material risk.
+- Eleven plugin files. A validator of about 1,100 lines in ten modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
 
 ## Privacy and end-user identifiable information (EUII) surface
 
@@ -47,6 +47,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 - The validator implements the needed Agent Plugins 1.0 manifest rules without a JSON Schema library. Accepted in #18.
 - The plugin `README.md` is the user README: the marketplace description and the delegation guidance. The root `README.md` serves repository visitors and links to the plugin README. Accepted in #18.
 - The validator reads every Markdown link form in the raw text, code examples included, without a Markdown parser. In plugin Markdown, it also reads URL attributes outside HTML tags. Thus a code example or a sentence that looks like a broken link gives a diagnostic. Rephrase it, or use an existing target or a full URL. Reason: in #18, each code-aware scanner let a link leave the installed plugin. Accepted in #18.
+- `SKILL.md` repeats the `## Blockers` section of the Producer agent. An agent that coordinates from the skill alone reads only `SKILL.md`, and a plugin cannot share one file between an agent and a skill. `eng/section-copy.mjs` requires one exact heading, a plain bullet list and identical lines. The two files contain no HTML, and no code fence comes before the end of the section. Do not report the duplication. The check reads lines, not Markdown, and fails closed on the forms that a line-based reader cannot follow. It accepts false positives, as the link checks do. Like the link checks, it is no defense against deliberate obfuscation, for example look-alike characters. Accepted in #25.
 
 ## Recurring findings (check these first)
 
@@ -68,10 +69,12 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 - Correctness of the package contract and Maintainability of documents and tests dominate. Security matters for secrets and personal data in records. Performance rarely applies.
 - For a change to agent guidance, Security and Safety also covers authorization. Keep three decisions separate: the verification of evidence, the acceptance of equivalent evidence by the owner of the rule, and the authorization of a deployment. A guidance change needs a behavioral check of its scenarios, for example a blind-graded tabletop run.
+- For credentials, keep the use of an existing credential apart from its creation, change or disclosure. An exemption for one kind, for example an authorized read, must not remove the approval for another. See #25.
 
 ## Architecture and drift watch
 
 States: watch, escalate, resolved.
 
-- `eng/validate.mjs` - growing file - about 850 lines after #19 (about 790 after #18); each function within a complexity of 10 - **escalate**: split it by concern (payload, manifest, links, license) before the next new check
+- `eng/validate.mjs` - growing file - about 850 lines after #19 (about 790 after #18). #25 split it by concern into `layout`, `report`, `payload`, `manifest`, `repository`, `license` and `links` modules, without a change to the output; `validate.mjs` keeps the frontmatter, single-copy and legacy checks and the run order, about 230 lines - **resolved**
+- `eng/links.mjs` - the largest validator module, about 240 lines after #25 - **watch**
 - Root `README.md` and plugin `README.md` - duplication cluster - the quick start prompts exist in both - **watch**

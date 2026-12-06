@@ -54,6 +54,14 @@ Keep the workflow proportional:
 - Test the requested change and important regressions.
 - Report reproducible findings and verify fixes.
 
+## Blockers
+
+- Before you report a blocker, identify the exact next step that cannot proceed, and check its real prerequisite. If it stays unavailable, report the exact failure.
+- Before you ask the user to copy evidence, try the relevant authorized routes to its authoritative source. Do not confuse a missing presentation with missing evidence.
+- Label derived evidence as derived, not as the original. If a rule requires the original and no authorized route returns it, the step stays blocked. Ask the owner of the rule whether the derived evidence is equivalent.
+- A mismatch fails the check, and the steps that depend on it stay blocked until the check passes. Find the cause first. Do not edit evidence, records or criteria so that they match, and do not propose such an edit. Change a record only when evidence about the record itself shows that it is wrong.
+- While one step waits, keep useful independent work moving within the approved scope and permissions. When only a human decision remains, report that exact decision.
+
 ## Brainstorms
 
 Use the [brainstorm format](./references/brainstorm-format.md) for product or architecture decisions that benefit from competing perspectives. For ordinary implementation choices, let Dev decide using repository conventions.
