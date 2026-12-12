@@ -397,6 +397,7 @@ test('validator keeps the marketplace entry equal to plugin.json', async (contex
   for (const [name, mutate, pattern] of [
     ['new plugin version without a new entry version', (root) => mutatePlugin(root, (plugin) => { plugin.version = '9.9.9'; }), /plugin entry field "version" must equal the version in plugins\/ai-team-orchestration\/plugin\.json: "9\.9\.9"/],
     ['another plugin name', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).name = 'ai-team'; }), /plugin entry field "name" must equal the name in plugins\/ai-team-orchestration\/plugin\.json: "ai-team-orchestration", not "ai-team"/],
+    ['another description', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).description = 'Other text.'; }), /plugin entry field "description" must equal the description in plugins\/ai-team-orchestration\/plugin\.json: "[^"]+", not "Other text\."/],
     ['another plugin path', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).source = './plugins/ai-team'; }), /plugin entry field "source" must be exactly "\.\/plugins\/ai-team-orchestration"/],
     ['pinned GitHub source', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).source = { source: 'github', repo: 'octo/plugins', path: 'plugins/ai-team-orchestration' }; }), /plugin entry field "source" must be exactly/],
     ['extra entry field', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).keywords = ['ai-team']; }), /plugin entry has the unsupported field "keywords"/],
@@ -404,6 +405,9 @@ test('validator keeps the marketplace entry equal to plugin.json', async (contex
     ['another marketplace name', (root) => mutateMarketplace(root, (catalog) => { catalog.name = 'awesome-copilot'; }), /field "name" must be exactly "ai-team-orchestration"/],
     ['plugin root in the metadata', (root) => mutateMarketplace(root, (catalog) => { catalog.metadata.pluginRoot = 'plugins'; }), /field "metadata" must be an object with only a "description" string/],
     ['catalog that the clients read first', (root) => copyFile(marketplacePath(root), path.join(root, 'marketplace.json')), /^- marketplace\.json is a second marketplace catalog/m],
+    ['catalog in .plugin', (root) => copyFile(marketplacePath(root), path.join(root, '.plugin', 'marketplace.json')), /^- \.plugin\/marketplace\.json is a second marketplace catalog/m],
+    ['catalog in .claude-plugin', (root) => copyFile(marketplacePath(root), path.join(root, '.claude-plugin', 'marketplace.json')), /^- \.claude-plugin\/marketplace\.json is a second marketplace catalog/m],
+    ['catalog in another letter case', (root) => copyFile(marketplacePath(root), path.join(root, 'Marketplace.json')), /^- Marketplace\.json is a second marketplace catalog/m],
     ['missing catalog', (root) => rmSync(marketplacePath(root)), /\.github\/plugin\/marketplace\.json is missing or is not a regular file/],
     ['catalog with a byte order mark', (root) => writeFileSync(marketplacePath(root), Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), readFileSync(marketplacePath(root))])), /marketplace\.json must not start with a UTF-8 byte order mark/],
   ]) {
@@ -413,6 +417,25 @@ test('validator keeps the marketplace entry equal to plugin.json', async (contex
       assertRejected(targetRoot, pattern);
     });
   }
+  await context.test('linked folder where the clients check for a catalog', (subtest) => {
+    const targetRoot = createRepositoryCopy(subtest);
+    copyFile(marketplacePath(targetRoot), path.join(targetRoot, 'elsewhere', 'marketplace.json'));
+    try {
+      symlinkSync(path.join(targetRoot, 'elsewhere'), path.join(targetRoot, '.plugin'), process.platform === 'win32' ? 'junction' : 'dir');
+    } catch (error) {
+      subtest.skip(`Folder links are unavailable: ${error.message}`);
+      return;
+    }
+    assertRejected(targetRoot, /^- \.plugin is a link in a path where Copilot CLI and VS Code check for a marketplace catalog/m);
+  });
+  await context.test('plugin.json without a version', (subtest) => {
+    const targetRoot = createRepositoryCopy(subtest);
+    mutatePlugin(targetRoot, (plugin) => { delete plugin.version; });
+    const result = runValidator(targetRoot);
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /plugin\.json field "version" must be a non-empty string/);
+    assert.doesNotMatch(result.stderr, /plugin entry field "version"/);
+  });
 });
 
 test('validator keeps the installed file set exact', async (context) => {

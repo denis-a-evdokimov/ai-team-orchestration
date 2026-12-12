@@ -53,6 +53,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Recurring findings (check these first)
 
 - Documentation that claims an install route or a client behavior without verification or a citation. Keep command-line interface (CLI) discovery, catalog installation and client compatibility as separate claims, each with the client version that was tested.
+- An install route that was tested only in a fresh Copilot home. Also test the change from one marketplace source to another in a home that already has a registration. Verify a registration through a client UI apart from the runtime behavior of the plugin. See #26.
 - Validator checks that compare names but not entry types, links, hard links or nested paths.
 - Link extraction uses regular expressions on the raw text, not a Markdown or HTML parser. When it changes, test link forms in code, URL attributes outside well-formed tags, character references, backslash escapes and reference definitions in containers. Do not make plugin Markdown extraction skip code: a skip that differs from a client parser hides links. The fail-closed path checks (no parent-directory path and no root-relative target in plugin Markdown) keep a missed link inside the plugin root.
 - A version change that is missing from `plugin.json` when the plugin root changes.

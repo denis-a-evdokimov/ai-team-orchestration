@@ -93,34 +93,42 @@ copilot --plugin-dir ./plugins/ai-team-orchestration
 
 In that session, `/plugin list` shows the plugin under **External Plugins**. Version 2.1.1 moved the plugin root into `plugins/ai-team-orchestration`. A route that points at the repository root does not find the plugin.
 
-For all sessions, also in the GitHub Copilot app, register a checkout as a folder marketplace. The same marketplace file serves the folder.
+For all new sessions, register a checkout as a folder marketplace. The same marketplace file serves the folder.
 
-1. Register the folder of the checkout or worktree that has your changes, and install the plugin from it. In the app, use the marketplace settings in **Customize**. In Copilot CLI, run:
+1. If you registered the latest channel, remove it first. A Copilot home can register only one source with the marketplace name `ai-team-orchestration`.
+
+   ```text
+   copilot plugin uninstall ai-team-orchestration@ai-team-orchestration
+   copilot plugin marketplace remove ai-team-orchestration
+   ```
+
+2. Register the folder of the checkout or worktree that has your changes, and install the plugin from it:
 
    ```text
    copilot plugin marketplace add PATH-TO-CHECKOUT
    copilot plugin install ai-team-orchestration@ai-team-orchestration
    ```
 
-   The plugin loads live from `PATH-TO-CHECKOUT/plugins/ai-team-orchestration`. Nothing is copied.
-2. Turn off the Awesome Copilot copy, so that only your copy loads. In the app, click **Customize** > **Installed** and use the toggle. In Copilot CLI, run:
+   The plugin loads live from `PATH-TO-CHECKOUT/plugins/ai-team-orchestration`. Nothing is copied. Copilot CLI keeps the registration under `extraKnownMarketplaces` in its settings file, `~/.copilot/settings.json`.
+3. Turn off the Awesome Copilot copy, so that only your copy loads:
 
    ```text
    copilot plugin disable ai-team-orchestration@awesome-copilot
    ```
 
-   In our test with both copies turned on, the session used the Awesome Copilot copy and did not show the changes.
-3. Start a new session after each change. You do not need `copilot plugin update`. A session loads the folder as it is at the start of the session, with its checked-out branch and its uncommitted changes.
+   In the GitHub Copilot app, you can also click **Customize** > **Installed** and use the toggle. In our test with both copies turned on, the session used the Awesome Copilot copy and did not show the changes.
+4. Start a new session after each change. You do not need `copilot plugin update`. A session loads the folder as it is at the start of the session, with its checked-out branch and its uncommitted changes.
 
-The folder and the GitHub repository give the same marketplace name, `ai-team-orchestration`. Thus you can register only one of them at a time. To go back to the Awesome Copilot copy, run:
+To stop, remove the folder registration. The `uninstall` command turns off the folder copy and does not change the folder.
 
 ```text
 copilot plugin uninstall ai-team-orchestration@ai-team-orchestration
 copilot plugin marketplace remove ai-team-orchestration
-copilot plugin enable ai-team-orchestration@awesome-copilot
 ```
 
-The `uninstall` command turns off the folder copy and does not change the folder. We tested these steps with Copilot CLI 1.0.125 in an isolated Copilot home. We did not test them with this plugin in the GitHub Copilot app.
+Then turn on the copy that you use: run `copilot plugin enable ai-team-orchestration@awesome-copilot`, or register the [latest channel](#latest-channel-this-repository) again.
+
+We tested these steps with Copilot CLI 1.0.125 in an isolated Copilot home, also the change from the latest channel to a folder and back. We did not test this plugin in the GitHub Copilot app. The app documentation names only GitHub repositories and Git URLs as marketplace sources in **Customize**. On the repository owner's computer, GitHub Copilot app 1.7.0 loads another plugin live from a folder registration in the same settings file.
 
 ## Quick Start
 

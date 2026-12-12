@@ -26,7 +26,7 @@ npm test
 The validator checks:
 
 - the Agent Plugins 1.0 manifest fields and `$schema`;
-- the marketplace file `.github/plugin/marketplace.json`. It is the only marketplace file in the places that Copilot CLI and VS Code read, and its name is `ai-team-orchestration`. Its one plugin entry has only `name`, `description`, `version` and `source`. The name, description and version equal those in `plugin.json`, and the source is `./plugins/ai-team-orchestration`;
+- the marketplace file `.github/plugin/marketplace.json`. It is the only marketplace file in the paths that Copilot CLI and VS Code check, also in another letter case, and no link stands in those paths. Its name is `ai-team-orchestration`. Its one plugin entry has only `name`, `description`, `version` and `source`. The name, description and version equal those in `plugin.json`, and the source is `./plugins/ai-team-orchestration`;
 - the exact file set of the plugin root: regular UTF-8 files only, with no links, hard links, extra files or extra folders;
 - the constrained frontmatter fields, the stable agent IDs, the `include-custom-instructions: true` agent setting and the skill name;
 - that no plugin manifest, skill, agent or copy of a plugin file exists outside the plugin root;
@@ -40,7 +40,7 @@ It does not claim full YAML or JSON Schema validation. The Awesome Copilot gates
 
 ## Smoke test
 
-For packaging or content changes, test the plugin root with GitHub Copilot CLI before review. To use the changes in all sessions, also in the GitHub Copilot app, register the checkout as a folder marketplace. The README section [Local development](./README.md#local-development) gives the steps.
+For packaging or content changes, test the plugin root with GitHub Copilot CLI before review. To use the changes in all new sessions, register the checkout as a folder marketplace. The README section [Local development](./README.md#local-development) gives the steps.
 
 1. List the plugin and its skill from the checkout:
 

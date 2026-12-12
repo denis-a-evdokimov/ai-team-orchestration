@@ -5,8 +5,9 @@ import { entryText } from './repository.mjs';
 const MARKETPLACE_PATH = '.github/plugin/marketplace.json';
 // The registration key of the catalog. Users install the plugin as ai-team-orchestration@<this name>.
 const MARKETPLACE_NAME = 'ai-team-orchestration';
-// Copilot CLI and VS Code read the first of these catalogs that exists, in this order.
+// Copilot CLI and VS Code check these catalog paths in this order.
 const CATALOG_PATHS = ['marketplace.json', '.plugin/marketplace.json', MARKETPLACE_PATH, '.claude-plugin/marketplace.json'];
+const OTHER_CATALOG_PATHS = CATALOG_PATHS.filter((candidate) => candidate !== MARKETPLACE_PATH);
 const CATALOG_FIELDS = new Set(['name', 'owner', 'metadata', 'plugins']);
 const ENTRY_FIELDS = new Set(['name', 'description', 'version', 'source']);
 // A relative source resolves in the registered revision or folder. A "pluginRoot" in the metadata changes that.
@@ -43,11 +44,16 @@ function loadCatalog(inventory, payload) {
   return catalog;
 }
 
+// A case-insensitive file system finds a catalog in another letter case. A linked folder can hold a
+// catalog that the repository walk does not enter.
 function validateOtherCatalogs(inventory) {
-  const existing = (relativePath) => inventory.directories.has(relativePath)
-    || inventory.entries.some((entry) => entry.relativePath === relativePath);
-  for (const relativePath of CATALOG_PATHS.filter((candidate) => candidate !== MARKETPLACE_PATH && existing(candidate))) {
-    addError(`${relativePath} is a second marketplace catalog. Keep one catalog, in ${MARKETPLACE_PATH}. Copilot CLI and VS Code read the first catalog in this order: ${CATALOG_PATHS.join(', ')}.`);
+  const paths = [...inventory.directories, ...inventory.entries.map((entry) => entry.relativePath)];
+  for (const relativePath of paths.filter((candidate) => OTHER_CATALOG_PATHS.includes(candidate.toLowerCase()))) {
+    addError(`${relativePath} is a second marketplace catalog. Keep one catalog, in ${MARKETPLACE_PATH}. Copilot CLI and VS Code check these catalog paths in this order: ${CATALOG_PATHS.join(', ')}.`);
+  }
+  const links = inventory.entries.filter((entry) => !entry.isFile).map((entry) => entry.relativePath);
+  for (const relativePath of links.filter((link) => OTHER_CATALOG_PATHS.some((candidate) => candidate.startsWith(`${link.toLowerCase()}/`)))) {
+    addError(`${relativePath} is a link in a path where Copilot CLI and VS Code check for a marketplace catalog. Use a regular folder, or remove the link.`);
   }
 }
 
@@ -82,9 +88,9 @@ function validateEntry(catalog, manifest) {
   if (entry.source !== ENTRY_SOURCE) {
     addError(`${ENTRY_LABEL} field "source" must be exactly "${ENTRY_SOURCE}", so that it serves the plugin root of the registered branch or folder.`);
   }
-  // An invalid plugin.json has its own error. Then there is nothing to compare with.
+  // plugin.json reports its own missing or invalid values. Compare only its string values.
   if (manifest) {
-    for (const field of ['name', 'description', 'version'].filter((key) => entry[key] !== manifest[key])) {
+    for (const field of ['name', 'description', 'version'].filter((key) => typeof manifest[key] === 'string' && entry[key] !== manifest[key])) {
       addError(`${ENTRY_LABEL} field "${field}" must equal the ${field} in ${payloadLabel('plugin.json')}: ${JSON.stringify(manifest[field])}, not ${JSON.stringify(entry[field])}.`);
     }
   }
