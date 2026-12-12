@@ -4,7 +4,7 @@
 - Date: 2026-12-12
 - Decided by: Denis chose a latest channel in this repository ("Yes: prepare the PR for a latest channel", 2026-12-12) and the development route with a folder marketplace. Agent (Claude Opus 5.5) chose the file place, the marketplace name and the source form.
 - Review: see the pull request `## Review` section
-- Links: pull request [#PR_NUMBER](https://github.com/denis-a-evdokimov/ai-team-orchestration/pull/PR_NUMBER); one copy of the plugin in [ADR 0001](./0001-agent-plugins-layout.md)
+- Links: pull request [#26](https://github.com/denis-a-evdokimov/ai-team-orchestration/pull/26); one copy of the plugin in [ADR 0001](./0001-agent-plugins-layout.md)
 
 ## Context
 
