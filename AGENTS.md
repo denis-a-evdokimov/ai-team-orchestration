@@ -16,6 +16,7 @@ The following rules are invariants:
 - The three bundled agents set `include-custom-instructions: true`. Clients that support this field, for example Copilot CLI 1.0.86 or later, then also give the repository instruction files to an agent that runs as a subagent. `npm run validate` requires this field. Do not remove it without an explicit compatibility decision.
 - `SKILL.md` and the Producer agent have identical `## Blockers` sections. The Producer needs the text in its own instructions, and an agent that coordinates from the skill alone reads only `SKILL.md`. Change both sections together. `npm run validate` requires that they are identical.
 - Local file links in plugin Markdown point only to files in the plugin root. Installed copies do not contain other repository files. Use full URLs for other targets. This rule also applies to link forms and URL attributes in code examples. Plugin Markdown contains no parent-directory path (`../`) and no root-relative link target, also not in code examples.
+- `.github/plugin/marketplace.json` makes this repository a marketplace. A GitHub registration gives the latest merged version, and a folder registration gives the checkout. Its name is `ai-team-orchestration`. Do not change the name, because plugin IDs and settings contain it. Its one plugin entry has the name, description and version of `plugin.json` and the source `./plugins/ai-team-orchestration`. Keep no other marketplace file. `npm run validate` checks this. [ADR 0003](./docs/decisions/0003-latest-channel-marketplace.md) records this decision.
 
 `eng/validate.mjs` and the modules that it runs enforce these invariants.
 
@@ -33,7 +34,7 @@ Do not change Awesome Copilot from this repository. A change to its catalog entr
 
 1. Work only on feature branches. Never write or push directly to `main`.
 2. Change the plugin only in `plugins/ai-team-orchestration/`.
-3. Give each change to the plugin root a new `version` in `plugin.json`.
+3. Give each change to the plugin root a new `version` in `plugin.json`. Set the same version in `.github/plugin/marketplace.json`. A merge to `main` is a release of the latest channel.
 4. Record follow-ups and bugs as GitHub issues in this repository. Report a suspected vulnerability privately, as [.github/SECURITY.md](./.github/SECURITY.md) says.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the smoke test and the release procedure.

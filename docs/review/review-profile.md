@@ -23,6 +23,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 - The skill folder keeps `NOTICE` with the MIT notice of GitHub, Inc. for the material from github/awesome-copilot#2946 in the references. Material from another source needs its notice there too. See ADR 0002.
 - A change to guidance content is a separate, deliberate change. A packaging change keeps the content byte-identical after line-ending normalization.
 - No change to other repositories, including `github/awesome-copilot`, from this repository.
+- `.github/plugin/marketplace.json` is the only marketplace file. Its name is `ai-team-orchestration`, and its one entry has the name, description and version of `plugin.json` and the source `./plugins/ai-team-orchestration`. A changed name changes the plugin IDs of users. See ADR 0003.
 
 ## Stack pins and conventions
 
@@ -32,7 +33,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 ## Scale context
 
-- Eleven plugin files. A validator of about 1,100 lines in ten modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
+- Eleven plugin files. A validator of about 1,270 lines in eleven modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
 
 ## Privacy and end-user identifiable information (EUII) surface
 
@@ -52,6 +53,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 ## Recurring findings (check these first)
 
 - Documentation that claims an install route or a client behavior without verification or a citation. Keep command-line interface (CLI) discovery, catalog installation and client compatibility as separate claims, each with the client version that was tested.
+- An install route that was tested only in a fresh Copilot home. Also test the change from one marketplace source to another in a home that already has a registration. Verify a registration through a client UI apart from the runtime behavior of the plugin. See #26.
 - Validator checks that compare names but not entry types, links, hard links or nested paths.
 - Link extraction uses regular expressions on the raw text, not a Markdown or HTML parser. When it changes, test link forms in code, URL attributes outside well-formed tags, character references, backslash escapes and reference definitions in containers. Do not make plugin Markdown extraction skip code: a skip that differs from a client parser hides links. The fail-closed path checks (no parent-directory path and no root-relative target in plugin Markdown) keep a missed link inside the plugin root.
 - A version change that is missing from `plugin.json` when the plugin root changes.

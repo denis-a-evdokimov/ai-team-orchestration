@@ -1,0 +1,17 @@
+{
+  "name": "ai-team-orchestration",
+  "owner": {
+    "name": "Denis Evdokimov"
+  },
+  "metadata": {
+    "description": "AI Team Orchestration from its source repository: the latest merged version, or the checkout that you registered as a folder."
+  },
+  "plugins": [
+    {
+      "name": "ai-team-orchestration",
+      "description": "Run a lightweight, role-separated AI development team with flexible tools, developer-selected models, proportionate planning, and optional QA.",
+      "version": "2.3.0",
+      "source": "./plugins/ai-team-orchestration"
+    }
+  ]
+}
