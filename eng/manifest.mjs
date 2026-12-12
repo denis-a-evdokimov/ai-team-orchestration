@@ -109,10 +109,11 @@ function validateManifestPeople(manifest, label) {
   }
 }
 
+// Returns the parsed manifest, or null if it could not be read.
 export function validateManifest(payload) {
   const manifest = loadManifest(payload);
   if (!manifest) {
-    return;
+    return null;
   }
 
   const label = payloadLabel('plugin.json');
@@ -120,4 +121,5 @@ export function validateManifest(payload) {
   validateManifestStrings(manifest, label);
   validateManifestLinks(manifest, label);
   validateManifestPeople(manifest, label);
+  return manifest;
 }

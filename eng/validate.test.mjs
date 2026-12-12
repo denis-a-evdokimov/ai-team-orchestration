@@ -100,6 +100,16 @@ function mutatePlugin(targetRoot, mutation) {
   writeFileSync(manifestPath, `${JSON.stringify(plugin, null, 2)}\n`, 'utf8');
 }
 
+function marketplacePath(targetRoot) {
+  return path.join(targetRoot, '.github', 'plugin', 'marketplace.json');
+}
+
+function mutateMarketplace(targetRoot, mutation) {
+  const catalog = JSON.parse(readFileSync(marketplacePath(targetRoot), 'utf8'));
+  mutation(catalog);
+  writeFileSync(marketplacePath(targetRoot), `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+}
+
 function copyFile(sourcePath, targetPath) {
   mkdirSync(path.dirname(targetPath), { recursive: true });
   cpSync(sourcePath, targetPath);
@@ -377,6 +387,29 @@ test('validator requires an Agent Plugins 1.0 manifest', async (context) => {
     await context.test(name, (subtest) => {
       const targetRoot = createRepositoryCopy(subtest);
       mutatePlugin(targetRoot, mutation);
+      assertRejected(targetRoot, pattern);
+    });
+  }
+});
+
+test('validator keeps the marketplace entry equal to plugin.json', async (context) => {
+  const entry = (catalog) => catalog.plugins[0];
+  for (const [name, mutate, pattern] of [
+    ['new plugin version without a new entry version', (root) => mutatePlugin(root, (plugin) => { plugin.version = '9.9.9'; }), /plugin entry field "version" must equal the version in plugins\/ai-team-orchestration\/plugin\.json: "9\.9\.9"/],
+    ['another plugin name', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).name = 'ai-team'; }), /plugin entry field "name" must equal the name in plugins\/ai-team-orchestration\/plugin\.json: "ai-team-orchestration", not "ai-team"/],
+    ['another plugin path', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).source = './plugins/ai-team'; }), /plugin entry field "source" must be exactly "\.\/plugins\/ai-team-orchestration"/],
+    ['pinned GitHub source', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).source = { source: 'github', repo: 'octo/plugins', path: 'plugins/ai-team-orchestration' }; }), /plugin entry field "source" must be exactly/],
+    ['extra entry field', (root) => mutateMarketplace(root, (catalog) => { entry(catalog).keywords = ['ai-team']; }), /plugin entry has the unsupported field "keywords"/],
+    ['second plugin entry', (root) => mutateMarketplace(root, (catalog) => { catalog.plugins.push({ ...entry(catalog), name: 'other' }); }), /field "plugins" must contain exactly one plugin entry/],
+    ['another marketplace name', (root) => mutateMarketplace(root, (catalog) => { catalog.name = 'awesome-copilot'; }), /field "name" must be exactly "ai-team-orchestration"/],
+    ['plugin root in the metadata', (root) => mutateMarketplace(root, (catalog) => { catalog.metadata.pluginRoot = 'plugins'; }), /field "metadata" must be an object with only a "description" string/],
+    ['catalog that the clients read first', (root) => copyFile(marketplacePath(root), path.join(root, 'marketplace.json')), /^- marketplace\.json is a second marketplace catalog/m],
+    ['missing catalog', (root) => rmSync(marketplacePath(root)), /\.github\/plugin\/marketplace\.json is missing or is not a regular file/],
+    ['catalog with a byte order mark', (root) => writeFileSync(marketplacePath(root), Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), readFileSync(marketplacePath(root))])), /marketplace\.json must not start with a UTF-8 byte order mark/],
+  ]) {
+    await context.test(name, (subtest) => {
+      const targetRoot = createRepositoryCopy(subtest);
+      mutate(targetRoot);
       assertRejected(targetRoot, pattern);
     });
   }

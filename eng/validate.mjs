@@ -4,6 +4,7 @@ import { AGENTS_PATH, EXPECTED_AGENT_IDS, PLUGIN_ROOT_PATH, REPO_ROOT, SKILL_NAM
 import { validateLicenseNotice } from './license.mjs';
 import { validateMarkdownLinks, validatePayloadPaths } from './links.mjs';
 import { validateManifest } from './manifest.mjs';
+import { validateMarketplace } from './marketplace.mjs';
 import { readCheckedFile, readPayloadText, validatePayload } from './payload.mjs';
 import { addError, errors } from './report.mjs';
 import { contentHash, entryText, normalizedText, pluginRelativePath, reportUnreadable, walkRepository } from './repository.mjs';
@@ -205,7 +206,7 @@ function validateLegacyReferences(inventory, payload) {
 }
 
 const payload = validatePayload();
-validateManifest(payload);
+const manifest = validateManifest(payload);
 for (const agentId of EXPECTED_AGENT_IDS) {
   validateAgent(payload, agentId);
 }
@@ -215,6 +216,7 @@ sectionCopyErrors('Blockers', payloadSection(`${AGENTS_PATH}/ai-team-producer.md
   .forEach((message) => addError(message));
 const inventory = walkRepository(REPO_ROOT, '', { entries: [], files: new Set(), directories: new Set() });
 validateSingleCopy(inventory, payload);
+validateMarketplace(inventory, payload, manifest);
 validateLicenseNotice(inventory, payload);
 validateMarkdownLinks(inventory, payload);
 validatePayloadPaths(payload);
