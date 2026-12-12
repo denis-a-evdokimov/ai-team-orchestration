@@ -36,30 +36,91 @@ Use the lightest process that fits the work:
 
 ## Install
 
-### Copilot CLI
+Two marketplaces have the plugin. Each marketplace is a channel:
 
-The `awesome-copilot` marketplace is registered by default. Install the plugin from it:
+| Channel | Marketplace | Plugin ID | Version |
+|---|---|---|---|
+| Reviewed | `awesome-copilot`, included with Copilot | `ai-team-orchestration@awesome-copilot` | A milestone that the repository owner chooses |
+| Latest | `ai-team-orchestration`, this repository | `ai-team-orchestration@ai-team-orchestration` | The latest merged version on `main` |
+
+Install the plugin from one marketplace only. In our test with Copilot CLI 1.0.125, a session with both copies turned on loaded each agent and the skill from one copy only, without a warning. A command without the marketplace name, for example `copilot plugin disable ai-team-orchestration`, changed only one of the two copies. Use the full plugin ID in commands. To change the channel, uninstall the plugin from the first marketplace. Then install it from the other one.
+
+### Reviewed channel: Awesome Copilot
+
+The `awesome-copilot` marketplace is registered by default. Install and update the plugin:
 
 ```text
 copilot plugin install ai-team-orchestration@awesome-copilot
-copilot plugin update ai-team-orchestration
+copilot plugin update ai-team-orchestration@awesome-copilot
 ```
 
-The second command updates an existing installation. The `awesome-copilot` marketplace lists the plugin as an [external entry](https://github.com/github/awesome-copilot/blob/main/plugins/external.json). The entry points to a pinned commit of this repository. A new version on `main` reaches the marketplace only after Awesome Copilot updates that pin. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
+The `awesome-copilot` marketplace lists the plugin as an [external entry](https://github.com/github/awesome-copilot/blob/main/plugins/external.json). The entry points to a pinned commit of this repository. At a milestone, the repository owner chooses a new commit, and a reviewed Awesome Copilot pull request moves the pin. Thus this channel can be older than `main`. See [Installing and Using Plugins](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md) for the marketplace commands.
+
+### Latest channel: this repository
+
+This repository is also a marketplace. Its marketplace file is [`.github/plugin/marketplace.json`](./.github/plugin/marketplace.json). Register the repository and install the plugin:
+
+```text
+copilot plugin marketplace add denis-a-evdokimov/ai-team-orchestration
+copilot plugin install ai-team-orchestration@ai-team-orchestration
+```
+
+Update the plugin to the latest merged version:
+
+```text
+copilot plugin update ai-team-orchestration@ai-team-orchestration
+```
+
+The marketplace file gives the plugin root as a relative source. Thus you get the plugin from the branch that you registered, by default `main`. A merge to `main` reaches this channel at once. In our test with Copilot CLI 1.0.125, `copilot plugin update` installed the newest commit of the registered branch. A separate `copilot plugin marketplace update` was not necessary.
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. This repository has not verified VS Code with the version 2.3.0 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.3.0 package.
+
+### GitHub Copilot app
+
+Click **Customize** in the app sidebar. Install the plugin from `awesome-copilot`, or [add this repository as a marketplace](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#adding-a-plugin-marketplace) and install the plugin from it. To turn off a copy, click **Installed** and use the toggle next to the plugin.
 
 ### Local development
 
-Load the plugin root from a checkout for one Copilot CLI session:
+Use one of these routes to try changes before they are merged.
+
+For one Copilot CLI session, load the plugin root from a checkout:
 
 ```text
 copilot --plugin-dir ./plugins/ai-team-orchestration
 ```
 
 In that session, `/plugin list` shows the plugin under **External Plugins**. Version 2.1.1 moved the plugin root into `plugins/ai-team-orchestration`. A route that points at the repository root does not find the plugin.
+
+For all sessions, also in the GitHub Copilot app, register a checkout as a folder marketplace. The same marketplace file serves the folder.
+
+1. Register the folder of the checkout or worktree that has your changes, and install the plugin from it. In the app, use the marketplace settings in **Customize**. In Copilot CLI, run:
+
+   ```text
+   copilot plugin marketplace add PATH-TO-CHECKOUT
+   copilot plugin install ai-team-orchestration@ai-team-orchestration
+   ```
+
+   The plugin loads live from `PATH-TO-CHECKOUT/plugins/ai-team-orchestration`. Nothing is copied.
+2. Turn off the Awesome Copilot copy, so that only your copy loads. In the app, click **Customize** > **Installed** and use the toggle. In Copilot CLI, run:
+
+   ```text
+   copilot plugin disable ai-team-orchestration@awesome-copilot
+   ```
+
+   In our test with both copies turned on, the session used the Awesome Copilot copy and did not show the changes.
+3. Start a new session after each change. You do not need `copilot plugin update`. A session loads the folder as it is at the start of the session, with its checked-out branch and its uncommitted changes.
+
+The folder and the GitHub repository give the same marketplace name, `ai-team-orchestration`. Thus you can register only one of them at a time. To go back to the Awesome Copilot copy, run:
+
+```text
+copilot plugin uninstall ai-team-orchestration@ai-team-orchestration
+copilot plugin marketplace remove ai-team-orchestration
+copilot plugin enable ai-team-orchestration@awesome-copilot
+```
+
+The `uninstall` command turns off the folder copy and does not change the folder. We tested these steps with Copilot CLI 1.0.125 in an isolated Copilot home. We did not test them with this plugin in the GitHub Copilot app.
 
 ## Quick Start
 
@@ -136,6 +197,7 @@ Version 2:
 ## Repository Layout
 
 ```text
+.github/plugin/marketplace.json  Marketplace file of the latest channel and of folder registrations
 plugins/ai-team-orchestration/   The plugin root. Installs copy only this folder.
   plugin.json                    Agent Plugins 1.0 manifest
   README.md                      Marketplace description

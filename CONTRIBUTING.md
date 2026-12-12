@@ -26,6 +26,7 @@ npm test
 The validator checks:
 
 - the Agent Plugins 1.0 manifest fields and `$schema`;
+- the marketplace file `.github/plugin/marketplace.json`. It is the only marketplace file in the places that Copilot CLI and VS Code read, and its name is `ai-team-orchestration`. Its one plugin entry has only `name`, `description`, `version` and `source`. The name, description and version equal those in `plugin.json`, and the source is `./plugins/ai-team-orchestration`;
 - the exact file set of the plugin root: regular UTF-8 files only, with no links, hard links, extra files or extra folders;
 - the constrained frontmatter fields, the stable agent IDs, the `include-custom-instructions: true` agent setting and the skill name;
 - that no plugin manifest, skill, agent or copy of a plugin file exists outside the plugin root;
@@ -39,7 +40,7 @@ It does not claim full YAML or JSON Schema validation. The Awesome Copilot gates
 
 ## Smoke test
 
-For packaging or content changes, test the plugin root with GitHub Copilot CLI before review.
+For packaging or content changes, test the plugin root with GitHub Copilot CLI before review. To use the changes in all sessions, also in the GitHub Copilot app, register the checkout as a folder marketplace. The README section [Local development](./README.md#local-development) gives the steps.
 
 1. List the plugin and its skill from the checkout:
 
@@ -122,11 +123,25 @@ Do the comparison before you run another Copilot CLI command. In our test, Copil
 
 The Awesome Copilot [external plugin gates](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/CONTRIBUTING.md#L213-L346) run the same kind of install check. They also check the manifest and run `vally lint`.
 
+Before the merge, you can also install a pushed pull request branch through the marketplace of this repository. Use the isolated home of step 1, and run:
+
+```powershell
+copilot plugin marketplace add "denis-a-evdokimov/ai-team-orchestration#<branch name>"
+copilot plugin install ai-team-orchestration@ai-team-orchestration
+```
+
+The installed folder is `$env:COPILOT_HOME\installed-plugins\ai-team-orchestration\ai-team-orchestration`. Compare it with the plugin root of the branch as in step 4.
+
 ## Release
 
-1. Change the plugin in `plugins/ai-team-orchestration/`. Set a new SemVer `version` in `plugin.json`.
+The plugin has two channels. [ADR 0003](./docs/decisions/0003-latest-channel-marketplace.md) records this decision.
+
+- Latest: the marketplace of this repository. A merge to `main` reaches it at once.
+- Reviewed: the Awesome Copilot entry. It stays at its pinned commit until the repository owner moves it at a milestone.
+
+1. Change the plugin in `plugins/ai-team-orchestration/`. Set a new SemVer `version` in `plugin.json`, and the same version in `.github/plugin/marketplace.json`. `npm run validate` checks that the two versions are equal.
 2. Run the local validation and the smoke test.
-3. The repository owner merges the pull request with a merge commit. The merge commit on `main` is the release. This repository does not use tags.
+3. The repository owner merges the pull request with a merge commit. The merge commit on `main` is the release, and the latest channel serves it at once. This repository does not use tags.
 4. Run the install check for the merge commit.
 
-A catalog entry, for example in Awesome Copilot, pins the plugin with `source.path` `plugins/ai-team-orchestration`, the full merge commit SHA, and the same version. A change to the Awesome Copilot entry needs the repository owner's approval and follows the public Awesome Copilot workflow.
+At a milestone, the repository owner can choose a release for the reviewed channel. The Awesome Copilot entry pins the plugin with `source.path` `plugins/ai-team-orchestration`, the full merge commit SHA, and the same version. A change to the Awesome Copilot entry needs the repository owner's approval and follows the public Awesome Copilot workflow.
