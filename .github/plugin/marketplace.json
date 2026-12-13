@@ -10,7 +10,7 @@
     {
       "name": "ai-team-orchestration",
       "description": "Run a lightweight, role-separated AI development team with flexible tools, developer-selected models, proportionate planning, and optional QA.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "source": "./plugins/ai-team-orchestration"
     }
   ]

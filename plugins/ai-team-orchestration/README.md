@@ -18,8 +18,9 @@ The agents intentionally omit `tools` and `model` frontmatter. They inherit the 
 
 `/ai-team-orchestration` provides:
 
+- delivery rules for cost, speed, independent work, and milestones;
+- planning templates: the planning and tracking section, milestones, work plans, status notes, and handovers;
 - a concise project brief template;
-- a proportional work-plan template;
 - brainstorm guidance with distinct perspectives;
 - practical anti-patterns for multi-agent work.
 
@@ -30,6 +31,24 @@ Plan -> Implement -> Test -> optional review or QA -> Merge -> update project st
 ```
 
 Use the lightest process that fits the work. Small changes can proceed directly; substantial or risky changes benefit from a short plan, independent review, or dedicated QA.
+
+## Planning and Tracking
+
+The plugin does not choose where your work state lives. Add a **Planning and tracking** section to your repository instructions, for example `AGENTS.md`. For each role, name the place and the tool or route that reaches it. An example for a project on GitHub:
+
+| Role | Place | Route |
+|---|---|---|
+| Backlog | Open GitHub milestones, in priority order | `gh` |
+| Milestone | A GitHub milestone | `gh` |
+| Slice | One GitHub issue for each pull request | `gh` |
+| Status note | A pinned issue that agents edit in place | `gh` |
+| Handover | The pull request description | `gh` |
+| Decision | The pull request, and decision records in the repository | `gh` for the pull request; Git for the records |
+| Bug | A GitHub issue with the `bug` label | `gh` |
+
+A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, the decisions that only you make, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. The [planning templates](./skills/ai-team-orchestration/references/sprint-plan-template.md) have a template for the section.
+
+If the section is missing, the Producer proposes one from what the repository already uses, and you confirm it once. Knowledge that changes with the code, such as the architecture and decision records, stays in the repository. A team agent that runs as a subagent gets the section only in clients that give it the repository instructions. See [Delegation and Repository Instructions](#delegation-and-repository-instructions).
 
 ## Quick Start
 
@@ -88,7 +107,7 @@ The Dev and Producer instructions also tell these agents to read the repository 
 - Dev implements and verifies but never merges or claims independent approval.
 - QA is optional and independently verifies behavior without fixing application source.
 - Repository contribution policy and platform protections define Git and merge behavior.
-- Important context and bugs live in durable project files or issue trackers, not only chat.
+- Knowledge that changes with the code lives in the repository. Work state lives where the project's planning and tracking section says, not only in chat.
 
 ## Origin
 

@@ -212,8 +212,10 @@ for (const agentId of EXPECTED_AGENT_IDS) {
 }
 validateSkill(payload);
 const payloadSection = (relativePath) => ({ label: payloadLabel(relativePath), text: readPayloadText(payload, relativePath) });
-sectionCopyErrors('Blockers', payloadSection(`${AGENTS_PATH}/ai-team-producer.md`), payloadSection(`${SKILL_PATH}/SKILL.md`))
-  .forEach((message) => addError(message));
+// SKILL.md repeats these sections of the Producer agent. A file-wide error, such as HTML, is reported once.
+const sharedSectionErrors = new Set(['Delivery Rules', 'Blockers'].flatMap((heading) => sectionCopyErrors(
+  heading, payloadSection(`${AGENTS_PATH}/ai-team-producer.md`), payloadSection(`${SKILL_PATH}/SKILL.md`))));
+sharedSectionErrors.forEach((message) => addError(message));
 const inventory = walkRepository(REPO_ROOT, '', { entries: [], files: new Set(), directories: new Set() });
 validateSingleCopy(inventory, payload);
 validateMarketplace(inventory, payload, manifest);

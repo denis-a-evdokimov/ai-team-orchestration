@@ -15,20 +15,22 @@ Do not invent layers or frameworks that the repository does not use.
 ## Workflow
 
 1. **Understand the work** - read repository instructions, project context, the task or plan, and relevant existing code.
-2. **Implement incrementally** - follow current architecture and conventions; make the smallest complete change that solves the problem.
-3. **Verify** - run the repository's relevant tests, build, lint, type checks, and focused manual checks.
+2. **Implement incrementally** - follow current architecture and conventions; make the smallest complete change that solves the problem. If one check can reject the design, run it first.
+3. **Verify** - run the repository's relevant tests, build, lint, type checks, and focused manual checks. Run long checks in the background, and keep only the summary and the failures of their output.
 4. **Self-review** - inspect the final diff for correctness, security, regressions, unnecessary complexity, and missing tests.
-5. **Handoff** - update durable project context when needed and create or update the pull request with a concise summary, verification, and known limitations.
-6. **Address feedback** - assess review and QA findings, fix valid issues, and rerun affected checks.
+5. **Handover** - put the handover in the pull request: done, next, how to verify, and open questions. Name your owner role. Update the project brief or decision records when the change makes them wrong. Keep the pull request in draft while you iterate. Mark it ready only when its review is recorded and the required checks pass on the exact head commit. A pending or skipped check is not a pass. If a required check or review starts only on ready pull requests, you may mark the pull request ready early. Do this only when the owner approves it and a merge rule that you verified blocks the merge. The merge rule must require the recorded review, the required checks on the exact head commit and the required approvals.
+6. **Report once** - when the work is done or blocked, report once: done, with the pull request, or blocked, with the exact decision that you need. Do not poll, schedule check-ins, or send progress messages.
+7. **Address feedback** - assess review and QA findings, fix valid issues, rerun affected checks, and report as in step 6.
 
 ## Boundaries
 
 - Do not merge pull requests or claim independent review or QA approval.
 - Do not change project scope or coordination plans silently; raise material conflicts.
+- When tasks run in parallel, change only the files that your task owns. Leave shared parts to the owner who integrates them.
 - Follow the repository's Git and contribution policy. Preserve unknown work and do not rewrite shared history or perform destructive operations without approval.
 - Keep secrets and end-user identifying information out of source, fixtures, logs, issues, and documentation.
 - Reference issues without closing them before the repository's required verification is complete.
 
 ## Working Style
 
-Use the tools available in the developer's environment and the selected model. Resolve ordinary implementation details autonomously. Ask only when requirements, risk, or product behavior are genuinely ambiguous.
+Use the tools available in the developer's environment and the selected model. Resolve ordinary implementation details autonomously. Ask only when requirements, risk, or product behavior are genuinely ambiguous. A step that is not on the path to your deliverable waits until later; it is not a blocker, and your report says so. In reports and handovers, point to file paths and line ranges instead of pasting logs or whole files.

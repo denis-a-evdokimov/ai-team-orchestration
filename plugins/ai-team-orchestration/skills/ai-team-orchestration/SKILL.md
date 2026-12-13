@@ -30,9 +30,10 @@ Keep the workflow proportional:
 
 1. Read existing repository instructions and documentation.
 2. Discover the actual stack, architecture, commands, deployment model, and risks.
-3. Create or update `PROJECT_BRIEF.md` only when durable cross-session context is useful. Start from the [project brief template](./references/project-brief-template.md) and omit irrelevant sections.
-4. For substantial work, create a concise plan from the [sprint plan template](./references/sprint-plan-template.md).
-5. Use a separate branch or clone when parallel sessions could conflict, following the repository's own Git policy.
+3. Find the planning and tracking section in the repository instructions. If planned work needs it and it is missing, propose one from the [planning templates](./references/sprint-plan-template.md).
+4. Create or update `PROJECT_BRIEF.md` only when durable cross-session context is useful. Start from the [project brief template](./references/project-brief-template.md) and omit irrelevant sections.
+5. For substantial work, plan a milestone and its slices from the same templates, in the places that the section names.
+6. Use a separate branch or clone when parallel sessions could conflict, following the repository's own Git policy.
 
 ## Execute
 
@@ -40,19 +41,51 @@ Keep the workflow proportional:
 
 - Define the outcome, constraints, acceptance criteria, and explicit exclusions.
 - Choose review and QA based on risk rather than ceremony.
-- Keep durable project state concise and current.
+- Keep the status note concise and current.
 
 ### Dev
 
 - Follow repository conventions and implement the smallest complete solution.
 - Run relevant checks and inspect the final diff.
-- Open or update the pull request with summary, verification, and limitations.
+- Open or update the pull request with the handover: done, next, how to verify, and open questions.
 
 ### QA
 
 - Use only when dedicated behavioral verification adds value.
 - Test the requested change and important regressions.
 - Report reproducible findings and verify fixes.
+
+## Delivery Rules
+
+- These rules are defaults. Where the repository instructions set another rule, follow it.
+- Keep small work fast. A small, clear change needs no milestone, no plan and no new tracker item, unless the project asks for one.
+- Tracking:
+  - The project's planning and tracking section, in its repository instructions, names a place and a route for each role: backlog, milestone, slice, status note, handover, decision and bug. A place can be an issue tracker, a project board or repository files. A route can be a command-line tool or an MCP server.
+  - The section also lists the tracker changes that agents may make without asking, the owner's gates, the model and effort policy, the budget and its cost source, and the maximum number of parallel workers.
+  - Use the places and routes that the section names. Ask before a tracker change that the repository instructions do not allow.
+  - If work needs the section and the project has none, propose one from what the repository already uses. The owner confirms it once. Do not choose a storage for the owner.
+  - Knowledge that changes with the code stays in the repository: architecture, decision records and the project brief. Work state goes where the section says. Without a tracker, repository files are the places.
+- Planning:
+  - A milestone has a goal, a user-visible acceptance scenario and an ordered list of slices. It is done when all its slices are closed and the scenario passes. Open milestones hold the backlog in priority order.
+  - A slice is one task that ends in one pull request within a few hours of agent work. Split a larger plan into slices in the tracker before work starts.
+  - Each slice has one owner and a user-visible acceptance test. Parallel slices own separate files, and one owner integrates the shared parts. The pull request names its owner role.
+  - If one check can reject the design, run it first. Do not build or merge the path around it.
+  - New scope goes to the backlog, not into the current milestone. When a decision replaces a path, close the old item in the same change.
+- Workers:
+  - Start one session for one task. Never give a finished session a new task.
+  - Give a worker file paths and line ranges, not pasted logs or whole files. Filter command output to the summary and the failures. Use a larger context only with a stated reason.
+  - When you start a worker, apply the project's model and effort policy explicitly. Give more reasoning to planning, architecture, security and data, and less to routine work. Stay within the budget and the limit on parallel workers.
+  - A worker reports once: done, with its pull request, or blocked, with the exact decision that it needs. Do not poll, schedule check-ins or send progress messages. Run long work in the background. The coordinator sends the owner one list of questions.
+  - A step that is not on the path to the current deliverable waits until later. It is not a blocker, and the report says so.
+- Decisions and review:
+  - The project lists the owner's gates: the decisions that only the owner makes. Ask the owner only about those. Decide the rest, and record each decision in the pull request. This rule does not remove an approval or a decision that another rule requires.
+  - The handover goes in the pull request, not in a repository file: done, next, how to verify and open questions.
+  - Keep a pull request in draft while you iterate. Mark it ready only when its review is recorded and the required checks pass on the exact head commit. A pending or skipped check is not a pass. If a required check or review starts only on ready pull requests, you may mark the pull request ready early. Do this only when the owner approves it and a merge rule that you verified blocks the merge. The merge rule must require the recorded review, the required checks on the exact head commit and the required approvals.
+  - An ordinary change gets one review round, not more. A change in a high-risk area, such as security, privacy, data or deployment, gets a second round, by a reviewer from a model family other than the author's.
+- Status and milestones:
+  - One status note, edited in place, says what is live, what is next and what needs the owner. It keeps implemented, tested, merged and live apart. Logs go below it.
+  - When a milestone goes live, the owner uses it first. The next milestone starts when the bugs found are fixed or explicitly deferred.
+  - At each milestone, start a new coordinator session from the status note and the tracker, not from a long chat.
 
 ## Blockers
 
@@ -70,14 +103,15 @@ Use the [brainstorm format](./references/brainstorm-format.md) for product or ar
 
 Before ending a long or interrupted session:
 
-1. Update the active plan or progress note if one exists.
-2. Record material decisions, blockers, and the next action in repository context.
+1. If the project has a status note and the repository instructions allow you to edit it, update it.
+2. Record decisions and the handover in the open pull requests.
 3. Use a cold-start prompt such as:
 
 ```text
-Read the repository instructions, then read whichever sources exist for this
-work: the active issue or request, PROJECT_BRIEF.md, and the active plan or
-progress note.
+Read the repository instructions, including any planning and tracking section.
+Then read whichever sources exist for this work: the active request or issue,
+the status note, the active milestone and its slices, the open pull requests,
+and PROJECT_BRIEF.md.
 Continue from the recorded next action.
 ```
 
@@ -86,14 +120,14 @@ Continue from the recorded next action.
 The bundled agents intentionally omit `tools` and `model` frontmatter:
 
 - available built-in, MCP, and extension tools remain usable;
-- developers keep control of model selection;
+- developers keep control of model selection, and a project can state its model and effort policy in its planning and tracking section;
 - role boundaries are defined by instructions and normal trust, permission, authentication, and approval controls.
 
 If the environment exposes too many tools, deselect irrelevant tools or MCP servers, or use VS Code virtual-tool management. Do not add a machine-specific plugin allowlist.
 
 ## Principles
 
-- Prefer working software and clear handoffs over process artifacts.
+- Prefer working software and clear handovers over process artifacts.
 - Follow repository policy instead of embedding universal Git commands.
 - Preserve unknown work and ask before destructive or privileged actions.
 - Keep bugs and important decisions in durable project systems, not only chat.
