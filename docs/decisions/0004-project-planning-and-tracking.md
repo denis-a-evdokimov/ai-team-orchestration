@@ -4,7 +4,7 @@
 - Date: 2026-12-13
 - Decided by: the repository owner asked for project rules on how to plan and track work, without a storage that the plugin chooses, and selected the four themes of the delivery rules (2026-12-13). Agent (Claude Opus 5.5) designed the roles, the section and the split between the repository and the tracker.
 - Review: see the pull request `## Review` section
-- Links: pull request (to be added); how subagents get the repository instructions: [plugin README](../../plugins/ai-team-orchestration/README.md#delegation-and-repository-instructions)
+- Links: pull request [#27](https://github.com/denis-a-evdokimov/ai-team-orchestration/pull/27); how subagents get the repository instructions: [plugin README](../../plugins/ai-team-orchestration/README.md#delegation-and-repository-instructions)
 
 ## Context
 
