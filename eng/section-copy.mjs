@@ -28,7 +28,10 @@ const readable = (line) => line
   .replace(/&#[xX]([0-9a-fA-F]{1,6});/g, (_, hex) => codePoint(Number.parseInt(hex, 16)))
   .normalize('NFKC');
 const letters = (text) => readable(text).replace(/[^\p{L}]/gu, '').toLowerCase();
-const hasWord = (line, word) => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu').test(readable(line));
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// The name, also with other white space between its words, and not as part of a longer word.
+const hasWord = (text, name) => new RegExp(
+  `(?<!\\p{L})${name.trim().split(/\s+/).map(escapeRegExp).join('\\s+')}(?!\\p{L})`, 'iu').test(readable(text));
 
 // HTML can hide a fence or a heading from a line-based check, or add a heading of its own.
 function htmlErrors(label, lines) {
@@ -45,29 +48,29 @@ function fenceErrors(label, lines, end, heading) {
 }
 
 // The first line of the lines that end at a setext underline, or -1. It may include more lines than
-// the paragraph of the heading; a false positive only asks for a rephrased line.
+// the paragraph of the heading; a false positive only asks for a rephrased line. An ATX heading
+// cannot continue a paragraph, so the lines start after it.
 function setextStart(lines, underline) {
   if (underline === 0 || !SETEXT_UNDERLINE.test(content(lines[underline])) || BLANK.test(lines[underline - 1])) {
     return -1;
   }
   let start = underline - 1;
-  while (start > 0 && !BLANK.test(lines[start - 1])) {
+  while (start > 0 && !BLANK.test(lines[start - 1]) && !ATX_HEADING.test(content(lines[start - 1]))) {
     start -= 1;
   }
   return start;
 }
 
 // Lines that name the section: their letters spell the name, as in "- Blockers:" or "## _Blockers_", or
-// they are part of a heading that contains the name, as in "## [Blockers](#x)" or a setext heading.
+// they are part of a heading that contains the name, as in "## [Blockers](#x)" or a setext heading,
+// also when a setext heading wraps the name over two lines.
 function otherNameErrors(label, lines, headingIndex, heading) {
   const named = new Set(lines.flatMap((line, index) => (
     letters(line) === letters(heading) || (ATX_HEADING.test(content(line)) && hasWord(line, heading)) ? [index] : [])));
   lines.forEach((_, underline) => {
     const start = setextStart(lines, underline);
-    for (let index = start; index >= 0 && index < underline; index += 1) {
-      if (hasWord(lines[index], heading)) {
-        named.add(index);
-      }
+    if (start >= 0 && hasWord(lines.slice(start, underline).map(content).join(' '), heading)) {
+      named.add(start);
     }
   });
   named.delete(headingIndex);

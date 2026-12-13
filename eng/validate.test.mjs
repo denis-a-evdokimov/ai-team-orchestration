@@ -262,6 +262,28 @@ test('section copy check fails closed on forms that can hide a difference', asyn
   }
 });
 
+test('section copy check finds a section name of two words in another heading', async (context) => {
+  const list = '- One.\n- Two.';
+  const agent = { label: 'agent.md', text: `# Agent\n\n## Delivery Rules\n\n${list}\n\n## Next\n` };
+  const skill = (text) => ({ label: 'SKILL.md', text });
+  const withExtra = (extra) => skill(`# Skill\n\n## Delivery Rules\n\n${list}\n\n## Next\n${extra}`);
+  for (const [name, copy, pattern] of [
+    ['an equal copy', withExtra(''), null],
+    ['a setext heading that wraps the name', withExtra('\nDelivery\nRules\n---\n'), /SKILL\.md line 10 also names the "Delivery Rules" section/],
+    ['a wrapped setext heading in a block quote', withExtra('\n> Delivery\n> Rules\n> ---\n'), /SKILL\.md line 10 also names the "Delivery Rules" section/],
+    ['a wrapped setext heading below the section heading', skill(`# Skill\n\n## Next\n\n## Delivery Rules\nDelivery\nRules\n---\n\n${list}\n`), /SKILL\.md line 6 also names the "Delivery Rules" section/],
+  ]) {
+    await context.test(name, () => {
+      const errors = sectionCopyErrors('Delivery Rules', agent, copy);
+      if (pattern === null) {
+        assert.deepEqual(errors, []);
+      } else {
+        assert.match(errors.join('\n'), pattern);
+      }
+    });
+  }
+});
+
 test('validator rejects unresolved relative Markdown links', (context) => {
   const targetRoot = createRepositoryCopy(context);
   mutateText(
