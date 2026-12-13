@@ -27,7 +27,7 @@
 We chose option 3:
 
 - The plugin names seven roles: backlog, milestone, slice, status note, handover, decision and bug.
-- The project's section gives the place and the route for each role. It also lists the tracker changes that agents may make without asking. Agents ask before other tracker changes.
+- The project's section gives the place and the route for each role. It also lists the tracker changes that agents may make without asking. Agents ask before a tracker change that the repository instructions do not allow.
 - The same section holds the delivery settings of the project: the owner's gates, the model and effort policy, the budget and its cost source, and the maximum number of parallel workers. The plugin names no models and no numbers.
 - If work needs the section and a project has none, the Producer proposes one from what the repository already uses. The owner confirms it once. The plugin does not choose a storage.
 - The split is fixed. Knowledge that changes with the code stays in the repository: architecture, decision records and the project brief. Work state goes where the section says. Without a tracker, repository files are the places. Handovers go in pull requests.
@@ -47,7 +47,7 @@ flowchart LR
 
 - Positive: a project keeps its tracker. All sessions and branches see the same work state. The delivery rules work with each tracker.
 - Positive: a small, clear change needs no section and no tracker item.
-- Negative: a project writes one more section. Agents need a route to the tracker and access to it. A tracker change that the section does not allow needs a question to the owner.
+- Negative: a project writes one more section. Agents need a route to the tracker and access to it. A tracker change that the repository instructions do not allow needs a question to the owner.
 - Negative: a client that does not give the repository instructions to a subagent leaves the subagent without the section. Then the delegation prompt must carry the necessary part, as the plugin README says.
 - Negative: the delivery rules are in two plugin files. The validator keeps the two copies identical.
 - Follow-up: the behavioral evidence for this change is one written turn for each scenario. Live use can show other behavior.
