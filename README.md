@@ -16,10 +16,13 @@ Nova, Sage, and Milo are adaptive perspectives inside the Dev agent, not mandato
 
 The `ai-team-orchestration` skill includes:
 
+- delivery rules for cost, speed, independent work, and milestones, learned from multi-agent projects;
+- planning templates: the planning and tracking section, milestones, work plans, status notes, and handovers;
 - a concise project brief template;
-- a proportional work-plan template;
 - brainstorm guidance with distinct perspectives;
 - practical anti-patterns learned from multi-agent projects.
+
+Each project decides where its work state lives. The [plugin README](./plugins/ai-team-orchestration/README.md#planning-and-tracking) explains the **Planning and tracking** section of the repository instructions.
 
 ## Default Workflow
 
@@ -75,7 +78,7 @@ The marketplace file gives the plugin root as a relative source. Thus you get th
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.3.0 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.4.0 package.
 
 ### GitHub Copilot app
 
@@ -182,6 +185,12 @@ Keep the stable agent IDs:
 Adapt role personalities and project perspectives as needed. QA and independent review are optional unless repository policy or risk makes them necessary.
 
 ## Versions
+
+Version 2.4.0 adds **Delivery Rules** for cost, speed, independent work and milestones. They come from lessons of a private project. The Producer agent and the skill have the same section, and `npm run validate` keeps the two copies identical. Each rule takes one or two lines, and small, clear changes stay fast: they need no milestone, no plan and no new tracker item.
+
+- Planning and tracking: a project writes a **Planning and tracking** section in its repository instructions. For each role (backlog, milestone, slice, status note, handover, decision and bug), it names the place and the tool or route that reaches it. It also lists the tracker changes that agents may make without asking, the owner's gates, the model and effort policy, the budget and its cost source, and the maximum number of parallel workers. Without the section, the Producer proposes one, and the owner confirms it once. The plugin does not choose a storage. Knowledge that changes with the code stays in the repository. Work state goes where the section says, and repository files are the fallback. [ADR 0004](./docs/decisions/0004-project-planning-and-tracking.md) records this decision.
+- Templates: the planning templates add the section, a milestone, a status note and a handover in the pull request. A worker kickoff replaces the Dev handoff, and the status note replaces the progress note. The brief template and the anti-patterns now point to the section.
+- Dev and QA: a worker reports once, done or blocked. The Dev keeps a pull request in draft until its review is recorded and the required checks pass on the exact head commit.
 
 Version 2.3.0 adds the same **Blockers** section to the skill. An agent that coordinates from the skill without the Producer agent now gets this guidance. `npm run validate` keeps the two sections identical. The approval rule of the Producer now says that a read that the repository permissions allow is not credential-bearing if it does not reveal a credential. Before, "credential-bearing" could cover an authenticated read, for example `gh run view`. The Dev and QA agents and the references do not change.
 
