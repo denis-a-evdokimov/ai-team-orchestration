@@ -1,6 +1,6 @@
 # PROJECT_BRIEF.md Template
 
-Use this only when the project benefits from durable context across sessions. Keep it concise and omit irrelevant sections.
+Use this only when the project benefits from durable context across sessions. Keep it concise and omit irrelevant sections. The brief holds knowledge that changes with the code. Work state goes where the planning and tracking section of the repository instructions says.
 
 ```markdown
 # PROJECT_BRIEF.md - [Project Name]
@@ -42,6 +42,7 @@ Use this only when the project benefits from durable context across sessions. Ke
 - Test: [verified commands]
 - Deploy: [verified process or not applicable]
 - Repository rules: [links to contribution/security instructions]
+- Planning and tracking: [link to the section in the repository instructions]
 
 ## 6. Safety and Constraints
 
@@ -51,20 +52,15 @@ Use this only when the project benefits from durable context across sessions. Ke
 
 ## 7. Current State
 
-**Working**
-- [item]
+- Status note: [link to the place that the planning and tracking section names]
+- Known issues: [link to the bug list]
 
-**Known issues**
-- [issue/link]
-
-**Next**
-- [next outcome]
-
-## 8. Team and Handoff
+## 8. Team and Handover
 
 - Producer: scope, coordination, and merge
 - Dev: implementation and verification
 - QA: optional independent behavioral verification
+- Handover: in each pull request
 
 ## Onboarding checklist (add to brief)
 
@@ -75,7 +71,7 @@ Use this only when the project benefits from durable context across sessions. Ke
 
 ## Where to record decisions
 
-- Add short entries to DECISIONS.md or create an issue with the decision tag. Each entry should include: title, date, owner, 1-line summary, rationale, and link to PR/issue.
+- Record each decision in its pull request. Record a significant decision where the planning and tracking section says, for example as a decision record. Each entry should include: title, date, owner, 1-line summary, rationale, and link to PR/issue.
 
-Record material decisions, blockers, and the next action here or in the active plan. Use GitHub Issues or the repository's tracker for bugs and follow-up work.
+Record the current state, blockers, and the next action in the status note. Record bugs and follow-up work where the planning and tracking section says.
 ```

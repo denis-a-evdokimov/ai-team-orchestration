@@ -8,7 +8,10 @@
 | Universal Git command recipes | Follow repository contribution and branch policy | Projects use different remotes, protections, and merge strategies. |
 | Rewriting shared history or discarding unknown work | Preserve work and coordinate destructive actions | Parallel sessions and contributors may depend on existing state. |
 | Large plans that duplicate project documentation | Record only outcomes, constraints, decisions, and next actions | Concise context is easier to maintain and recover. |
-| Bugs and decisions kept only in chat | Use the repository's issue tracker and durable context | Future sessions can discover them. |
+| Bugs and decisions kept only in chat | Record them where the project's planning and tracking section says | Future sessions can discover them. |
+| Progress notes and handovers in repository files that parallel sessions share | One status note where the planning and tracking section says; handovers in pull requests | A file on one branch is stale on the others, and edits conflict. |
+| A long coordinator chat as project memory | The status note and the tracker; one session for each task, and a new coordinator session for each milestone | A long chat costs more on each turn, and compaction loses detail. |
+| Progress messages, polling, and scheduled check-ins | One report from each worker: done or blocked | Each message costs a turn and interrupts the owner. |
 | QA fixes application source | QA reports behavior; Dev implements fixes | Separation preserves independent verification. |
 | Treating every automated suggestion as a requirement | Assess relevance, confidence, scope, and practical risk | Review should improve the product, not expand scope without limit. |
 
@@ -28,5 +31,5 @@
 
 ## Decision logging guidance
 
-- Record material decisions in a DECISIONS.md or the repository issue tracker with: title, date, owner, decision summary (1 line), rationale, and link to related PR/issue.
+- Record each decision in its pull request. Record a significant decision where the project's planning and tracking section says, with: title, date, owner, decision summary (1 line), rationale, and link to related PR/issue.
 - Keep entries short and searchable; record the next action when a decision defers work.
