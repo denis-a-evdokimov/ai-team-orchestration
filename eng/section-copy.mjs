@@ -1,9 +1,9 @@
-// SKILL.md repeats a guidance section of the Producer agent. An agent that coordinates from the skill
+// SKILL.md repeats guidance sections of the Producer agent. An agent that coordinates from the skill
 // alone reads only SKILL.md, and a plugin cannot share one file between an agent and a skill.
-// This check keeps the two copies identical. It reads lines, not Markdown, so it fails closed on the
-// forms that a line-based reader cannot follow: the files contain no HTML, no code fence comes before
-// the end of the section, each file has the heading line once, no other line or heading names the
-// section, and the section is a plain bullet list without square brackets. It accepts
+// This check keeps the two copies of one section identical. It reads lines, not Markdown, so it fails
+// closed on the forms that a line-based reader cannot follow: the files contain no HTML, no code fence
+// comes before the end of the section, each file has the heading line once, no other line or heading
+// names the section, and the section is a plain bullet list without square brackets. It accepts
 // false positives instead of parsing, as the link checks do. Like the other checks, it finds mistakes in
 // reviewed changes; it is no defense against deliberate obfuscation, for example look-alike characters.
 

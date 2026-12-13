@@ -193,10 +193,12 @@ test('validator enforces the skill identity and frontmatter', async (context) =>
   }
 });
 
-test('validator keeps the Blockers section of SKILL.md equal to the Producer agent', async (context) => {
+test('validator keeps the shared sections of SKILL.md equal to the Producer agent', async (context) => {
   for (const [name, file, oldText, newText, pattern] of [
     ['changed bullet in SKILL.md', [...SKILL, 'SKILL.md'], 'report that exact decision.', 'report the decision.', /SKILL\.md "## Blockers" section must equal the one in plugins\/ai-team-orchestration\/com\.github\.copilot\/agents\/ai-team-producer\.md\. They differ first in section line 5\./],
     ['missing section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Blockers', '## Obstacles', /ai-team-producer\.md must contain exactly one line "## Blockers"; it contains 0\./],
+    ['changed Delivery Rules bullet in SKILL.md', [...SKILL, 'SKILL.md'], 'Run long work in the background.', 'Run long work in a loop.', /SKILL\.md "## Delivery Rules" section must equal the one in plugins\/ai-team-orchestration\/com\.github\.copilot\/agents\/ai-team-producer\.md\. They differ first in section line \d+\./],
+    ['missing Delivery Rules section in the Producer agent', [...AGENTS, 'ai-team-producer.md'], '## Delivery Rules', '## Delivery', /ai-team-producer\.md must contain exactly one line "## Delivery Rules"; it contains 0\./],
   ]) {
     await context.test(name, (subtest) => {
       const targetRoot = createRepositoryCopy(subtest);
@@ -204,6 +206,14 @@ test('validator keeps the Blockers section of SKILL.md equal to the Producer age
       assertRejected(targetRoot, pattern);
     });
   }
+
+  await context.test('a file-wide error reported once', (subtest) => {
+    const targetRoot = createRepositoryCopy(subtest);
+    mutateText(pluginPath(targetRoot, ...SKILL, 'SKILL.md'), '## Principles', '## Principles\n\nSee <b>this</b>.');
+    const result = runValidator(targetRoot);
+    assert.equal(result.status, 1, result.stdout);
+    assert.equal(result.stderr.match(/SKILL\.md line \d+ has HTML/g)?.length, 1, result.stderr);
+  });
 });
 
 test('section copy check fails closed on forms that can hide a difference', async (context) => {
