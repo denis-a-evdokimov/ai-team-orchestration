@@ -43,7 +43,7 @@ The plugin does not choose where your work state lives. Add a **Planning and tra
 | Slice | One GitHub issue for each pull request | `gh` |
 | Status note | A pinned issue that agents edit in place | `gh` |
 | Handover | The pull request description | `gh` |
-| Decision | The pull request, and decision records in the repository | Git |
+| Decision | The pull request, and decision records in the repository | `gh` for the pull request; Git for the records |
 | Bug | A GitHub issue with the `bug` label | `gh` |
 
 A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, the decisions that only you make, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. The [planning templates](./skills/ai-team-orchestration/references/sprint-plan-template.md) have a template for the section.

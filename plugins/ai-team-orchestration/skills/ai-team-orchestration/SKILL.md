@@ -80,7 +80,7 @@ Keep the workflow proportional:
 - Decisions and review:
   - The project lists the owner's gates: the decisions that only the owner makes. Ask the owner only about those. Decide the rest, and record each decision in the pull request. This rule does not remove an approval or a decision that another rule requires.
   - The handover goes in the pull request, not in a repository file: done, next, how to verify and open questions.
-  - Keep a pull request in draft while you iterate. Mark it ready only when its review is recorded and the required checks pass on the exact head commit. A pending or skipped check is not a pass.
+  - Keep a pull request in draft while you iterate. Mark it ready only when its review is recorded and the required checks pass on the exact head commit. A pending or skipped check is not a pass. If a required check runs only on ready pull requests, mark the pull request ready for that check, and say in its description that it is not ready to merge.
   - An ordinary change gets one review round, not more. A change in a high-risk area, such as security, privacy, data or deployment, gets a second round, by a reviewer from a model family other than the author's.
 - Status and milestones:
   - One status note, edited in place, says what is live, what is next and what needs the owner. It keeps implemented, tested, merged and live apart. Logs go below it.
@@ -103,14 +103,15 @@ Use the [brainstorm format](./references/brainstorm-format.md) for product or ar
 
 Before ending a long or interrupted session:
 
-1. Update the status note in the place that the planning and tracking section names.
+1. If the project has a status note and the repository instructions allow you to edit it, update it.
 2. Record decisions and the handover in the open pull requests.
 3. Use a cold-start prompt such as:
 
 ```text
-Read the repository instructions and their planning and tracking section.
-Then read whichever sources exist for this work: the status note, the active
-milestone and its slices, the open pull requests, and PROJECT_BRIEF.md.
+Read the repository instructions, including any planning and tracking section.
+Then read whichever sources exist for this work: the active request or issue,
+the status note, the active milestone and its slices, the open pull requests,
+and PROJECT_BRIEF.md.
 Continue from the recorded next action.
 ```
 
