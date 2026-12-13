@@ -57,11 +57,12 @@ Keep the workflow proportional:
 
 ## Delivery Rules
 
+- These rules are defaults. Where the repository instructions set another rule, follow it.
 - Keep small work fast. A small, clear change needs no milestone, no plan and no new tracker item, unless the project asks for one.
 - Tracking:
   - The project's planning and tracking section, in its repository instructions, names a place and a route for each role: backlog, milestone, slice, status note, handover, decision and bug. A place can be an issue tracker, a project board or repository files. A route can be a command-line tool or an MCP server.
   - The section also lists the tracker changes that agents may make without asking, the owner's gates, the model and effort policy, the budget and its cost source, and the maximum number of parallel workers.
-  - Use the places and routes that the section names. Ask before a tracker change that the section does not allow.
+  - Use the places and routes that the section names. Ask before a tracker change that the repository instructions do not allow.
   - If work needs the section and the project has none, propose one from what the repository already uses. The owner confirms it once. Do not choose a storage for the owner.
   - Knowledge that changes with the code stays in the repository: architecture, decision records and the project brief. Work state goes where the section says. Without a tracker, repository files are the places.
 - Planning:
@@ -80,7 +81,7 @@ Keep the workflow proportional:
   - The project lists the owner's gates: the decisions that only the owner makes. Ask the owner only about those. Decide the rest, and record each decision in the pull request. This rule does not remove an approval or a decision that another rule requires.
   - The handover goes in the pull request, not in a repository file: done, next, how to verify and open questions.
   - Keep a pull request in draft while you iterate. Mark it ready only when its review is recorded and the required checks pass on the exact head commit. A pending or skipped check is not a pass.
-  - An ordinary change gets one review round. A change in a high-risk area, such as security, privacy, data or deployment, gets a second round, by a reviewer from a model family other than the author's.
+  - An ordinary change gets one review round, not more. A change in a high-risk area, such as security, privacy, data or deployment, gets a second round, by a reviewer from a model family other than the author's.
 - Status and milestones:
   - One status note, edited in place, says what is live, what is next and what needs the owner. It keeps implemented, tested, merged and live apart. Logs go below it.
   - When a milestone goes live, the owner uses it first. The next milestone starts when the bugs found are fixed or explicitly deferred.
