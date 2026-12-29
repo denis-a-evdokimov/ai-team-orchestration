@@ -43,7 +43,7 @@ ADR 0004 says that the plugin names no models and no numbers. The plugin still n
 - Negative: the brake is an instruction, not a technical limit. A running worker can pass its estimate. The reserve covers a part of this risk, and the account budget is the hard limit.
 - Negative: the usage table can change without notice, and it has only the sessions of one computer. Setup tests it. Without it, the owner reports `/usage`, and only the guided level is available. In Copilot CLI, that number is for one session. In the app, it is for the plan, so the difference between two readings is only an upper limit.
 - Negative: the usage data has list prices. The usage page of a plan can show a different number.
-- Negative: the budget bands and shares are estimates from few projects. Measured costs replace them after the first finished task.
+- Negative: the budget bands and shares are estimates from few projects. They stay fixed until measured milestones show better values. Only the price of a task changes after the first finished task.
 - Negative: the delivery rules are longer. A Producer pays for them in each session.
 
 ## Revisit when
