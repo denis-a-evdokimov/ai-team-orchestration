@@ -27,6 +27,8 @@
 - **Two presets, guided and autonomous.** Guided is the default. The owner can change each gate. In both presets, more budget, paid services, secrets, personal data, deletion and a new public place stay with the owner.
 - **A gate is a question in the client.** Questions come in one numbered list, each with a recommendation. An owner can skip a demo, and the record says so. Silence is not approval. At most three demos wait.
 - **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker, and reserves the credits for its review and one fix. If an agent cannot measure it, setup refuses the autonomous level.
+- **Fixed shares, no fixed price for a task.** The shares of the budget are 8% planning, 45% tasks, 17% Producer, 10% rescue and 20% reserve. Setup estimates the price of a task from the project, and the first finished task replaces the estimate. In one public test, an ordinary session with a standard model at medium effort built and published a small browser game, with tests and a deployment, in 26 model calls for about 100 AI credits. A task in a large codebase or with a strong builder can cost ten times as much.
+- **Setup says when a team is too much.** If one ordinary session can probably build the product, setup recommends that first. The owner chooses.
 - **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, another model of the same vendor reviews, the pull request records that the review is not independent, and a risky change waits for the owner. The Producer still merges.
 - **Up to three workers at any budget,** for independent tasks. Heavy checks on the owner's computer have their own limit.
 - **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain. A demo answers "should we build it?" or "is it good to use?".
@@ -41,7 +43,7 @@ ADR 0004 says that the plugin names no models and no numbers. The plugin still n
 - Negative: the brake is an instruction, not a technical limit. A running worker can pass its estimate. The reserve covers a part of this risk, and the account budget is the hard limit.
 - Negative: the usage table can change without notice, and it has only the sessions of one computer. Setup tests it. Without it, the owner reports `/usage`, and only the guided level is available. In Copilot CLI, that number is for one session. In the app, it is for the plan, so the difference between two readings is only an upper limit.
 - Negative: the usage data has list prices. The usage page of a plan can show a different number.
-- Negative: the budget bands and shares are estimates from few projects. Measured costs replace them after three tasks.
+- Negative: the budget bands and shares are estimates from few projects. Measured costs replace them after the first finished task.
 - Negative: the delivery rules are longer. A Producer pays for them in each session.
 
 ## Revisit when

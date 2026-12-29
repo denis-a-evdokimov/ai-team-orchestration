@@ -53,6 +53,8 @@ Ask at most six questions. Use the client's input request, so that the client sh
 3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits.
 4. **Place.** Where will it run, may it use paid services, and where do heavy checks run: on GitHub or on this PC? Default: local or free static hosting, no paid services, GitHub.
 5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories. If the model list is not visible, do not ask this question. Propose the default in the diff, and ask instead: which models does your model picker show, with the vendor and the category (Powerful, Versatile or Lightweight) of each? Recommend at least one strong and one standard model, from two vendors.
+**Judge the size** as soon as you know the product. If one ordinary session can probably build it, for example one screen, no accounts, no stored data and one release, say so once: one session is much cheaper. A team pays off when the product has several features, needs reviews and releases over time, or must continue without one long chat. Say it above the questions if the idea came with the command, otherwise above the spending plan. Recommend, and let the owner choose. It is not a separate question: he stops, or he continues with his next answer. If he continues, do not say it again.
+
 6. **Approval.** Ask this in step 3, with the spending plan and the files. Recommend an answer: approve, or change a value that you name. Ask nothing else with it, and nothing after it.
 
 ## 3. Show and Write

@@ -37,27 +37,27 @@ If the page is not available, ask the owner for the vendor and the category. The
 | Normal | 8,000 to 25,000 | The roles as above |
 | Large | Over 25,000 | A strong builder is possible for hard tasks |
 
-The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype.
+The bands only guide the choice of models. A small budget is normal for a small product. The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype.
 
 ## Write the Spending Plan
 
-Show the model names, efforts, number of workers and numbers. Mark all numbers as estimates. An example for 10,000 credits:
+Show the model names, efforts, number of workers and numbers. Mark all numbers as estimates. The shares are fixed, and the price of a task depends on the project:
 
-| Item | AI credits |
-|---|---|
-| Planning | 800 |
-| Five tasks, about 900 each: build, review, one fix | 4,500 |
-| Producer | 1,700 |
-| One rescue by a stronger model | 1,000 |
-| Reserve | 2,000 |
+| Item | Share | Small new project, 1,500 credits | Large codebase or strong builder, 10,000 credits |
+|---|---|---|---|
+| Planning | 8% | 120 | 800 |
+| Tasks: build, review, one fix | 45% | five of about 135: 675 | five of about 900: 4,500 |
+| Producer | 17% | 255 | 1,700 |
+| One rescue by a stronger model | 10% | 150 | 1,000 |
+| Reserve | 20% | 300 | 2,000 |
 
-- All planned work is 8,000. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.
-- For another budget, keep the shares and change the number of tasks, not the price of a task. Keep at least 20% as the reserve.
+- Estimate the price of one task from the project: about 50 to 150 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder. Each new session also has a start cost, because it loads its instructions and tools.
+- The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
+- If the milestone needs fewer tasks than the share pays for, propose a smaller budget.
+- The planned work without the reserve is 80% of the budget. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.
 - Tell the owner: the local data shows list prices, and the usage page of a plan can show a different number. The budget uses the list-price number that the query returns.
-- After three tasks, the measured costs replace the estimates. If they are higher, plan fewer tasks.
 - The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget.
 - For "I don't know", plan the trial of 5,000 credits in the same way. No worker starts before the owner approves the plan.
-
 ## Measure the Spend
 
 In the GitHub Copilot app and Copilot CLI, an agent can have a read-only query tool for the local session data, for example `session_store_sql` with the source `local`. This table is not documented and can change, so test it:

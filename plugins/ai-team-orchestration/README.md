@@ -59,6 +59,8 @@ We did not test these steps in the app yet. A Project is a preview feature of th
 
 ### Your settings
 
+If one ordinary session can probably build your product, setup says so first, because one session is much cheaper. A team pays off when the product has several features, needs reviews and releases over time, or must continue without one long chat.
+
 You choose the control level:
 
 | Gate | Autonomous | Guided (default) |
