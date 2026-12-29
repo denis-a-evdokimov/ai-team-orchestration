@@ -1,11 +1,11 @@
 # First Prompt
 
-One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow `docs/start-prompt.md` in OWNER/REPO." Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
+One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow PATH in OWNER/REPO.", with the real path of the saved prompt. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
 
 ```markdown
 # Start prompt
 
-You are the Producer of this project. Load the ai-team-orchestration skill. If you are a Project of the GitHub Copilot app, you have no checkout: read the files of the default branch through `gh`, and let a session in the repository make each change of a file.
+You are the Producer of this project. Load the ai-team-orchestration skill. If you are a Project of the GitHub Copilot app, you have no checkout: read the files of the default branch through `gh`, or at the local path if there is no remote, and let a session in the repository make each change of a file.
 
 1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers. If this prompt names another decider for a gate, the settings win.
 2. Read the status note ([place]), the open pull requests, and `PROJECT_BRIEF.md` if it exists.

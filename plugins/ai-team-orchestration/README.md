@@ -41,11 +41,11 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 1. Next to **Projects** in the sidebar, click **+**. Under **Which repositories should this Project use?**, add your repository. It can be empty. If it has code but no instructions for agents, run `/init` in a session of the repository first.
 2. Type `/ai-team-setup`, with your idea after it if you like, and send it.
 3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
-4. The Project starts one small session that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
+4. The Project starts one small session, "AI team setup", that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
 5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
 6. Answer its questions. At the guided level, the first one is the approval of the brief and the first decision record.
 
-To continue with a new Producer, create a new Project with the same repository and write: `Follow docs/start-prompt.md in OWNER/REPO.`
+To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in OWNER/REPO.`
 
 We did not test these steps in the app yet. A Project is a preview feature of the app.
 

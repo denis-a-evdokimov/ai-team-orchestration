@@ -69,7 +69,7 @@ WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('SESSION-ID'))
   AND julianday(u.created_at) >= julianday('START-TIME-UTC')
 ```
 
-- Test it first for this session alone: use only the condition `s.id = 'SESSION-ID'`, with a start time before this session. The result must be above zero. With the repository condition, another session can give the number.
+- Test it first for this session alone: use only the condition `s.id = 'SESSION-ID'`, with a start time before this session. The result must be above zero. With the repository condition, another session can give the number. Directly after the start time of the budget, an empty result means that there is no spend yet.
 - The spend of a subagent is in the session that started it.
 - A session without a repository, for example a Project of the app, does not match the repository. Count it by its session ID. The status note lists these IDs.
 - The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.

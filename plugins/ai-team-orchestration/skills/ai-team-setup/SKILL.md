@@ -21,9 +21,10 @@ Setup writes only the settings, the status note and the first prompt. It does no
 A Project coordinates sessions and has no checkout. After the setup, the same Project becomes the Producer. These rules change the steps below:
 
 - **Look:** read the repository through `gh`, and through its local path if the app gives one. Never write to that path. If the Project has no repository, or more than one, ask in question 1 which one to use.
-- **Write:** the approval also names one setup session. After the approval, create the status note yourself if it is an issue. Then start the session in the repository. Give it the exact approved files, the branch and this limit: write only these files, commit, push, open the pull request if the approval names one, and report once. It is a part of the setup, not a worker. Give it the builder's model and effort.
+- **Write:** the approval also names one setup session with the title "AI team setup", its branch and its workspace. After the approval, create the status note yourself if it is an issue. Then start the session in the repository. Give it the exact approved files, the branch and this limit: write only these files, commit, push if there is a remote, open the pull request if the approval names one, and report once. It is a part of the setup, not a worker. Give it the builder's model and effort.
 - **Empty repository:** without a commit, a new worktree has no base. Use the current checkout for this one session, and say so in the approval.
-- **Test:** read the files on GitHub, and compare them with the approved text.
+- **Test:** read the files on GitHub, or at the local path if there is no remote, and compare them with the approved text.
+- **Change of settings:** write only what the diff of the change names. Do not create or edit the status note for it.
 - **Spend:** the usage data has no repository for a Project. Write the ID of this Project session into the status note and into the query of the settings.
 - **Start:** the approval of the files does not start the work. Wait until the owner says "start".
 
@@ -79,7 +80,7 @@ Report a failed test, and correct the settings that depend on it.
 
 Say how the work starts. In a Project, do not print the first prompt. In the two other ways, print it in full, with the path of its file.
 
-- **This Project:** tell the owner in one numbered list: merge the setup pull request, if there is one; select the Producer's model and effort for this Project, if they differ from the settings; then write "start". After "start", check that the files are on the default branch, read the first prompt there, and follow it.
+- **This Project:** tell the owner in one numbered list: merge the setup pull request, if there is one; select the Producer's model and effort for this Project, if they differ from the settings; then write "start". Add the sentence for a restart in a new Project, with the real path: "Follow PATH in OWNER/REPO." After "start", check that the files are on the default branch, read the first prompt there, and follow it.
 - **GitHub Copilot app, after a repository session:** create a new Project with this repository. Select the Producer's model and effort from the settings, and paste the prompt.
 - **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt. If you know only the name that a model picker shows, tell the user to select the model with `/model` instead of `--model`.
 
