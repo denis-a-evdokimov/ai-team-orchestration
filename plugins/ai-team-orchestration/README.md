@@ -36,11 +36,28 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 
 ## Set Up a Project
 
+### In the GitHub Copilot app
+
+1. Next to **Projects** in the sidebar, click **+**. Under **Which repositories should this Project use?**, add your repository. It can be empty. If it has code but no instructions for agents, run `/init` in a session of the repository first.
+2. Type `/ai-team-setup`, with your idea after it if you like, and send it.
+3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
+4. The Project starts one small session that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
+5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
+6. Answer its questions. At the guided level, the first one is the approval of the brief and the first decision record.
+
+To continue with a new Producer, create a new Project with the same repository and write: `Follow docs/start-prompt.md in OWNER/REPO.`
+
+We did not test these steps in the app yet. A Project is a preview feature of the app.
+
+### In Copilot CLI or in a repository session
+
 1. Open a session in your repository, or in an empty folder. If the repository has code but no instructions for agents, run `/init` first.
 2. Run `/ai-team-setup`. The command list of Copilot CLI shows it as `/ai-team-orchestration:ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
 3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it. Without a remote, setup commits to the branch that you approve.
 4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
 5. Answer the Producer's questions. At the guided level, the first one is the approval of the brief and the first decision record.
+
+### Your settings
 
 You choose the control level:
 
@@ -58,7 +75,7 @@ You choose the control level:
 - **Workers.** Up to three workers run at the same time, when tasks are independent.
 - **Progress.** One status note says what is live, what is next, what it cost, and what needs you.
 
-Run `/ai-team-setup` again to change a setting. To continue with a new Producer, paste the same first prompt.
+Run `/ai-team-setup` again to change a setting. To continue with a new Producer in Copilot CLI, paste the same first prompt.
 
 ## Planning and Tracking
 

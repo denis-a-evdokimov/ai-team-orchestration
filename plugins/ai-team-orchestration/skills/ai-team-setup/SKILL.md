@@ -5,14 +5,27 @@ description: 'Set up a repository for the AI team, or change its settings: contr
 
 # AI Team Setup
 
-Run this once in a repository. Run it again to change the settings. The result is a project that a Producer can start, continue and stop within limits that the owner approved.
+Run this once for a repository. Run it again to change the settings. The result is a project that a Producer can start, continue and stop within limits that the owner approved.
+
+There are three ways to run it: in a new Project of the GitHub Copilot app (recommended in the app), in a session of the repository, or in Copilot CLI. Text after the command is the owner's idea. It answers question 1, or a part of it.
 
 Setup writes only the settings, the status note and the first prompt. It does not:
 
-- start workers or reviewers, or schedule work. The owner's approval is the review of the setup files;
+- start workers or reviewers, or schedule work. The one setup session of a Project is not a worker. The owner's approval is the review of the setup files;
 - create cloud resources or change repository settings;
 - write a brief, an architecture document or decision records;
 - invent a model name, a price or a measured number.
+
+## In a Project of the App
+
+A Project coordinates sessions and has no checkout. After the setup, the same Project becomes the Producer. These rules change the steps below:
+
+- **Look:** read the repository through `gh`, and through its local path if the app gives one. Never write to that path. If the Project has no repository, or more than one, ask in question 1 which one to use.
+- **Write:** the approval also names one setup session. After the approval, create the status note yourself if it is an issue. Then start the session in the repository. Give it the exact approved files, the branch and this limit: write only these files, commit, push, open the pull request if the approval names one, and report once. It is a part of the setup, not a worker. Give it the builder's model and effort.
+- **Empty repository:** without a commit, a new worktree has no base. Use the current checkout for this one session, and say so in the approval.
+- **Test:** read the files on GitHub, and compare them with the approved text.
+- **Spend:** the usage data has no repository for a Project. Write the ID of this Project session into the status note and into the query of the settings.
+- **Start:** the approval of the files does not start the work. Wait until the owner says "start".
 
 ## 1. Look
 
@@ -28,7 +41,7 @@ Read first, and ask nothing yet. Use read-only commands.
 
 If the repository has code but no instructions, stop. Ask the user to run the built-in `/init`, and then this skill again. Do not write those instructions yourself.
 
-If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask for the approval of question 6. If a gate changes, the diff also has the lines of the first prompt that name its decider. Do not write the rest of the first prompt or the status note again, and skip step 5. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
+If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask for the approval of question 6. If a gate changes, the diff also has the lines of the first prompt that name its decider. Do not write the rest of the first prompt or the status note again, and skip step 5: say only when the change takes effect. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
 
 ## 2. Ask
 
@@ -64,9 +77,10 @@ Report a failed test, and correct the settings that depend on it.
 
 ## 5. Hand Over
 
-Print the first prompt in full, with the path of its file. Then say how to start it:
+Say how the work starts. In a Project, do not print the first prompt. In the two other ways, print it in full, with the path of its file.
 
-- **GitHub Copilot app:** create a new Project for this repository. Select the Producer's model and effort from the settings, and paste the prompt.
+- **This Project:** tell the owner in one numbered list: merge the setup pull request, if there is one; select the Producer's model and effort for this Project, if they differ from the settings; then write "start". After "start", check that the files are on the default branch, read the first prompt there, and follow it.
+- **GitHub Copilot app, after a repository session:** create a new Project with this repository. Select the Producer's model and effort from the settings, and paste the prompt.
 - **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt. If you know only the name that a model picker shows, tell the user to select the model with `/model` instead of `--model`.
 
 Also recommend one account limit that setup cannot set: an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) of USD 0 with **Stop usage when budget limit is reached**. It blocks spending beyond the plan for the whole account.

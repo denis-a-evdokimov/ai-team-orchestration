@@ -80,7 +80,7 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 - Next: milestone 1, first step: the brief. Owner: Producer
 - Needs the owner: [approval of the brief, or nothing]
 - Spend: not measured yet, of [budget] AI credits. [Only in the app without the query: start number of `/usage`: not reported yet]
-- Sessions to count: [none yet; each Producer adds its session ID, and the ID of each worker session without this repository]
+- Sessions to count: [the ID of this Project, or: none yet; each Producer adds its session ID, and the ID of each worker session without this repository]
 ```
 
 Keep what an existing status note already says, and add only the missing lines.

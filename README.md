@@ -145,7 +145,7 @@ Each prompt starts with the agent that handles it. In Copilot CLI, select that a
 /ai-team-setup
 ```
 
-Setup asks at most six questions and prints the first prompt for the Producer. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives all steps. For a small change, you do not need setup. The skill needs version 2.5.0 or later, and the reviewed channel can have an older version. Check with `copilot plugin list`.
+In the GitHub Copilot app, type this in a new Project that has your repository. The same Project then becomes the Producer. In Copilot CLI, type it in the repository. Setup asks at most six questions and starts no work before you say so. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives all steps. For a small change, you do not need setup. The skill needs version 2.5.0 or later, and the reviewed channel can have an older version. Check with `copilot plugin list`.
 
 ### New or existing project, without setup
 
@@ -196,7 +196,7 @@ Adapt role personalities and project perspectives as needed. QA and independent 
 
 ## Versions
 
-Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers.
+Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. In the app, one Project does the setup and then becomes the Producer. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers.
 
 - Delivery rules: the Producer names a lane for each task: small, normal, or risky and uncertain. Demos have two questions: should we build it, and is it good to use? A builder gets one build and one fix, and then a stronger model takes over. A new coordinator session starts when the old one answers from outdated context or when its setup must change, not at each milestone.
 - Templates: the planning and tracking section moves to the setup skill. The worker kickoff names the need, the scope, the checks and the limits. A new review request asks for a verdict and at most five blocking findings.
