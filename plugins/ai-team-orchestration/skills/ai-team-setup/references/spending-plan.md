@@ -23,7 +23,9 @@ If the page is not available, ask the owner for the vendor and the category. The
 
 - A light builder is not a default. The owner can try one.
 - Never use the maximum effort by default.
-- If all available models are from one vendor, no independent review is possible. Tell the owner to enable a model from another vendor. Until then, the owner decides each merge, also at the autonomous level.
+- With two or more models, the reviewer is never the model that wrote the change. After a rescue by the reviewer's model, another model reviews.
+- If all available models are from one vendor, the reviewer is another model of that vendor, preferably a strong one. Each pull request records "not independent: same vendor". The Producer still merges, but a risky change waits for the owner. Tell the owner that a model from another vendor removes this limit.
+- If there is only one model, it reviews in a new subagent. The record says "no second model", and a risky change waits for the owner.
 - The owner can choose automatic model selection, for example Auto or Fusion. It is not the default, because nobody can guarantee the vendor of the reviewer. Never use it for the independent review.
 
 ## Budget Bands for a Milestone
@@ -43,15 +45,16 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | Item | AI credits |
 |---|---|
 | Planning | 800 |
-| Five tasks, about 1,000 each: build, review, one fix | 5,000 |
+| Five tasks, about 900 each: build, review, one fix | 4,500 |
 | Producer | 1,700 |
 | One rescue by a stronger model | 1,000 |
-| Reserve | 1,500 |
+| Reserve | 2,000 |
 
-- For another budget, keep the shares and change the number of tasks, not the price of a task.
-- After three tasks, the measured costs replace the estimates.
+- All planned work is 8,000, so it fits under the brake at 80%.
+- For another budget, keep the shares and change the number of tasks, not the price of a task. Keep at least 20% as the reserve.
+- Tell the owner: the local data shows list prices, and the usage page of a plan can show a different number. The budget uses the list-price number that the query returns.
+- After three tasks, the measured costs replace the estimates. If they are higher, plan fewer tasks.
 - The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget.
-- The brake stops new work at 80%. Thus after a rescue, the last task can wait for the owner or for the next milestone. Say this in the plan.
 - For "I don't know", plan the trial of 5,000 credits in the same way. No worker starts before the owner approves the plan.
 
 ## Measure the Spend
@@ -69,9 +72,12 @@ WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('SESSION-ID'))
 - The spend of a subagent is in the session that started it.
 - A session without a repository, for example a coordinator, does not match the repository. Count it by its session ID. The status note lists these IDs.
 - The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.
-- `/usage` is a command for the user. An agent cannot run it, and it shows one session only.
+- `/usage` is a command for the user. An agent cannot run it. If the query does not work, the owner runs it and reports the number:
+  - In Copilot CLI, it shows the current session. Add the numbers of all sessions of the project.
+  - In the GitHub Copilot app, it shows the usage of the plan. The first number that the owner reports is the start number, and the status note keeps it. The difference from it is an upper limit, because it counts other work too.
 
 These limits help, but they do not replace the brake:
 
 - Copilot CLI has `--max-ai-credits`. It is a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session, not for a project. The command reference says that it starts again with each user message.
+- In Copilot CLI, `/autopilot OBJECTIVE --max-ai-credits NUMBER` caps the spend of [one objective](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference), and autopilot pauses at the cap. The documentation does not say that it counts other sessions.
 - The app has no limit for one project.

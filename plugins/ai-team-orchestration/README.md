@@ -53,8 +53,8 @@ You choose the control level:
 | Release to the approved place | Producer | You |
 | More budget, paid services, secrets, personal data, deletion, a new public place | You | You |
 
-- **Budget.** You approve AI credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers only the guided level.
-- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names. A reviewer from another vendor than the builder checks each pull request.
+- **Budget.** You approve AI credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. The number uses list prices, so the usage page of your plan can show a different one. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers only the guided level.
+- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names. A reviewer from another vendor than the builder checks each pull request. If your models are all from one vendor, another model of that vendor reviews, and a risky change waits for you.
 - **Workers.** Up to three workers run at the same time, when tasks are independent.
 - **Progress.** One status note says what is live, what is next, what it cost, and what needs you.
 

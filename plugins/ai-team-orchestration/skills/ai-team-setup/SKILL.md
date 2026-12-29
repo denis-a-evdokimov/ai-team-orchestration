@@ -36,9 +36,9 @@ Ask at most six questions. Use the client's input request, so that the client sh
 
 1. **Product.** What do you build, for whom, and what must work first? Default: your guess from the README, the name or the code. Without a clue, recommend one small result that a person can try in one sitting. If there is no repository: public or private? Default: private. Say that merge rules and free hosting can need a public repository or a paid plan.
 2. **Control.** Guided or autonomous? Default: guided. Explain the difference with the [control levels](./references/settings-template.md#control-levels).
-3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits. If the model list is not visible, ask in this same question for the names in the model picker. If you cannot read the price page, add the vendor and the category of each model.
+3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits.
 4. **Place.** Where will it run, may it use paid services, and where do heavy checks run: on GitHub or on this PC? Default: local or free static hosting, no paid services, GitHub.
-5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories.
+5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories. If the model list is not visible, do not ask this question. Propose the default in the diff, and ask instead: which models does your model picker show, with the vendor and the category (Powerful, Versatile or Lightweight) of each? Recommend at least one strong and one standard model, from two vendors.
 6. **Approval.** Ask this in step 3, with the spending plan and the files.
 
 ## 3. Show and Write
@@ -52,11 +52,11 @@ Ask at most six questions. Use the client's input request, so that the client sh
    - the first prompt, in `docs/start-prompt.md` or the documentation folder of the project.
 5. Commit the files. In a new, empty repository, commit to the default branch. In other repositories, use a branch and a pull request that the owner merges. Without a remote, there are no pull requests: recommend a GitHub repository, because the handovers and the reviews need them. If the owner declines, commit to the branch that the approval names, and name the places for handovers, decisions and reviews in the settings. New sessions see the files only after they are on the default branch.
 
-Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Do not stop there: propose the guided level in question 6, where the owner reads `/usage` in each session and reports the numbers. Say that work then waits when the owner is away.
+Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Do not stop there: propose the guided level in question 6, where the owner reports the numbers of `/usage`. They are [different in the CLI and the app](./references/spending-plan.md#measure-the-spend). Say that work then waits when the owner is away.
 
 ## 4. Test
 
-- **Spend:** the check must return a number above zero for this session alone, and the query of the settings must run without an error. Record the route, or record that the owner reads `/usage`.
+- **Spend:** the check must return a number above zero for this session alone, and the query of the settings must run without an error. Record the route, or record how the owner reports `/usage` in this client.
 - **Questions:** the answers of step 2 prove that a question reaches the owner in this client. If you had to ask in the chat text, say that the owner gets no signal when a question waits. For Copilot CLI, `/remote on` brings a session to the phone.
 - **Files:** read each written file again. No placeholder stays.
 

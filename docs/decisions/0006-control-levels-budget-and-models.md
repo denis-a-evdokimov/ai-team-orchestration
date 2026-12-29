@@ -10,7 +10,7 @@
 
 - An owner wants to choose how much he decides himself, and what a milestone may cost.
 - Agents usually act through the owner's account. GitHub does not let the author approve his own pull request, and it does not notify the owner about comments from his own account. Thus required approvals and mentions do not reach the owner.
-- The GitHub Copilot app has no limit for one project. Copilot CLI has a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session. On 2026-12-30, that page described a limit for the session, but the [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) said that the limit starts again with each user message. An [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) works for the whole account.
+- The GitHub Copilot app has no limit for one project. Copilot CLI has a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session. On 2026-12-30, that page described a limit for the session, but the [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) said that the limit starts again with each user message. The same reference has a cap for one autopilot objective. An [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) works for the whole account.
 - The local session data of the app and the CLI has the AI credits of each model call. An agent can read it with a read-only query. The table is not documented.
 - Model names and prices change often. GitHub's [price page](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) gives a category and a price for each model. Some models cost more above a prompt size. A category does not give a price.
 
@@ -27,7 +27,7 @@
 - **Two presets, guided and autonomous.** Guided is the default. The owner can change each gate. In both presets, more budget, paid services, secrets, personal data, deletion and a new public place stay with the owner.
 - **A gate is a question in the client.** Questions come in one numbered list, each with a recommendation. An owner can skip a demo, and the record says so. Silence is not approval. At most three demos wait.
 - **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker, and reserves the credits for its review and one fix. If an agent cannot measure it, setup refuses the autonomous level.
-- **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, the owner decides each merge.
+- **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, another model of the same vendor reviews, the pull request records that the review is not independent, and a risky change waits for the owner. The Producer still merges.
 - **Up to three workers at any budget,** for independent tasks. Heavy checks on the owner's computer have their own limit.
 - **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain. A demo answers "should we build it?" or "is it good to use?".
 - **A new coordinator when it is necessary,** not at each milestone: when the old one answers from outdated context, or when its setup must change.
@@ -39,7 +39,8 @@ ADR 0004 says that the plugin names no models and no numbers. The plugin still n
 - Positive: the owner chooses his involvement once, and can change it. The number of open questions and waiting demos has a limit.
 - Positive: the policy survives a change of models and prices.
 - Negative: the brake is an instruction, not a technical limit. A running worker can pass its estimate. The reserve covers a part of this risk, and the account budget is the hard limit.
-- Negative: the usage table can change without notice, and it has only the sessions of one computer. Setup tests it. Without it, the owner reads `/usage`, and only the guided level is available.
+- Negative: the usage table can change without notice, and it has only the sessions of one computer. Setup tests it. Without it, the owner reports `/usage`, and only the guided level is available. In Copilot CLI, that number is for one session. In the app, it is for the plan, so the difference between two readings is only an upper limit.
+- Negative: the usage data has list prices. The usage page of a plan can show a different number.
 - Negative: the budget bands and shares are estimates from few projects. Measured costs replace them after three tasks.
 - Negative: the delivery rules are longer. A Producer pays for them in each session.
 

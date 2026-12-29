@@ -56,16 +56,16 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Planner, once for each milestone | [name] | [high] |
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
-| Reviewer of each pull request, in a subagent, from another vendor than the builder | [name, or: none available] | [high] |
+| Reviewer of each pull request, in a subagent, [from another vendor than the builder, or: another model of the same vendor, or: the only model] | [name] | [high] |
 | Rescue after one build and one fix | [name] | [effort] |
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
-- Cost source: [the query with its values, or: the owner reads `/usage` in each session]. Work that this source does not count, for example cloud agents, needs the owner's approval.
+- Cost source: [the query with its values; its number uses list prices]. [Without the query, in Copilot CLI: the owner reports `/usage` of each session, and the Producer adds them. In the app: the owner reports `/usage` of the plan. The spend is at most the difference from the start number in the status note.] Work that this source does not count, for example cloud agents, needs the owner's approval.
 - Brake: before each new worker, add the spend, the unused reservations of all unfinished tasks, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
 - Heavy checks run on: [GitHub or this PC].
-- Merge only after the independent review accepts and the checks pass, both on the exact head commit. [Only if no second vendor is available: the owner's explicit approval of the exact head commit replaces the independent review, not the checks. The question says that no independent review exists.] Merge rules on GitHub: [the verified rules, none, or not known].
+- Merge only after the review accepts and the checks pass, both on the exact head commit. [With two or more models: the reviewer is not the model that wrote the change.] [Only with models from one vendor: the pull request records "not independent: same vendor", and a risky change also waits for the owner. Only with one model: it reviews in a new subagent, the record says "no second model", and a risky change also waits for the owner.] Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place]. Paid services: [none, or the list].
 ```
 
@@ -79,7 +79,7 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 - Live: nothing yet
 - Next: milestone 1, first step: the brief. Owner: Producer
 - Needs the owner: [approval of the brief, or nothing]
-- Spend: not measured yet, of [budget] AI credits
+- Spend: not measured yet, of [budget] AI credits. [Only in the app without the query: start number of `/usage`: not reported yet]
 - Sessions to count: [none yet; each Producer adds its session ID, and the ID of each worker session without this repository]
 ```
 
