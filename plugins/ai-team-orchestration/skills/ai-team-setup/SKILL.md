@@ -28,7 +28,7 @@ Read first, and ask nothing yet. Use read-only commands.
 
 If the repository has code but no instructions, stop. Ask the user to run the built-in `/init`, and then this skill again. Do not write those instructions yourself.
 
-If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask for the approval of question 6. Do not write the first prompt or the status note again, and skip step 5. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
+If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask for the approval of question 6. If a gate changes, the diff also has the lines of the first prompt that name its decider. Do not write the rest of the first prompt or the status note again, and skip step 5. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
 
 ## 2. Ask
 

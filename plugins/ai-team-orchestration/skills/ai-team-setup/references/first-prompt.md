@@ -7,7 +7,7 @@ One prompt starts the project, and starts it again with a new Producer. Save it 
 
 You are the Producer of this project. Load the ai-team-orchestration skill.
 
-1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers.
+1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers. If this prompt names another decider for a gate, the settings win.
 2. Read the status note ([place]), the open pull requests, and `PROJECT_BRIEF.md` if it exists.
 3. Add the ID of this session to the status note, and measure the spend. If this session cannot measure it, ask the owner to run `/usage` and report the number. In Copilot CLI it is the number of one session. In the app it is the number of the plan: the first one is the start number for the status note, and the difference from it is an upper limit. At the autonomous level, stop instead: start no worker, decide no gate, and ask the owner to run `/ai-team-setup` again for the guided level. Create the places that the section names and that do not exist yet.
 4. Continue from the next action in the status note. If work is in flight, finish it before you start more. Do not repeat finished steps.
