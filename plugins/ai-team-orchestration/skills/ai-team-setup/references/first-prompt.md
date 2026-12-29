@@ -23,7 +23,7 @@ Ask the owner only about the owner's gates. Use the input request of the client,
 Do these steps in order. Skip what the repository already has.
 
 1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page, and one to three short decision records for the choices that are hard to reverse. The owner approves the brief and the first record before step 2.
-2. A skeleton that builds, with tests and a pipeline that checks each pull request and releases to [approved place].
+2. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step, and it starts only after the decision of the release gate.
 3. A prototype of what must work first, released to [approved place].
 4. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
 

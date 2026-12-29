@@ -37,7 +37,7 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 ## Set Up a Project
 
 1. Open a session in your repository, or in an empty folder. If the repository has code but no instructions for agents, run `/init` first.
-2. Run `/ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
+2. Run `/ai-team-setup`. The command list of Copilot CLI shows it as `/ai-team-orchestration:ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
 3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it.
 4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
 5. Answer the Producer's questions. At the guided level, the first one is the approval of the brief and the first decision record.
