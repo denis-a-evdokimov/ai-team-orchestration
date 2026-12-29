@@ -28,18 +28,18 @@ Read first, and ask nothing yet. Use read-only commands.
 
 If the repository has code but no instructions, stop. Ask the user to run the built-in `/init`, and then this skill again. Do not write those instructions yourself.
 
-If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
+If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask for the approval of question 6. Do not write the first prompt or the status note again, and skip step 5. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
 
 ## 2. Ask
 
 Ask at most six questions. Use the client's input request, so that the client shows that it waits for the owner. Ask questions 1 to 5 in one batch, each with its default. Skip a question that the user or the repository already answered.
 
 1. **Product.** What do you build, for whom, and what must work first? Default: your guess from the README, the name or the code. Without a clue, recommend one small result that a person can try in one sitting. If there is no repository: public or private? Default: private. Say that merge rules and free hosting can need a public repository or a paid plan.
-2. **Control.** Guided or autonomous? Default: guided. Explain the difference with the [control levels](./references/settings-template.md#control-levels).
+2. **Control.** Guided or autonomous? Default: guided. If an agent cannot measure the spend, offer only guided here, and say why. Explain the difference with the [control levels](./references/settings-template.md#control-levels).
 3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits.
 4. **Place.** Where will it run, may it use paid services, and where do heavy checks run: on GitHub or on this PC? Default: local or free static hosting, no paid services, GitHub.
 5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories. If the model list is not visible, do not ask this question. Propose the default in the diff, and ask instead: which models does your model picker show, with the vendor and the category (Powerful, Versatile or Lightweight) of each? Recommend at least one strong and one standard model, from two vendors.
-6. **Approval.** Ask this in step 3, with the spending plan and the files.
+6. **Approval.** Ask this in step 3, with the spending plan and the files. Recommend an answer: approve, or change a value that you name. Ask nothing else with it, and nothing after it.
 
 ## 3. Show and Write
 
@@ -67,6 +67,6 @@ Report a failed test, and correct the settings that depend on it.
 Print the first prompt in full, with the path of its file. Then say how to start it:
 
 - **GitHub Copilot app:** create a new Project for this repository. Select the Producer's model and effort from the settings, and paste the prompt.
-- **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt.
+- **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt. If you know only the name that a model picker shows, tell the user to select the model with `/model` instead of `--model`.
 
 Also recommend one account limit that setup cannot set: an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) of USD 0 with **Stop usage when budget limit is reached**. It blocks spending beyond the plan for the whole account.

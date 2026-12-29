@@ -75,7 +75,7 @@ WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('SESSION-ID'))
 - The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.
 - `/usage` is a command for the user. An agent cannot run it. If the query does not work, the owner runs it and reports the number:
   - In Copilot CLI, it shows the current session. Add the numbers of all sessions of the project.
-  - In the GitHub Copilot app, it shows the usage of the plan. The first number that the owner reports is the start number, and the status note keeps it. No worker starts before it. The difference from it is an upper limit, because it counts other work too. If a later number is lower, the billing period started again: keep the spend up to the last number, and use a new start number.
+  - In the GitHub Copilot app, it shows the usage of the plan. The first number that the owner reports is the start number, and the status note keeps it. No worker starts before it. The difference from it is an upper limit, because it counts other work too. It can differ from list prices. Tell the owner that the brake uses this number. If a later number is lower, the billing period started again: keep the spend up to the last number, and use a new start number.
 
 These limits help, but they do not replace the brake:
 
