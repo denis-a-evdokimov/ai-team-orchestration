@@ -80,7 +80,7 @@ Report a failed test, and correct the settings that depend on it.
 
 Say how the work starts. In a Project, do not print the first prompt. In the two other ways, print it in full, with the path of its file.
 
-- **This Project:** tell the owner in one numbered list: merge the setup pull request, if there is one; select the Producer's model and effort for this Project, if they differ from the settings; then write "start". Add the sentence for a restart in a new Project, with the real path: "Follow PATH in OWNER/REPO." After "start", check that the files are on the default branch, read the first prompt there, and follow it.
+- **This Project:** tell the owner in one numbered list: merge the setup pull request, if there is one; select the Producer's model and effort for this Project, if they differ from the settings; then write "start". Add the sentence for a restart in a new Project, with the real path: "Follow PATH in the repository of this Project." After "start", check that the files are on the default branch, read the first prompt there, and follow it.
 - **GitHub Copilot app, after a repository session:** create a new Project with this repository. Select the Producer's model and effort from the settings, and paste the prompt.
 - **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt. If you know only the name that a model picker shows, tell the user to select the model with `/model` instead of `--model`.
 

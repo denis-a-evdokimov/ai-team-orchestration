@@ -45,7 +45,7 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
 6. Answer its questions. At the guided level, the first one is the approval of the brief and the first decision record.
 
-To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in OWNER/REPO.`
+To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in the repository of this Project.`
 
 We did not test these steps in the app yet. A Project is a preview feature of the app.
 

@@ -1,6 +1,6 @@
 # First Prompt
 
-One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow PATH in OWNER/REPO.", with the real path of the saved prompt. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
+One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow PATH in the repository of this Project.", with the real path of the saved prompt. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
 
 ```markdown
 # Start prompt
