@@ -61,11 +61,11 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values, or: the owner reads `/usage` in each session]. Work that this source does not count, for example cloud agents, needs the owner's approval.
-- Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
+- Brake: before each new worker, add the spend, the unused reservations of all unfinished tasks, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
 - Heavy checks run on: [GitHub or this PC].
-- Merge only after the independent review accepts and the checks pass, both on the exact head commit. [Only if no second vendor is available: the owner decides each merge, and the question says that no independent review exists.] Merge rules on GitHub: [the verified rules, none, or not known].
+- Merge only after the independent review accepts and the checks pass, both on the exact head commit. [Only if no second vendor is available: the owner's explicit approval of the exact head commit replaces the independent review, not the checks. The question says that no independent review exists.] Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place]. Paid services: [none, or the list].
 ```
 
