@@ -1,6 +1,6 @@
 # First Prompt
 
-One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the Producer decides the brief, replace the approval sentence of milestone 1, step 1, with: "Approve them yourself, and record the reasons." If the client has no input request tool, replace "the input request of the client" with "the chat".
+One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
 
 ```markdown
 # Start prompt
@@ -9,7 +9,7 @@ You are the Producer of this project. Load the ai-team-orchestration skill.
 
 1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers.
 2. Read the status note ([place]), the open pull requests, and `PROJECT_BRIEF.md` if it exists.
-3. Add the ID of this session to the status note, and measure the spend. Create the places that the section names and that do not exist yet.
+3. Add the ID of this session to the status note, and measure the spend. If this session cannot measure it, the autonomous level is not valid: tell the owner, work at the guided level, and ask for the numbers of `/usage`. Create the places that the section names and that do not exist yet.
 4. Continue from the next action in the status note. If work is in flight, finish it before you start more. Do not repeat finished steps.
 
 Ask the owner only about the owner's gates. Use the input request of the client, with one numbered list and a recommendation for each question. While a question waits, continue with work that does not depend on it.
@@ -22,7 +22,7 @@ Ask the owner only about the owner's gates. Use the input request of the client,
 
 Do these steps in order. Skip what the repository already has.
 
-1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page, and one to three short decision records for the choices that are hard to reverse. The owner approves the brief and the first record before step 2.
+1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page, and one to three short decision records for the choices that are hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] the brief, and [the owner approves, or: approve yourself] the first record.
 2. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step. Each release starts only after [the owner or the Producer] approves it.
 3. A prototype of what must work first. Show the demo, and then release it to [approved place] after the approval.
 4. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.

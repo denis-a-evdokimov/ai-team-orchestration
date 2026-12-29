@@ -56,20 +56,20 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Planner, once for each milestone | [name] | [high] |
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
-| Reviewer of each pull request, in a subagent, from another vendor than the builder | [name] | [high] |
+| Reviewer of each pull request, in a subagent, from another vendor than the builder | [name, or: none available] | [high] |
 | Rescue after one build and one fix | [name] | [effort] |
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values, or: the owner reads `/usage` in each session]. Work that this source does not count, for example cloud agents, needs the owner's approval.
-- Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
+- Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
 - Heavy checks run on: [GitHub or this PC].
-- Merge only after the independent review accepts and the checks pass, both on the exact head commit. Merge rules on GitHub: [the verified rules, none, or not known].
+- Merge only after the independent review accepts and the checks pass, both on the exact head commit. [Only if no second vendor is available: the owner decides each merge, and the question says that no independent review exists.] Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place]. Paid services: [none, or the list].
 ```
 
-Without a tracker, name repository files as places, for example `docs/status.md`. Then only the Producer edits the status note, because parallel edits conflict.
+Without a tracker, name repository files as places, for example `docs/status.md`. Then only the Producer edits the status note, because parallel edits conflict. Without a remote there are no pull requests: name the branch of the task as the place of the review, and a file in `docs/` as the place of handovers and decisions.
 
 ## Status Note
 

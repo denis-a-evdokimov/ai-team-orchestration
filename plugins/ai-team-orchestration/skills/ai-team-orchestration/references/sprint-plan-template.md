@@ -146,7 +146,8 @@ Scope: [changes and the files that you own].
 Out of scope: [exclusions].
 Risk and checks: lane [small, normal or risky]. Run [commands]. Show [demo proof].
 Review: [who reviews, with which model and effort].
-Pull request: draft, with the handover. Do not merge.
+Pull request: draft, with the handover, or [branch and handover place] when the
+project has no pull requests. Do not merge.
 Work in flight: [other workers, their files, and what you must not touch].
 Limits: [model, effort and AI credits]. One build and one fix, then report.
 Keep only the summary and the failures of command output.
