@@ -10,6 +10,8 @@ This folder holds the architecture decision records (ADRs) of this repository. E
 | [0002](./0002-third-party-notice.md) | Ship the license notice for upstream material in the skill folder | Accepted |
 | [0003](./0003-latest-channel-marketplace.md) | Publish the latest version through a marketplace in this repository | Accepted |
 | [0004](./0004-project-planning-and-tracking.md) | Let each project name where its work state lives | Accepted |
+| [0005](./0005-setup-skill.md) | Set up a project with a second skill | Accepted |
+| [0006](./0006-control-levels-budget-and-models.md) | Offer two control levels, a budget brake and model tiers | Accepted |
 
 ## Rules
 

@@ -1,0 +1,75 @@
+# Budget and Model Rules
+
+The plugin names no model. Setup writes the real names into the project after the owner confirms them.
+
+## Sort the Models
+
+1. Take the models that this client offers. Do not add others.
+2. Read the category and the price of each model on [GitHub's price page](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing). Strong is Powerful, standard is Versatile, light is Lightweight.
+3. Compare the prices at the context size that the work uses. Some models cost more above a prompt size. A long Producer session can pass that size.
+4. In one category, compare input, cached input and output prices. A category does not give a price: a model can be Powerful and cheap.
+
+If the page is not available, ask the owner for the category and the price. Do not guess them.
+
+## Assign the Roles
+
+| Role | Tier | Effort |
+|---|---|---|
+| Planner, once for each milestone | Strong | High |
+| Builder | Standard | Low; medium for fixes and user interfaces |
+| Reviewer | Strong, from another vendor than the builder | High, at every budget |
+| Producer | Standard | Medium; low with a small budget |
+| Rescue | Strong | Medium |
+
+- A light builder is not a default. The owner can try one.
+- Never use the maximum effort by default.
+- If all available models are from one vendor, tell the owner that no independent review is possible. Write the gap into the settings only if the owner accepts it.
+- The owner can choose automatic model selection, for example Auto or Fusion. It is not the default, because nobody can guarantee the vendor of the reviewer. Never use it for the independent review.
+
+## Budget Bands for a Milestone
+
+| Band | AI credits | Difference |
+|---|---|---|
+| Small | Under 8,000 | Strong planner only for the brief and hard-to-reverse choices. Producer at low effort. |
+| Normal | 8,000 to 25,000 | The roles as above |
+| Large | Over 25,000 | A strong builder is possible for hard tasks |
+
+The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype.
+
+## Write the Spending Plan
+
+Show the model names, efforts, number of workers and numbers. Mark all numbers as estimates. An example for 10,000 credits:
+
+| Item | AI credits |
+|---|---|
+| Planning | 800 |
+| Five tasks, about 1,000 each: build, review, one fix | 5,000 |
+| Producer | 1,700 |
+| One rescue by a stronger model | 1,000 |
+| Reserve | 1,500 |
+
+- For another budget, keep the shares and change the number of tasks, not the price of a task.
+- After three tasks, the measured costs replace the estimates.
+- The brake stops new work at 80%. Thus after a rescue, the last task can wait for the owner or for the next milestone. Say this in the plan.
+- For "I don't know", plan the trial of 5,000 credits in the same way. No worker starts before the owner approves the plan.
+
+## Measure the Spend
+
+In the GitHub Copilot app and Copilot CLI, an agent can have a read-only query tool for the local session data, for example `session_store_sql` with the source `local`. This table is not documented and can change, so test it:
+
+```sql
+SELECT ROUND(SUM(u.total_nano_aiu) / 1e9, 1) AS ai_credits
+FROM assistant_usage_events u JOIN sessions s ON s.id = u.session_id
+WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('PRODUCER-SESSION-ID'))
+  AND julianday(u.created_at) >= julianday('START-TIME-UTC')
+```
+
+- Test it with the ID of this session and a start time before this session. The result must be above zero.
+- A coordinator without a repository does not match the repository. Count it by its session ID. The status note lists these IDs.
+- The table has only the sessions of this computer. It has no cloud agents and no work on other computers. If the project uses them, this source is not complete.
+- `/usage` is a command for the user. An agent cannot run it, and it shows one session only.
+
+These limits help, but they do not replace the brake:
+
+- Copilot CLI has `--max-ai-credits`. It is a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session, not for a project. The command reference says that it starts again with each user message.
+- The app has no limit for one project.

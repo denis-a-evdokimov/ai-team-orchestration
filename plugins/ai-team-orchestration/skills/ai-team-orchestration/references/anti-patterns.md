@@ -10,7 +10,9 @@
 | Large plans that duplicate project documentation | Record only outcomes, constraints, decisions, and next actions | Concise context is easier to maintain and recover. |
 | Bugs and decisions kept only in chat | Record them where the project's planning and tracking section says | Future sessions can discover them. |
 | Progress notes and handovers in repository files that parallel sessions share | One status note where the planning and tracking section says; handovers in pull requests | A file on one branch is stale on the others, and edits conflict. |
-| A long coordinator chat as project memory | The status note and the tracker; one session for each task, and a new coordinator session for each milestone | A long chat costs more on each turn, and compaction loses detail. |
+| A long coordinator chat as project memory | The status note and the tracker; one session for each task, and a new coordinator session when the old one answers from outdated context | A long chat costs more on each turn, and compaction loses detail. |
+| A green test list as a demo | One real use of the finished change, or one real input with the output before and after | Tests show that the code works, not that the change is good to use. |
+| A third and fourth fix by the same builder | A stronger model with the specification, the diff and the failures | Repeated fixes cost more than one change of model. |
 | Progress messages, polling, and scheduled check-ins | One report from each worker: done or blocked | Each message costs a turn and interrupts the owner. |
 | QA fixes application source | QA reports behavior; Dev implements fixes | Separation preserves independent verification. |
 | Treating every automated suggestion as a requirement | Assess relevance, confidence, scope, and practical risk | Review should improve the product, not expand scope without limit. |

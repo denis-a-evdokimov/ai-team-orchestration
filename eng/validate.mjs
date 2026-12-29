@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { AGENTS_PATH, EXPECTED_AGENT_IDS, PLUGIN_ROOT_PATH, REPO_ROOT, SKILL_NAME, SKILL_PATH, payloadLabel } from './layout.mjs';
+import { AGENTS_PATH, EXPECTED_AGENT_IDS, EXPECTED_SKILL_NAMES, PLUGIN_ROOT_PATH, REPO_ROOT, SKILL_PATH, payloadLabel } from './layout.mjs';
 import { validateLicenseNotice } from './license.mjs';
 import { validateMarkdownLinks, validatePayloadPaths } from './links.mjs';
 import { validateManifest } from './manifest.mjs';
@@ -84,7 +84,7 @@ function quotedValue(value) {
   return match ? match[2] : null;
 }
 
-// Agents and skill.
+// Agents and skills.
 
 function validateAgent(payload, agentId) {
   const relativePath = `${AGENTS_PATH}/${agentId}.md`;
@@ -113,8 +113,8 @@ function validateAgent(payload, agentId) {
   }
 }
 
-function validateSkill(payload) {
-  const relativePath = `${SKILL_PATH}/SKILL.md`;
+function validateSkill(payload, skillName) {
+  const relativePath = `skills/${skillName}/SKILL.md`;
   const contents = readPayloadText(payload, relativePath);
   const label = payloadLabel(relativePath);
   const frontmatter = contents === null ? null : parseFrontmatter(contents, label, SKILL_FRONTMATTER_FIELDS);
@@ -124,12 +124,12 @@ function validateSkill(payload) {
 
   const { fields, fieldLines } = frontmatter;
   const frontmatterName = scalarValue(fields.get('name'));
-  if (frontmatterName !== SKILL_NAME) {
-    addError(`${label} frontmatter name "${frontmatterName ?? ''}" must match folder name "${SKILL_NAME}".`);
+  if (frontmatterName !== skillName) {
+    addError(`${label} frontmatter name "${frontmatterName ?? ''}" must match folder name "${skillName}".`);
   }
   const nameLines = fieldLines.filter((line) => /^\s*name\s*:/.test(line));
-  if (nameLines.length !== 1 || nameLines[0] !== `name: ${SKILL_NAME}`) {
-    addError(`${label} frontmatter name line must be exactly "name: ${SKILL_NAME}".`);
+  if (nameLines.length !== 1 || nameLines[0] !== `name: ${skillName}`) {
+    addError(`${label} frontmatter name line must be exactly "name: ${skillName}".`);
   }
 
   const description = quotedValue(fields.get('description'));
@@ -210,7 +210,9 @@ const manifest = validateManifest(payload);
 for (const agentId of EXPECTED_AGENT_IDS) {
   validateAgent(payload, agentId);
 }
-validateSkill(payload);
+for (const skillName of EXPECTED_SKILL_NAMES) {
+  validateSkill(payload, skillName);
+}
 const payloadSection = (relativePath) => ({ label: payloadLabel(relativePath), text: readPayloadText(payload, relativePath) });
 // SKILL.md repeats these sections of the Producer agent. A file-wide error, such as HTML, is reported once.
 const sharedSectionErrors = new Set(['Delivery Rules', 'Blockers'].flatMap((heading) => sectionCopyErrors(

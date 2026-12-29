@@ -1,0 +1,71 @@
+---
+name: ai-team-setup
+description: 'Set up a repository for the AI team, or change its settings: control level, budget, models and effort, parallel workers, and where to track progress. Writes the delivery settings, a status note and the first prompt after one approval. Use when the user asks to set up or configure the AI team, or to change its budget, models or control level.'
+---
+
+# AI Team Setup
+
+Run this once in a repository. Run it again to change the settings. The result is a project that a Producer can start, continue and stop within limits that the owner approved.
+
+Setup writes only the settings, the status note and the first prompt. It does not:
+
+- start workers or schedule work;
+- create cloud resources or change repository settings;
+- write a brief, an architecture document or decision records;
+- invent a model name, a price or a measured number.
+
+## 1. Look
+
+Read first, and ask nothing yet. Use read-only commands.
+
+- Code, languages, and the commands for build, test and run.
+- Continuous integration, deployment, visibility and the default branch.
+- Instruction files, and the tracker in use.
+- Merge rules: for a GitHub repository, run `gh api repos/OWNER/REPO/rulesets`. HTTP 403 means that the plan of this private repository has no merge rules. An empty list means that no rule exists.
+- Models and efforts: read them from your own tool list, for example from the model values of the tool that starts subagents. If it shows none, the list is not visible.
+- Spend: run the check in [Measure the spend](./references/spending-plan.md#measure-the-spend). Do it now, because the control level depends on it.
+
+If the repository has code but no instructions, stop. Ask the user to run the built-in `/init`, and then this skill again. Do not write those instructions yourself.
+
+If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others.
+
+## 2. Ask
+
+Ask at most six questions. Use the client's input request, so that the client shows that it waits for the owner. Ask questions 1 to 5 in one batch, each with its default. Skip a question that the user or the repository already answered.
+
+1. **Product.** What do you build, for whom, and what must work first? If there is no repository: public or private?
+2. **Control.** Guided or autonomous? Default: guided. Explain the difference with the [control levels](./references/settings-template.md#control-levels).
+3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits. If the model list is not visible, also ask for the names in the model picker.
+4. **Place.** Where will it run, may it use paid services, and where do heavy checks run: on GitHub or on this PC? Default: local or free static hosting, no paid services, GitHub.
+5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories.
+6. **Approval.** Ask this in step 3, with the spending plan and the files.
+
+## 3. Show and Write
+
+1. Make the spending plan from the [budget and model rules](./references/spending-plan.md).
+2. Fill the [settings template](./references/settings-template.md) and the [first prompt](./references/first-prompt.md).
+3. Show the spending plan and one diff of all files, and ask question 6: do you approve? State what the approval covers: these files, the status note, and a new repository if there is none. Write nothing before the approval.
+4. After the approval, write:
+   - the settings into the active instruction file. Use the file that the repository already has. Without one, use `AGENTS.md`. Keep all existing content. If an existing rule conflicts with a setting, show the conflict in the diff and let the owner choose;
+   - the status note, in the place that the owner chose;
+   - the first prompt, in `docs/start-prompt.md` or the documentation folder of the project.
+5. Commit the files. In a new, empty repository, commit to the default branch. In other repositories, use a branch and a pull request that the owner merges. New sessions see the files only after they are on the default branch.
+
+Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Offer the guided level, where the owner reads `/usage` in each session and reports the numbers.
+
+## 4. Test
+
+- **Spend:** the check must return a number above zero for this session. Record the route, or record that the owner reads `/usage`.
+- **Questions:** the answers of step 2 prove that a question reaches the owner in this client. If you had to ask in the chat text, say that the owner gets no signal when a question waits. For Copilot CLI, `/remote on` brings a session to the phone.
+- **Files:** read each written file again. No placeholder stays.
+
+Report a failed test, and correct the settings that depend on it.
+
+## 5. Hand Over
+
+Print the first prompt in full, with the path of its file. Then say how to start it:
+
+- **GitHub Copilot app:** create a new Project for this repository. Select the Producer's model and effort from the settings, and paste the prompt.
+- **Copilot CLI:** in the repository folder, run `copilot --agent ai-team-orchestration:ai-team-producer --model NAME --effort LEVEL` with the values from the settings, and paste the prompt.
+
+Also recommend one account limit that setup cannot set: an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) of USD 0 with **Stop usage when budget limit is reached**. It blocks spending beyond the plan for the whole account.

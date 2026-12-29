@@ -10,7 +10,7 @@
 
 ## Project goal
 
-The repository is the single source and the distribution of an Agent Plugins 1.0 plugin: three agents and one skill for GitHub Copilot. Reviews protect the installed package contract and the accuracy of its documentation.
+The repository is the single source and the distribution of an Agent Plugins 1.0 plugin: three agents and two skills for GitHub Copilot. Reviews protect the installed package contract and the accuracy of its documentation.
 
 ## Sacred invariants (automatic BLOCKER)
 
@@ -18,9 +18,10 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 - The plugin root contains exactly the files in `PLUGIN_FILES` in `eng/layout.mjs`, as regular files without links or hard links. Installs copy this whole folder, recursively.
 - `plugin.json` has the Agent Plugins 1.0 `$schema`, only Agent Plugins 1.0 fields, and the name `ai-team-orchestration`.
 - The agent IDs are `ai-team-dev`, `ai-team-producer` and `ai-team-qa`, in `com.github.copilot/agents/<id>.md`.
-- The skill is `skills/ai-team-orchestration`, with the frontmatter name `ai-team-orchestration`.
+- The skills are `skills/ai-team-orchestration` and `skills/ai-team-setup`. Each frontmatter name equals its folder name. See ADR 0005.
+- The plugin names no model. The setup skill refuses the autonomous level when an agent cannot measure the spend, and writes nothing before the approval. See ADR 0006.
 - The agents omit `tools` and `model`, and set `include-custom-instructions: true`.
-- The skill folder keeps `NOTICE` with the MIT notice of GitHub, Inc. for the material from github/awesome-copilot#2946 in the references. Material from another source needs its notice there too. See ADR 0002.
+- The skill folder `skills/ai-team-orchestration` keeps `NOTICE` with the MIT notice of GitHub, Inc. for the material from github/awesome-copilot#2946 in the references. Material from another source needs its notice there too. See ADR 0002.
 - A change to guidance content is a separate, deliberate change. A packaging change keeps the content byte-identical after line-ending normalization.
 - No change to other repositories, including `github/awesome-copilot`, from this repository.
 - `.github/plugin/marketplace.json` is the only marketplace file. Its name is `ai-team-orchestration`, and its one entry has the name, description and version of `plugin.json` and the source `./plugins/ai-team-orchestration`. A changed name changes the plugin IDs of users. See ADR 0003.
@@ -33,7 +34,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 
 ## Scale context
 
-- Eleven plugin files. A validator of about 1,270 lines in eleven modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
+- Fifteen plugin files. A validator of about 1,270 lines in eleven modules in `eng/`, one module for each concern. `eng/validate.mjs` runs the checks in a fixed order. Performance is not a material risk.
 
 ## Privacy and end-user identifiable information (EUII) surface
 

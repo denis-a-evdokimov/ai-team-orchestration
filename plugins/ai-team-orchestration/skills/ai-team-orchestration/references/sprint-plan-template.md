@@ -2,34 +2,7 @@
 
 Use the parts that fit the work. A small, clear change can proceed directly from the issue or request.
 
-## Planning and Tracking Section
-
-Put this section in the repository instructions, for example `AGENTS.md`. Team agents read these instructions, also as subagents in clients that support `include-custom-instructions`. The project brief can link to the section.
-
-Fill it from what the project already uses, and ask the owner to confirm it. Without a tracker, name repository files as places, for example `docs/status.md` for the status note. Handovers still go in pull requests.
-
-```markdown
-## Planning and tracking
-
-| Role | Place | Route |
-|---|---|---|
-| Backlog | [for example open milestones in priority order] | [command-line tool or MCP server] |
-| Milestone | [for example a milestone, a version or an iteration] | [route] |
-| Slice | [one issue, ticket or work item for each pull request] | [route] |
-| Status note | [one item that you edit in place, for example a pinned issue or a wiki page] | [route] |
-| Handover | The pull request description | [route] |
-| Decision | The pull request; significant decisions in [decision records] | [route] |
-| Bug | [place] | [route] |
-
-Agents may make these tracker changes without asking: [for example create and edit slices and bugs, comment, close a slice when its pull request merges, edit the status note].
-
-### Delivery settings
-
-- Owner's gates: [decisions that only the owner makes, for example production releases, spend above the budget, data deletion, public API changes]
-- Model and effort policy: [model and effort for each role or kind of task; more reasoning for planning, architecture, security and data, less for routine work]
-- Budget: [amount and period], measured in [cost source]
-- Parallel workers: at most [number]
-```
+The planning and tracking section of the repository instructions says where each item lives. The `/ai-team-setup` skill writes that section.
 
 ## Milestone
 
@@ -41,9 +14,10 @@ Agents may make these tracker changes without asking: [for example create and ed
 - Slices, in order:
   1. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]
   2. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]
+- Demos: [who decides them; early demo of an uncertain feature, or none]
 - Check first: [the check that can reject the design, or none]
 - Out of scope: [new scope that goes to the backlog]
-- Done when: all slices are closed and the acceptance scenario passes. When the milestone goes live, the owner uses it first.
+- Done when: all slices are closed and the acceptance scenario passes. When the milestone goes live, whoever decides the demo uses it first.
 ```
 
 ## Work Plan
@@ -139,7 +113,7 @@ Keep one status note in the place that the planning and tracking section names. 
 - Tested, not merged: [pull requests]
 - Implemented, not tested: [pull requests]
 - Next: [slice or milestone, and its owner]
-- Needs the owner: [one list of decisions, or none]
+- Needs the owner: [one list of decisions and waiting demos, or none]
 - Spend: [amount] of [budget], from [cost source]
 
 ## Log
@@ -162,10 +136,33 @@ Put the handover in the pull request description, not in a repository file.
 
 ## Worker Kickoff
 
+Fill each line. Write "none" when a line is empty, so that the worker does not guess.
+
 ```text
-Read the repository instructions and the slice [link]. Start with [path and line range].
-Implement the slice and run its verification. Keep only the summary and the
-failures of command output. Put the handover in the pull request, and keep the
-pull request in draft. Report once: done, with the pull request, or blocked,
-with the exact decision that you need. Do not merge.
+Start: read the repository instructions, [slice], and [paths and line ranges].
+Need: [user]. Outcome: [what the user can see or do]. Worst failure: [the most
+important thing that must not happen].
+Scope: [changes and the files that you own].
+Out of scope: [exclusions].
+Risk and checks: lane [small, normal or risky]. Run [commands]. Show [demo proof].
+Review: [who reviews, with which model and effort].
+Pull request: draft, with the handover. Do not merge.
+Work in flight: [other workers, their files, and what you must not touch].
+Limits: [model, effort and AI credits]. One build and one fix, then report.
+Keep only the summary and the failures of command output.
+Report once: done, with the pull request, or blocked, with the exact decision
+that you need.
+```
+
+## Review Request
+
+```text
+Review [pull request] at [head commit] against [slice] and the repository
+instructions. Change nothing. Return:
+1. A verdict: accept, fix or escalate. Escalate when the design is wrong.
+2. At most five blocking findings, the most important first. For each: file and
+   line; the input or steps that fail; the expected result; the direction of the
+   fix; the check that proves the fix.
+3. Optional ideas, in a separate list. They do not block.
+After a fix, check only the fixes and what they can break.
 ```

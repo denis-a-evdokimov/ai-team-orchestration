@@ -14,10 +14,12 @@ The plugin package is in [`plugins/ai-team-orchestration`](./plugins/ai-team-orc
 
 Nova, Sage, and Milo are adaptive perspectives inside the Dev agent, not mandatory project layers or separate sessions.
 
+The `ai-team-setup` skill prepares a repository: control level, budget, models, workers, status note, and first prompt. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives the steps.
+
 The `ai-team-orchestration` skill includes:
 
-- delivery rules for cost, speed, independent work, and milestones, learned from multi-agent projects;
-- planning templates: the planning and tracking section, milestones, work plans, status notes, and handovers;
+- delivery rules for cost, speed, independent work, demos, and milestones, learned from multi-agent projects;
+- planning templates: milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
 - a concise project brief template;
 - brainstorm guidance with distinct perspectives;
 - practical anti-patterns learned from multi-agent projects.
@@ -78,7 +80,7 @@ The marketplace file gives the plugin root as a relative source. Thus you get th
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.4.0 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.5.0 package.
 
 ### GitHub Copilot app
 
@@ -137,7 +139,15 @@ We tested these steps with Copilot CLI 1.0.125 in an isolated Copilot home, also
 
 Each prompt starts with the agent that handles it. In Copilot CLI, select that agent first: run `/agent` and choose, for example, `ai-team-orchestration:ai-team-producer`. You can also start Copilot CLI with `--agent ai-team-orchestration:ai-team-producer`.
 
-### New or existing project
+### Set up a project
+
+```text
+/ai-team-setup
+```
+
+Setup asks at most six questions and prints the first prompt for the Producer. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives all steps. For a small change, you do not need setup.
+
+### New or existing project, without setup
 
 ```text
 @ai-team-producer Help me define the next useful outcome for this project.
@@ -186,6 +196,12 @@ Adapt role personalities and project perspectives as needed. QA and independent 
 
 ## Versions
 
+Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers.
+
+- Delivery rules: the Producer names a lane for each task: small, normal, or risky and uncertain. Demos have two questions: should we build it, and is it good to use? A builder gets one build and one fix, and then a stronger model takes over. A new coordinator session starts when the old one answers from outdated context or when its setup must change, not at each milestone.
+- Templates: the planning and tracking section moves to the setup skill. The worker kickoff names the need, the scope, the checks and the limits. A new review request asks for a verdict and at most five blocking findings.
+- Dev: after one round of fixes, the Dev reports what still fails.
+
 Version 2.4.0 adds **Delivery Rules** for cost, speed, independent work and milestones. They come from lessons of a private project. The rules are defaults, and a rule in the repository instructions wins. The Producer agent and the skill have the same section, and `npm run validate` keeps the two copies identical. Each rule takes one or two lines, and small, clear changes stay fast: they need no milestone, no plan and no new tracker item.
 
 - Planning and tracking: a project writes a **Planning and tracking** section in its repository instructions. For each role (backlog, milestone, slice, status note, handover, decision and bug), it names the place and the tool or route that reaches it. It also lists the tracker changes that agents may make without asking, the owner's gates, the model and effort policy, the budget and its cost source, and the maximum number of parallel workers. Without the section, the Producer proposes one, and the owner confirms it once. The plugin does not choose a storage. Knowledge that changes with the code stays in the repository. Work state goes where the section says, and repository files are the fallback. [ADR 0004](./docs/decisions/0004-project-planning-and-tracking.md) records this decision.
@@ -219,7 +235,8 @@ plugins/ai-team-orchestration/   The plugin root. Installs copy only this folder
   plugin.json                    Agent Plugins 1.0 manifest
   README.md                      Marketplace description
   com.github.copilot/agents/     The three agents
-  skills/ai-team-orchestration/  The skill, its four references and its NOTICE
+  skills/ai-team-orchestration/  The orchestration skill, its four references and its NOTICE
+  skills/ai-team-setup/          The setup skill and its three references
 docs/decisions/                  Architecture decision records
 eng/                             Validator and tests
 ```

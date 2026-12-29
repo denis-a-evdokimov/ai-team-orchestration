@@ -14,12 +14,14 @@ Run a lightweight, role-separated AI development team with flexible tools, devel
 
 The agents intentionally omit `tools` and `model` frontmatter. They inherit the developer's enabled built-in, MCP, and extension tools and use the developer-selected model. Role boundaries remain in the instructions and normal permission and approval controls.
 
-### Skill
+### Skills
+
+`/ai-team-setup` prepares a repository once, and changes its settings later. See [Set Up a Project](#set-up-a-project).
 
 `/ai-team-orchestration` provides:
 
-- delivery rules for cost, speed, independent work, and milestones;
-- planning templates: the planning and tracking section, milestones, work plans, status notes, and handovers;
+- delivery rules for cost, speed, independent work, demos, and milestones;
+- planning templates: milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
 - a concise project brief template;
 - brainstorm guidance with distinct perspectives;
 - practical anti-patterns for multi-agent work.
@@ -31,6 +33,32 @@ Plan -> Implement -> Test -> optional review or QA -> Merge -> update project st
 ```
 
 Use the lightest process that fits the work. Small changes can proceed directly; substantial or risky changes benefit from a short plan, independent review, or dedicated QA.
+
+## Set Up a Project
+
+1. Open a session in your repository, or in an empty folder. If the repository has code but no instructions for agents, run `/init` first.
+2. Run `/ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
+3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it.
+4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
+5. Answer the Producer's questions. At the guided level, the first one is the approval of the brief and the first decision record.
+
+You choose the control level:
+
+| Gate | Autonomous | Guided (default) |
+|---|---|---|
+| Brief and milestone goal | Producer | You |
+| Design | Producer | You, if it is hard to reverse |
+| Demo | Producer, with recorded proof | You |
+| Merge, and spending within the budget | Producer | Producer |
+| Release to the approved place | Producer | You |
+| More budget, paid services, secrets, personal data, deletion, a new public place | You | You |
+
+- **Budget.** You approve AI credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers only the guided level.
+- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names. A reviewer from another vendor than the builder checks each pull request.
+- **Workers.** Up to three workers run at the same time, when tasks are independent.
+- **Progress.** One status note says what is live, what is next, what it cost, and what needs you.
+
+Run `/ai-team-setup` again to change a setting. To continue with a new Producer, paste the same first prompt.
 
 ## Planning and Tracking
 
@@ -46,9 +74,9 @@ The plugin does not choose where your work state lives. Add a **Planning and tra
 | Decision | The pull request, and decision records in the repository | `gh` for the pull request; Git for the records |
 | Bug | A GitHub issue with the `bug` label | `gh` |
 
-A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, the decisions that only you make, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. The [planning templates](./skills/ai-team-orchestration/references/sprint-plan-template.md) have a template for the section.
+A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, and your delivery settings: who decides each gate, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. `/ai-team-setup` writes the section. You can also fill its [template](./skills/ai-team-setup/references/settings-template.md) yourself.
 
-If the section is missing, the Producer proposes one from what the repository already uses, and you confirm it once. Knowledge that changes with the code, such as the architecture and decision records, stays in the repository. A team agent that runs as a subagent gets the section only in clients that give it the repository instructions. See [Delegation and Repository Instructions](#delegation-and-repository-instructions).
+If the section is missing, the Producer suggests `/ai-team-setup` or proposes a section from what the repository already uses, and you confirm it once. Knowledge that changes with the code, such as the architecture and decision records, stays in the repository. A team agent that runs as a subagent gets the section only in clients that give it the repository instructions. See [Delegation and Repository Instructions](#delegation-and-repository-instructions).
 
 ## Quick Start
 
