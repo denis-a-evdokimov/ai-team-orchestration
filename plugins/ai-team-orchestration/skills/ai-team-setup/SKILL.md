@@ -9,7 +9,7 @@ Run this once in a repository. Run it again to change the settings. The result i
 
 Setup writes only the settings, the status note and the first prompt. It does not:
 
-- start workers or schedule work;
+- start workers or reviewers, or schedule work. The owner's approval is the review of the setup files;
 - create cloud resources or change repository settings;
 - write a brief, an architecture document or decision records;
 - invent a model name, a price or a measured number.
@@ -33,9 +33,9 @@ If the settings exist already, this is a change. Show the current values, ask on
 
 Ask at most six questions. Use the client's input request, so that the client shows that it waits for the owner. Ask questions 1 to 5 in one batch, each with its default. Skip a question that the user or the repository already answered.
 
-1. **Product.** What do you build, for whom, and what must work first? If there is no repository: public or private?
+1. **Product.** What do you build, for whom, and what must work first? Default: your guess from the README, the name or the code. Without a clue, recommend one small result that a person can try in one sitting. If there is no repository: public or private? Default: private. Say that merge rules and free hosting can need a public repository or a paid plan.
 2. **Control.** Guided or autonomous? Default: guided. Explain the difference with the [control levels](./references/settings-template.md#control-levels).
-3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits. If the model list is not visible, also ask for the names in the model picker.
+3. **Budget.** What may the first milestone cost, in AI credits? One credit is USD 0.01. If the owner does not know, propose a trial of 5,000 credits. If the model list is not visible, also ask for the names in the model picker. If you cannot read the price page, also ask for the vendor and the category of each model.
 4. **Place.** Where will it run, may it use paid services, and where do heavy checks run: on GitHub or on this PC? Default: local or free static hosting, no paid services, GitHub.
 5. **Tracking.** Where do tasks and status live? Default: what the repository already uses. If it uses nothing, recommend GitHub issues with one pinned status issue for a GitHub repository, and files in `docs/` for other repositories.
 6. **Approval.** Ask this in step 3, with the spending plan and the files.
@@ -44,14 +44,14 @@ Ask at most six questions. Use the client's input request, so that the client sh
 
 1. Make the spending plan from the [budget and model rules](./references/spending-plan.md).
 2. Fill the [settings template](./references/settings-template.md) and the [first prompt](./references/first-prompt.md).
-3. Show the spending plan and one diff of all files, and ask question 6: do you approve? State what the approval covers: these files, the status note, and a new repository if there is none. Write nothing before the approval.
+3. Show the spending plan and one diff of all files, and ask question 6: do you approve? State what the approval covers: these files, the status note, the branch that receives them, and a new repository if there is none. If the repository is public, say that everyone can read the settings, the budget and the status note. Write nothing before the approval.
 4. After the approval, write:
    - the settings into the active instruction file. Use the file that the repository already has. Without one, use `AGENTS.md`. Keep all existing content. If an existing rule conflicts with a setting, show the conflict in the diff and let the owner choose;
    - the status note, in the place that the owner chose;
    - the first prompt, in `docs/start-prompt.md` or the documentation folder of the project.
 5. Commit the files. In a new, empty repository, commit to the default branch. In other repositories, use a branch and a pull request that the owner merges. New sessions see the files only after they are on the default branch.
 
-Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Offer the guided level, where the owner reads `/usage` in each session and reports the numbers.
+Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Do not stop there: propose the guided level in question 6, where the owner reads `/usage` in each session and reports the numbers. Say that work then waits when the owner is away.
 
 ## 4. Test
 

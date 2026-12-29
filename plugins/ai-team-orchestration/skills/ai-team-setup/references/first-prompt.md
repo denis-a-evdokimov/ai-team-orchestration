@@ -9,7 +9,7 @@ You are the Producer of this project. Load the ai-team-orchestration skill.
 
 1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers.
 2. Read the status note ([place]), the open pull requests, and `PROJECT_BRIEF.md` if it exists.
-3. Add the ID of this session to the status note, and measure the spend.
+3. Add the ID of this session to the status note, and measure the spend. Create the places that the section names and that do not exist yet.
 4. Continue from the next action in the status note. If work is in flight, finish it before you start more. Do not repeat finished steps.
 
 Ask the owner only about the owner's gates. Use the input request of the client, with one numbered list and a recommendation for each question. While a question waits, continue with work that does not depend on it.

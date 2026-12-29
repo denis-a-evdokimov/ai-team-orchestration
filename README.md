@@ -145,7 +145,7 @@ Each prompt starts with the agent that handles it. In Copilot CLI, select that a
 /ai-team-setup
 ```
 
-Setup asks at most six questions and prints the first prompt for the Producer. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives all steps. For a small change, you do not need setup.
+Setup asks at most six questions and prints the first prompt for the Producer. The [plugin README](./plugins/ai-team-orchestration/README.md#set-up-a-project) gives all steps. For a small change, you do not need setup. The skill needs version 2.5.0 or later, and the reviewed channel can have an older version. Check with `copilot plugin list`.
 
 ### New or existing project, without setup
 

@@ -9,7 +9,7 @@ The plugin names no model. Setup writes the real names into the project after th
 3. Compare the prices at the context size that the work uses. Some models cost more above a prompt size. A long Producer session can pass that size.
 4. In one category, compare input, cached input and output prices. A category does not give a price: a model can be Powerful and cheap.
 
-If the page is not available, ask the owner for the category and the price. Do not guess them.
+If the page is not available, ask the owner for the vendor and the category. They are enough to assign the roles. An unknown price does not stop the setup: write "price not checked" in the plan, and do not guess a price.
 
 ## Assign the Roles
 
@@ -19,7 +19,7 @@ If the page is not available, ask the owner for the category and the price. Do n
 | Builder | Standard | Low; medium for fixes and user interfaces |
 | Reviewer | Strong, from another vendor than the builder | High, at every budget |
 | Producer | Standard | Medium; low with a small budget |
-| Rescue | Strong | Medium |
+| Rescue | Strong, from the vendor of the builder, so that the reviewer stays independent | Medium |
 
 - A light builder is not a default. The owner can try one.
 - Never use the maximum effort by default.
@@ -66,7 +66,7 @@ WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('PRODUCER-SESSION-ID'))
 
 - Test it with the ID of this session and a start time before this session. The result must be above zero.
 - A coordinator without a repository does not match the repository. Count it by its session ID. The status note lists these IDs.
-- The table has only the sessions of this computer. It has no cloud agents and no work on other computers. If the project uses them, this source is not complete.
+- The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.
 - `/usage` is a command for the user. An agent cannot run it, and it shows one session only.
 
 These limits help, but they do not replace the brake:

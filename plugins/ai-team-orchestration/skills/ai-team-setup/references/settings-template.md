@@ -59,7 +59,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Rescue after one build and one fix | [name] | [effort] |
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
-- Cost source: [the query with its values, or: the owner reads `/usage` in each session].
+- Cost source: [the query with its values, or: the owner reads `/usage` in each session]. Work that this source does not count, for example cloud agents, needs the owner's approval.
 - Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker. Start it only if the sum stays below 80% of the budget. At 80% start nothing new. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
@@ -78,7 +78,7 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 - Live: nothing yet
 - Next: milestone 1, first step: the brief. Owner: Producer
 - Needs the owner: [approval of the brief, or nothing]
-- Spend: 0 of [budget] AI credits, from [cost source]
+- Spend: not measured yet, of [budget] AI credits
 - Producer sessions: [none yet; each Producer adds its session ID, so that its spend counts]
 ```
 
