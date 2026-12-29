@@ -26,8 +26,8 @@
 
 - **Two presets, guided and autonomous.** Guided is the default. The owner can change each gate. In both presets, more budget, paid services, secrets, personal data, deletion and a new public place stay with the owner.
 - **A gate is a question in the client.** Questions come in one numbered list, each with a recommendation. An owner can skip a demo, and the record says so. Silence is not approval. At most three demos wait.
-- **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker. If an agent cannot measure it, setup refuses the autonomous level.
-- **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget.
+- **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker, and reserves the credits for its review and one fix. If an agent cannot measure it, setup refuses the autonomous level.
+- **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, the owner decides each merge.
 - **Up to three workers at any budget,** for independent tasks. Heavy checks on the owner's computer have their own limit.
 - **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain. A demo answers "should we build it?" or "is it good to use?".
 - **A new coordinator when it is necessary,** not at each milestone: when the old one answers from outdated context, or when its setup must change.

@@ -23,7 +23,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 
 - A light builder is not a default. The owner can try one.
 - Never use the maximum effort by default.
-- If all available models are from one vendor, tell the owner that no independent review is possible. Write the gap into the settings only if the owner accepts it.
+- If all available models are from one vendor, no independent review is possible. Tell the owner to enable a model from another vendor. Until then, the owner decides each merge, also at the autonomous level.
 - The owner can choose automatic model selection, for example Auto or Fusion. It is not the default, because nobody can guarantee the vendor of the reviewer. Never use it for the independent review.
 
 ## Budget Bands for a Milestone
@@ -50,6 +50,7 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 
 - For another budget, keep the shares and change the number of tasks, not the price of a task.
 - After three tasks, the measured costs replace the estimates.
+- The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget.
 - The brake stops new work at 80%. Thus after a rescue, the last task can wait for the owner or for the next milestone. Say this in the plan.
 - For "I don't know", plan the trial of 5,000 credits in the same way. No worker starts before the owner approves the plan.
 
@@ -60,12 +61,13 @@ In the GitHub Copilot app and Copilot CLI, an agent can have a read-only query t
 ```sql
 SELECT ROUND(SUM(u.total_nano_aiu) / 1e9, 1) AS ai_credits
 FROM assistant_usage_events u JOIN sessions s ON s.id = u.session_id
-WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('PRODUCER-SESSION-ID'))
+WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('SESSION-ID'))
   AND julianday(u.created_at) >= julianday('START-TIME-UTC')
 ```
 
-- Test it with the ID of this session and a start time before this session. The result must be above zero.
-- A coordinator without a repository does not match the repository. Count it by its session ID. The status note lists these IDs.
+- Test it first for this session alone: use only the condition `s.id = 'SESSION-ID'`, with a start time before this session. The result must be above zero. With the repository condition, another session can give the number.
+- The spend of a subagent is in the session that started it.
+- A session without a repository, for example a coordinator, does not match the repository. Count it by its session ID. The status note lists these IDs.
 - The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.
 - `/usage` is a command for the user. An agent cannot run it, and it shows one session only.
 

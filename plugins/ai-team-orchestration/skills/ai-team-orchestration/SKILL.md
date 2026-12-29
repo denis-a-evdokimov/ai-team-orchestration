@@ -78,7 +78,7 @@ Keep the workflow proportional:
 - Demos:
   - Before an uncertain feature, a cheap early demo answers: should we build it? Before a release, a demo of the finished change answers: is it good to use?
   - For a non-visual change, show one real input with the output before and after. A green test list is not a demo.
-  - The owner decides a demo, unless the settings name the Producer. The owner can skip one: record "not tried by the owner", with the proof. Silence is not approval. When three demos wait for the owner, start no new user-visible work.
+  - The owner decides a demo, unless the settings name the Producer. The owner can skip one: record "not tried by the owner", with the proof. Silence is not approval. At most three demos wait for the owner. Count running user-visible tasks too, and at three start no new one.
 - Workers:
   - Start one session for one task. Never give a finished session a new task. Run independent tasks in parallel, up to the project's limit.
   - The kickoff names: start (what to read), need (user, observable outcome, most important failure), scope, out of scope, risk and checks, review, pull request, work in flight, limits, report.

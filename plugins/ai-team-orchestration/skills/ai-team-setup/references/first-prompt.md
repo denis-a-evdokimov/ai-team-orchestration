@@ -1,6 +1,6 @@
 # First Prompt
 
-One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. Fill the brackets. At the autonomous level, replace the approval sentence of milestone 1, step 1, with: "Approve them yourself, and record the reasons."
+One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the Producer decides the brief, replace the approval sentence of milestone 1, step 1, with: "Approve them yourself, and record the reasons." If the client has no input request tool, replace "the input request of the client" with "the chat".
 
 ```markdown
 # Start prompt
@@ -23,8 +23,8 @@ Ask the owner only about the owner's gates. Use the input request of the client,
 Do these steps in order. Skip what the repository already has.
 
 1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page, and one to three short decision records for the choices that are hard to reverse. The owner approves the brief and the first record before step 2.
-2. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step, and it starts only after the decision of the release gate.
-3. A prototype of what must work first, released to [approved place].
+2. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step. Each release starts only after [the owner or the Producer] approves it.
+3. A prototype of what must work first. Show the demo, and then release it to [approved place] after the approval.
 4. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
 
 Done when: [what the user does and sees in the approved place].

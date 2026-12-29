@@ -21,13 +21,14 @@ Read first, and ask nothing yet. Use read-only commands.
 - Code, languages, and the commands for build, test and run.
 - Continuous integration, deployment, visibility and the default branch.
 - Instruction files, and the tracker in use.
-- Merge rules: for a GitHub repository, run `gh api repos/OWNER/REPO/rulesets`. HTTP 403 means that the plan of this private repository has no merge rules. An empty list means that no rule exists.
+- Merge rules: for a GitHub repository, run `gh api repos/OWNER/REPO/rules/branches/BRANCH`, and `gh api repos/OWNER/REPO/branches/BRANCH --jq .protected` for classic protection. HTTP 403 with the text "Upgrade to GitHub Pro or make this repository public" means that the plan has no merge rules. Any other error means "not known", not "no rules".
+- Questions: check if your client has an input request tool. If not, you must ask in the chat text.
 - Models and efforts: read them from your own tool list, for example from the model values of the tool that starts subagents. If it shows none, the list is not visible.
 - Spend: run the check in [Measure the spend](./references/spending-plan.md#measure-the-spend). Do it now, because the control level depends on it.
 
 If the repository has code but no instructions, stop. Ask the user to run the built-in `/init`, and then this skill again. Do not write those instructions yourself.
 
-If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others.
+If the settings exist already, this is a change. Show the current values, ask only about the values that the user wants to change, and keep all others. Keep the start time of a running budget too. A new start time deletes the measured spend, so set one only for a new milestone budget that the owner approves.
 
 ## 2. Ask
 
@@ -45,18 +46,18 @@ Ask at most six questions. Use the client's input request, so that the client sh
 1. Make the spending plan from the [budget and model rules](./references/spending-plan.md).
 2. Fill the [settings template](./references/settings-template.md) and the [first prompt](./references/first-prompt.md).
 3. Show the spending plan and one diff of all files, and ask question 6: do you approve? State what the approval covers: these files, the status note, the branch that receives them, and a new repository if there is none. If the repository is public, say that everyone can read the settings, the budget and the status note. Write nothing before the approval.
-4. After the approval, take the current UTC time as the start of the budget, and write:
+4. After the approval, take the current UTC time as the start of a new budget, and write:
    - the settings into the active instruction file. Use the file that the repository already has. Without one, use `AGENTS.md`. Keep all existing content. If an existing rule conflicts with a setting, show the conflict in the diff and let the owner choose;
    - the status note, in the place that the owner chose;
    - the first prompt, in `docs/start-prompt.md` or the documentation folder of the project.
-5. Commit the files. In a new, empty repository, commit to the default branch. In other repositories, use a branch and a pull request that the owner merges. New sessions see the files only after they are on the default branch.
+5. Commit the files. In a new, empty repository, commit to the default branch. In other repositories, use a branch and a pull request that the owner merges. Without a remote, there are no pull requests: recommend a GitHub repository, because the handovers and the reviews need them. If the owner declines, commit to the branch that the approval names, and write in the settings where handovers, decisions and reviews go. New sessions see the files only after they are on the default branch.
 
 Refuse the autonomous level if an agent cannot measure the spend. Say why: without a measured spend, no brake can stop the work while the owner is away. Do not stop there: propose the guided level in question 6, where the owner reads `/usage` in each session and reports the numbers. Say that work then waits when the owner is away.
 
 ## 4. Test
 
-- **Spend:** the check must return a number above zero for this session. Record the route, or record that the owner reads `/usage`.
-- **Questions:** the answers of step 2 prove that a question reaches the owner in this client. If you had to ask in the chat text, say that the owner gets no signal when a question waits, and change the sentence about questions in the first prompt. For Copilot CLI, `/remote on` brings a session to the phone.
+- **Spend:** the check must return a number above zero for this session alone, and the query of the settings must run without an error. Record the route, or record that the owner reads `/usage`.
+- **Questions:** the answers of step 2 prove that a question reaches the owner in this client. If you had to ask in the chat text, say that the owner gets no signal when a question waits. For Copilot CLI, `/remote on` brings a session to the phone.
 - **Files:** read each written file again. No placeholder stays.
 
 Report a failed test, and correct the settings that depend on it.

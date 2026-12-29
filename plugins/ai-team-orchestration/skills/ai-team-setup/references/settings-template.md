@@ -15,6 +15,7 @@ Two presets. The owner can change each gate. Write only the chosen values into t
 | Release to the approved place | Producer | Owner |
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
+- A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
 - Agents usually act through the owner's account. Then GitHub does not let the owner approve the pull request, and it does not notify the owner about agent comments. Thus a gate is a question in the client, not a required approval.
 
@@ -60,11 +61,11 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values, or: the owner reads `/usage` in each session]. Work that this source does not count, for example cloud agents, needs the owner's approval.
-- Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker. Start it only if the sum stays below 80% of the budget. At 80% start nothing new. At 90% write handovers only. At 100% stop and ask the owner.
+- Brake: before each new worker, add the spend, the credits still reserved for running workers, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
 - Heavy checks run on: [GitHub or this PC].
-- Merge rules: [the verified rule, or: none work; the Producer verifies the review and the checks on the exact head commit before each merge].
+- Merge only after the independent review accepts and the checks pass, both on the exact head commit. Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place]. Paid services: [none, or the list].
 ```
 
@@ -79,7 +80,7 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 - Next: milestone 1, first step: the brief. Owner: Producer
 - Needs the owner: [approval of the brief, or nothing]
 - Spend: not measured yet, of [budget] AI credits
-- Producer sessions: [none yet; each Producer adds its session ID, so that its spend counts]
+- Sessions to count: [none yet; each Producer adds its session ID, and the ID of each worker session without this repository]
 ```
 
 Keep what an existing status note already says, and add only the missing lines.
