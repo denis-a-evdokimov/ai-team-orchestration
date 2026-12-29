@@ -57,7 +57,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
 | Reviewer of each pull request, in a subagent, [from another vendor than the builder, or: another model of the same vendor, or: the only model] | [name] | [high] |
-| Rescue after one build and one fix | [name] | [effort] |
+| Rescue after one build and one fix | [name, or: none, report blocked] | [effort] |
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values; its number uses list prices]. [Without the query, in Copilot CLI: the owner reports `/usage` of each session, and the Producer adds them. In the app: the owner reports `/usage` of the plan. The spend is at most the difference from the start number in the status note.] Work that this source does not count, for example cloud agents, needs the owner's approval.
@@ -65,7 +65,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
 - Heavy checks run on: [GitHub or this PC].
-- Merge only after the review accepts and the checks pass, both on the exact head commit. [With two or more models: the reviewer is not the model that wrote the change.] [Only with models from one vendor: the pull request records "not independent: same vendor", and a risky change also waits for the owner. Only with one model: it reviews in a new subagent, the record says "no second model", and a risky change also waits for the owner.] Merge rules on GitHub: [the verified rules, none, or not known].
+- Merge only after the review accepts and the checks pass, both on the exact head commit. [With two or more models: the reviewer is not the model that wrote the change.] [Only with models from one vendor: the pull request records "not independent: same vendor", and a risky change also waits for the owner, whose approval replaces the second review by another model family. Only with one model: it reviews in a new subagent, the record says "no second model", and the same applies to a risky change.] Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place]. Paid services: [none, or the list].
 ```
 

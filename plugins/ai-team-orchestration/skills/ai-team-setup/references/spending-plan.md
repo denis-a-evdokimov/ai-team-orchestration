@@ -25,7 +25,8 @@ If the page is not available, ask the owner for the vendor and the category. The
 - Never use the maximum effort by default.
 - With two or more models, the reviewer is never the model that wrote the change. After a rescue by the reviewer's model, another model reviews.
 - If all available models are from one vendor, the reviewer is another model of that vendor, preferably a strong one. Each pull request records "not independent: same vendor". The Producer still merges, but a risky change waits for the owner. Tell the owner that a model from another vendor removes this limit.
-- If there is only one model, it reviews in a new subagent. The record says "no second model", and a risky change waits for the owner.
+- If there is only one model, it reviews in a new subagent. The record says "no second model", and a risky change waits for the owner. There is no rescue: after one build and one fix, the task goes to the owner as blocked.
+- In both cases, the owner's approval of a risky change replaces the second review by another model family.
 - The owner can choose automatic model selection, for example Auto or Fusion. It is not the default, because nobody can guarantee the vendor of the reviewer. Never use it for the independent review.
 
 ## Budget Bands for a Milestone
@@ -50,7 +51,7 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | One rescue by a stronger model | 1,000 |
 | Reserve | 2,000 |
 
-- All planned work is 8,000, so it fits under the brake at 80%.
+- All planned work is 8,000. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.
 - For another budget, keep the shares and change the number of tasks, not the price of a task. Keep at least 20% as the reserve.
 - Tell the owner: the local data shows list prices, and the usage page of a plan can show a different number. The budget uses the list-price number that the query returns.
 - After three tasks, the measured costs replace the estimates. If they are higher, plan fewer tasks.
@@ -74,7 +75,7 @@ WHERE (s.repository = 'OWNER/REPO' OR s.id IN ('SESSION-ID'))
 - The table has only the sessions of this computer. It has no cloud agents and no work on other computers. Thus the project does not use them, unless the owner reports their spend.
 - `/usage` is a command for the user. An agent cannot run it. If the query does not work, the owner runs it and reports the number:
   - In Copilot CLI, it shows the current session. Add the numbers of all sessions of the project.
-  - In the GitHub Copilot app, it shows the usage of the plan. The first number that the owner reports is the start number, and the status note keeps it. The difference from it is an upper limit, because it counts other work too.
+  - In the GitHub Copilot app, it shows the usage of the plan. The first number that the owner reports is the start number, and the status note keeps it. No worker starts before it. The difference from it is an upper limit, because it counts other work too. If a later number is lower, the billing period started again: keep the spend up to the last number, and use a new start number.
 
 These limits help, but they do not replace the brake:
 
