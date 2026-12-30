@@ -61,6 +61,7 @@ The repository is the single source and the distribution of an Agent Plugins 1.0
 - Material from another repository without its license notice in the skill `NOTICE`. Installs never contain the root `LICENSE`.
 - A `LICENSE` line above the permission notice that is not the title, not blank, and does not start with `Copyright`. In a test, GitHub then reported "Other" instead of MIT. The validator rejects it.
 - Setup text that treats a named place as an approved release, resets a running budget, or accepts a spend number from another session. See #29.
+- An approved setup action that crosses a later gate, for example an activation that publishes, or a copy-ready template that asserts a permission which its governing rule gives only conditionally. See #29.
 - A license check that compares two editable copies. Equal copies can both be incomplete. The validator pins the MIT permission notice by SHA-256.
 - Guidance that changes a state outside the repository files, for example a tracker item or the draft state of a pull request. It must say what allows the change. It must not deadlock with repository automation, for example checks or reviews that start only on ready pull requests, and it must not let merge automation act before the gates pass. Check each agent that acts alone too, for example QA with a configured bug tracker but no permission to write to it. See #27.
 
