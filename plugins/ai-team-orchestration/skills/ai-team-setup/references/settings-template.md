@@ -16,7 +16,7 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
 - A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
-- The approval of a place includes its first activation, for example switching on GitHub Pages.
+- The approval of a place includes its first activation, for example switching on GitHub Pages. An activation that publishes the product is a release, and it waits for the release gate.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
 - Agents usually act through the owner's account. Then GitHub does not let the owner approve the pull request, and it does not notify the owner about agent comments. Thus a gate is a question in the client, not a required approval.
 

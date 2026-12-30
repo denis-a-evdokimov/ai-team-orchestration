@@ -47,7 +47,7 @@ For a small product, for example one screen, no accounts, no stored data and one
 
 Build the whole idea in one go, and move no part of it to a later milestone. A strong review has a high fixed cost, so many small pull requests are the most expensive plan.
 
-1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page with the whole idea, and a decision record only for a choice that is hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] them.
+1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page with the whole idea, and a decision record only for a choice that is hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] the brief, and [the owner approves, or: approve yourself] the record.
 2. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review. A risky change gets a second one.
 3. One demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 2.
 
@@ -63,5 +63,5 @@ Build this: [the idea in the owner's words].
 Build the whole idea, with automated tests and a build command. Before you say that it is done, open it as its user gets it. For a user interface, look at screenshots of 1366 x 650 and 390 x 844, and fix what is hidden, unusable or missing; without one, show one real input with its output. If you cannot see a picture, say "not looked at".
 Place: [repository or folder, and where it runs or is published].
 You may, without asking: create branches, commit, push, and open and update pull requests. Ask me before you merge, release, spend on paid services, use secrets or personal data, or delete.
-Limit: [300, or the owner's number for one session] AI credits. Stop and tell me before you pass it. End with the link, what is missing, and the spend.
+Limit: [300, or the owner's number for one session] AI credits. Stop and tell me before you pass it. If you cannot read your spend, say so at the start, and ask me to check `/usage` after each step. End with the link, what is missing, and the spend.
 ```

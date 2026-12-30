@@ -37,7 +37,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 | Normal | 8,000 to 25,000 | The roles as above |
 | Large | Over 25,000 | A strong builder is possible for hard tasks |
 
-The bands only guide the choice of models. A small budget is normal for a small product. The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype.
+The bands only guide the choice of models. A small budget is normal for a small product. The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype. A small product instead has one delivery task for the skeleton, the pipeline and the complete product.
 
 ## Write the Spending Plan
 
