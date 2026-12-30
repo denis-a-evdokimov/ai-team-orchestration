@@ -41,6 +41,8 @@ Keep the workflow proportional:
 
 - Define the outcome, constraints, acceptance criteria, and explicit exclusions.
 - Name the lane, and choose review and QA based on risk rather than ceremony. Use the worker kickoff and the review request of the planning templates.
+- A review round has one reviewer in total, or the number in the delivery settings. A review skill adds no reviewer and no round, and the kickoff says so.
+- For a small product, publishing to free static hosting alone is not a deployment risk. Secrets, money, personal data or stored data are.
 - Keep the status note concise and current.
 
 ### Dev
