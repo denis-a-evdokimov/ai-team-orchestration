@@ -42,7 +42,8 @@ The same small browser game was built twice from the same idea text. A guided te
 
 - All four failed checks had one cause: the setup moved pause to a second milestone.
 - In a laptop window of 1366 x 650, the paddle of the team's game was not visible without scrolling. Automated tests passed in such a window, and five reviews did not notice it. No agent of the team looked at a picture. The single session looked at 8 screenshots.
-- A strong review cost about 70 to 100 credits, also for a small change, because each reviewer first loads about 50,000 tokens of instructions and tools. About 800 lines in three pull requests cost 249 credits of reviews and 80 of builds.
+- The two games had different standard models as builders, so a part of the difference can come from the model.
+- A strong review cost about 70 to 100 credits, also for a small change, because each reviewer first loads about 50,000 tokens of instructions and tools. About 800 lines in three pull requests cost 249 credits of reviews and 80 of builds. Later, with another strong model at half the list price, two reviews with their rechecks cost 21 and 38. Thus the price of a review depends on the model, and its fixed start cost stays.
 - The gates, the restart with a new Producer, the separate task for new scope and the budget brake worked.
 
 The owner approved these changes on 2026-12-30:
@@ -56,6 +57,13 @@ The owner approved these changes on 2026-12-30:
 - The budget proposal is 1,500 credits for a small product and 5,000 for one with stored data or accounts.
 - The status note lists open items and running sessions with links, and the last message gives the words that continue the work.
 - Heavy check limits apply only to the owner's computer, the worker kickoff is one short paragraph, a preview stops after its demo, an approved place includes its first activation, and the price examples are measured.
+
+A review of this text before the next test added:
+
+- The settings give the number of reviewers in each review round, one by default. A skill of the owner says how to review, but it does not start more reviewers. Otherwise, one pull request with a whole small product starts one reviewer for each topic of the skill.
+- Publishing to free static hosting alone does not make a small product risky. Secrets, money, personal data or stored data do.
+- Setup chooses the builder and the reviewer as a pair, by the sum of their prices.
+- Screenshots are not committed.
 
 Rejected:
 

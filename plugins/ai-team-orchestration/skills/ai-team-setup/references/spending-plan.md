@@ -21,6 +21,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 | Producer | Standard | Medium; low with a small budget |
 | Rescue | Strong, from the vendor of the builder, so that the reviewer stays independent | Medium |
 
+- The builder decides the vendors that can review, so choose the two as a pair. The cheapest builder can force the most expensive reviewer. For each pair, add the prices of both, and take the cheaper pair within the same tiers.
 - A light builder is not a default. The owner can try one.
 - Never use the maximum effort by default.
 - With two or more models, the reviewer is never the model that wrote the change. After a rescue by the reviewer's model, another model reviews.
@@ -51,7 +52,7 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | One rescue by a stronger model | 10% | 150 | 1,000 |
 | Reserve | 20% | 300 | 2,000 |
 
-- Measured in a small new project: planning 40 to 50, a build 20 to 85, a strong review 70 to 100, and the setup itself about 90. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
+- Measured in a small new project: planning 40 to 50, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
 - Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder.
 - The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
 - The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.

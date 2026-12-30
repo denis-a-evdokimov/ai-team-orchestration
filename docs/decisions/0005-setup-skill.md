@@ -29,7 +29,7 @@ We chose option 3.
 - `/ai-team-setup` looks at the repository, asks at most six questions, shows one diff, and writes after one approval.
 - It writes three things: the "Planning and tracking" section with the delivery settings, the status note, and the first prompt. The first prompt is a file in the repository, so that it is stable and has a history.
 - The control question has three answers: one ordinary session, a guided team, or an autonomous team. For a choice of one ordinary session, setup writes no files. It prints one prompt and stops. After the first live test, the owner asked for this (2026-12-30).
-- Setup lists the owner's own skills that fit a job of the team. The approval shows which skill does which job, and the settings record it.
+- Setup lists the owner's own skills that fit a job of the team. The approval shows which skill does which job and how many reviewers each review round has, and the settings record it.
 - It does not start workers (the setup session of a Project is not a worker), create cloud resources, change repository settings, schedule work, write architecture documents or invent model names.
 - It does not replace `/init`. If existing code has no instructions, it asks the user to run `/init` first.
 - In the GitHub Copilot app, the recommended way is one new Project. It does the setup and then becomes the Producer. The repository owner asked for this, because a separate repository session, a second Project and a copied prompt are more steps. A repository session and Copilot CLI stay possible.

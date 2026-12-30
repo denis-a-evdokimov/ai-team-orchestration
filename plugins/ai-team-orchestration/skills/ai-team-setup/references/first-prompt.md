@@ -48,7 +48,7 @@ For a small product, for example one screen, no accounts, no stored data and one
 Build the whole idea in one go, and move no part of it to a later milestone. A strong review has a high fixed cost, so many small pull requests are the most expensive plan.
 
 1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page with the whole idea, and a decision record only for a choice that is hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] the brief, and [the owner approves, or: approve yourself] the record.
-2. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review. A risky change gets a second one.
+2. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
 3. One demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 2.
 
 Done when: [what the user does and sees in the approved place, for every part of the idea].
