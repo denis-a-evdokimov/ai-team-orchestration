@@ -4,7 +4,7 @@ Every session of the project reads this section, so keep it short. Fill it from 
 
 ## Control Levels
 
-Two presets. The owner can change each gate. Write only the chosen values into the project.
+Two presets for a team. The owner can change each gate. Write only the chosen values into the project.
 
 | Gate | Autonomous | Guided |
 |---|---|---|
@@ -16,6 +16,7 @@ Two presets. The owner can change each gate. Write only the chosen values into t
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
 - A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
+- The approval of a place includes its first activation, for example switching on GitHub Pages.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
 - Agents usually act through the owner's account. Then GitHub does not let the owner approve the pull request, and it does not notify the owner about agent comments. Thus a gate is a question in the client, not a required approval.
 
@@ -35,6 +36,8 @@ Two presets. The owner can change each gate. Write only the chosen values into t
 | Bug | [place] | [route] |
 
 Agents may make these tracker changes without asking: [for example create and edit slices and bugs, comment, close a slice when its pull request merges, edit the status note].
+
+The owner allows agents to create branches, commit, push, and open and update pull requests for approved tasks, without asking. Each kickoff repeats this. It includes no gate, for example the release.
 
 ### Delivery settings
 
@@ -63,10 +66,11 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 - Cost source: [the query with its values; its number uses list prices]. [Without the query, in Copilot CLI: the owner reports `/usage` of each session, and the Producer adds them. In the app: the owner reports `/usage` of the plan. The spend is at most the difference from the start number in the status note.] Work that this source does not count, for example cloud agents, needs the owner's approval.
 - Brake: before each new worker, add the spend, the unused reservations of all unfinished tasks, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
-- Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time.
+- Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time. Checks on GitHub need no slot.
 - Heavy checks run on: [GitHub or this PC].
+- Skills of the owner: [job: skill, for planning, design, review, tests, records or release, or: none]. A kickoff names the ones that its task needs; for another job, the plugin's rules apply. These settings win over a skill for gates, models and budget. A task's reservation counts all agents that a skill starts.
 - Merge only after the review accepts and the checks pass, both on the exact head commit. [With two or more models: the reviewer is not the model that wrote the change.] [Only with models from one vendor: the pull request records "not independent: same vendor", and a risky change also waits for the owner, whose approval replaces the second review by another model family. Only with one model: it reviews in a new subagent, the record says "no second model", and the same applies to a risky change.] Merge rules on GitHub: [the verified rules, none, or not known].
-- Approved place: [place]. Paid services: [none, or the list].
+- Approved place: [place], with its first activation. Paid services: [none, or the list].
 ```
 
 Without a tracker, name repository files as places, for example `docs/status.md`. Then only the Producer edits the status note, because parallel edits conflict. Without a remote there are no pull requests: name the branch of the task as the place of the review, and a file in `docs/` as the place of handovers and decisions.
@@ -78,7 +82,8 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 
 - Live: nothing yet
 - Next: milestone 1, first step: the brief. Owner: Producer
-- Needs the owner: [approval of the brief, or nothing]
+- Needs the owner: [each item with its link, for example the approval of the brief, or nothing]
+- Running: [each session and preview with its link, from its start, or none]
 - Spend: not measured yet, of [budget] AI credits. [Only in the app without the query: start number of `/usage`: not reported yet]
 - Sessions to count: [the ID of this Project, or: none yet; each Producer adds its session ID, and the ID of each worker session without this repository]
 ```

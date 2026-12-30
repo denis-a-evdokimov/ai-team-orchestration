@@ -28,13 +28,40 @@
 - **A gate is a question in the client.** Questions come in one numbered list, each with a recommendation. An owner can skip a demo, and the record says so. Silence is not approval. At most three demos wait.
 - **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker, and reserves the credits for its review and one fix. If an agent cannot measure it, setup refuses the autonomous level.
 - **Fixed shares, no fixed price for a task.** The shares of the budget are 8% planning, 45% tasks, 17% Producer, 10% rescue and 20% reserve. Setup estimates the price of a task from the project, and the first finished task replaces the estimate. In one public test, an ordinary session with a standard model at medium effort built and published a small browser game, with tests and a deployment, in 26 model calls for about 100 AI credits. A task in a large codebase or with a strong builder can cost ten times as much.
-- **Setup says when a team is too much.** If one ordinary session can probably build the product, setup recommends that first. The owner chooses.
+- **Setup says when a team is too much.** The control question has three answers: one ordinary session, guided team, autonomous team. For a small product, setup recommends one ordinary session. See [the first live test](#the-first-live-test).
 - **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, another model of the same vendor reviews, the pull request records that the review is not independent, and a risky change waits for the owner. The Producer still merges.
 - **Up to three workers at any budget,** for independent tasks. Heavy checks on the owner's computer have their own limit.
 - **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain. A demo answers "should we build it?" or "is it good to use?".
 - **A new coordinator when it is necessary,** not at each milestone: when the old one answers from outdated context, or when its setup must change.
 
 ADR 0004 says that the plugin names no models and no numbers. The plugin still names no model. The setup skill now proposes numbers, and the owner approves them.
+
+## The first live test
+
+The same small browser game was built twice from the same idea text. A guided team with this plugin ([break-the-wall](https://github.com/denis-a-evdokimov/break-the-wall)) used 1,173 AI credits: setup 87, planning 87, Producers 145, building 227, reviews 605, previews and release 21. A blind check by another model gave 10 of 14. One ordinary session with a standard model ([break-the-wall-solo](https://github.com/denis-a-evdokimov/break-the-wall-solo)) used 130 credits and got 14 of 14.
+
+- All four failed checks had one cause: the setup moved pause to a second milestone.
+- In a laptop window of 1366 x 650, the paddle of the team's game was not visible without scrolling. Automated tests passed in such a window, and five reviews did not notice it. No agent of the team looked at a picture. The single session looked at 8 screenshots.
+- A strong review cost about 70 to 100 credits, also for a small change, because each reviewer first loads about 50,000 tokens of instructions and tools. About 800 lines in three pull requests cost 249 credits of reviews and 80 of builds.
+- The gates, the restart with a new Producer, the separate task for new scope and the budget brake worked.
+
+The owner approved these changes on 2026-12-30:
+
+- The builder looks at the product before the review.
+- For a small product, milestone 1 is the whole idea, in one pull request with one review and one demo.
+- The control question offers one ordinary session, and setup then writes no files.
+- Setup lists the owner's own skills.
+- Each request to the owner is a question in the client.
+- The settings give a standing permission for branches, commits, pushes and pull requests. It includes no gate.
+- The budget proposal is 1,500 credits for a small product and 5,000 for one with stored data or accounts.
+- The status note lists open items and running sessions with links, and the last message gives the words that continue the work.
+- Heavy check limits apply only to the owner's computer, the worker kickoff is one short paragraph, a preview stops after its demo, an approved place includes its first activation, and the price examples are measured.
+
+Rejected:
+
+- A cheaper reviewer for each pull request: the review gets weaker.
+- No review for small tasks: each review in the test found something real.
+- A lower review effort: thinking was only about 8% of the review cost.
 
 ## Consequences
 

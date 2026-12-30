@@ -113,8 +113,9 @@ Keep one status note in the place that the planning and tracking section names. 
 - Tested, not merged: [pull requests]
 - Implemented, not tested: [pull requests]
 - Next: [slice or milestone, and its owner]
-- Needs the owner: [one list of decisions and waiting demos, or none]
 - Spend: [amount] of [budget], from [cost source]
+- Running: [each session and preview with its link, from its start, or none]
+- Needs the owner: [each decision and waiting demo with its link, or none]
 
 ## Log
 
@@ -136,30 +137,18 @@ Put the handover in the pull request description, not in a repository file.
 
 ## Worker Kickoff
 
-Fill each line. Write "none" when a line is empty, so that the worker does not guess.
+One short paragraph. Fill each part, and write "none" where it is empty.
 
 ```text
-Start: read the repository instructions, [slice], and [paths and line ranges].
-Need: [user]. Outcome: [what the user can see or do]. Worst failure: [the most
-important thing that must not happen].
-Scope: [changes and the files that you own].
-Out of scope: [exclusions].
-Risk and checks: lane [small, normal or risky]. Run [commands]. Show [demo proof].
-Review: [who reviews, with which model and effort].
-Pull request: draft, with the handover, or [branch and handover place] when the
-project has no pull requests. Do not merge.
-Work in flight: [other workers, their files, and what you must not touch].
-Limits: [model, effort and AI credits]. One build and one fix, then report.
-Keep only the summary and the failures of command output.
-Report once: done, with the pull request, or blocked, with the exact decision
-that you need.
+[Outcome for the user]. Worst failure: [what must not happen]. Scope: [changes and files that you own, with line ranges]. Out of scope: [exclusions]. Checks: [commands]; look: [screenshots at 1366 x 650 and 390 x 844, or one real input, or none]. Review: [model, effort, and skill]. Permission: the owner allows you to create a branch, commit, push and open a draft pull request for this task without asking; do not merge. Reserved: [AI credits]. Other work: [running sessions and their files, or none]. Report once: done, with the pull request, or blocked, with the decision that you need.
 ```
 
 ## Review Request
 
 ```text
 Review [pull request] at [head commit] against [slice] and the repository
-instructions. Change nothing. Return:
+instructions. Change nothing. Screenshots or output: [links, or "not looked
+at"]; compare them with the brief. Return:
 1. A verdict: accept, fix or escalate. Escalate when the design is wrong.
 2. At most five blocking findings, the most important first. For each: file and
    line; the input or steps that fail; the expected result; the direction of the

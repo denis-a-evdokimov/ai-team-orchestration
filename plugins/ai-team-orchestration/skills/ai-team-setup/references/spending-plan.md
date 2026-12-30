@@ -46,18 +46,20 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | Item | Share | Small new project, 1,500 credits | Large codebase or strong builder, 10,000 credits |
 |---|---|---|---|
 | Planning | 8% | 120 | 800 |
-| Tasks: build, review, one fix | 45% | five of about 135: 675 | five of about 900: 4,500 |
+| Tasks: build, review, one fix | 45% | three of about 225: 675 | five of about 900: 4,500 |
 | Producer | 17% | 255 | 1,700 |
 | One rescue by a stronger model | 10% | 150 | 1,000 |
 | Reserve | 20% | 300 | 2,000 |
 
-- Estimate the price of one task from the project: about 50 to 150 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder. Each new session also has a start cost, because it loads its instructions and tools.
+- Measured in a small new project: planning 40 to 50, a build 20 to 85, a strong review 70 to 100, and the setup itself about 90. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
+- Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder.
 - The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
-- If the milestone needs fewer tasks than the share pays for, propose a smaller budget.
+- The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.
 - The planned work without the reserve is 80% of the budget. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.
 - Tell the owner: the local data shows list prices, and the usage page of a plan can show a different number. The budget uses the list-price number that the query returns.
-- The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget.
-- For "I don't know", plan the trial of 5,000 credits in the same way. No worker starts before the owner approves the plan.
+- The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget. A skill that starts several agents counts all of them.
+- For "I don't know", use the proposal of question 3. No worker starts before the owner approves the plan.
+
 ## Measure the Spend
 
 In the GitHub Copilot app and Copilot CLI, an agent can have a read-only query tool for the local session data, for example `session_store_sql` with the source `local`. This table is not documented and can change, so test it:
