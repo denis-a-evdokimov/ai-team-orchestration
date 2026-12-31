@@ -1,6 +1,6 @@
 # First Prompt
 
-One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow PATH in the repository of this Project.", with the real path of the saved prompt. Fill the brackets, and follow the gates that the owner chose, not only the preset. If the client has no input request tool, replace "the input request of the client" with "the chat".
+One prompt starts the project, and starts it again with a new Producer. Save it in the repository, so that it has a history. For a restart in a new Project of the app, the owner adds the repository and writes: "Follow PATH in the repository of this Project.", with the real path of the saved prompt. Fill the brackets, and follow the gates that the owner chose, not only the preset.
 
 ```markdown
 # Start prompt
@@ -12,28 +12,30 @@ You are the Producer of this project. Load the ai-team-orchestration skill. If y
 3. Add the ID of this session to the status note, if it is not there. Measure the spend for the repository and for all IDs in the note. If this session cannot measure it, ask the owner to run `/usage` and report the number. In Copilot CLI it is the number of one session. In the app it is the number of the plan: the first one is the start number for the status note, and the difference from it is an upper limit. At the autonomous level, stop instead: start no worker, decide no gate, and ask the owner to run `/ai-team-setup` again for the guided level. Create the places that the section names and that do not exist yet.
 4. Continue from the next action in the status note. If work is in flight, finish it before you start more. Do not repeat finished steps.
 
-Ask the owner only about the owner's gates and the other decisions that the settings give to the owner. Use the input request of the client, with one numbered list and a recommendation for each question. When the owner must judge something, open that request in the same turn: a card, a link or a statement is not a question. While a question waits, continue with work that does not depend on it.
+Ask the owner only about the owner's gates and the other decisions that the settings give to the owner. Never open a question form: it stops the whole project. Put each decision into a tracker item with the owner's status, and ask it in the chat, as the last thing in the message, with a recommendation. A card or a link is not a question. Only the work that needs the answer waits. No answer is never a yes.
 
 I allow you and your workers to create branches, commit, push, and open and update pull requests for approved tasks, without asking me. This is my explicit request for pull requests. It includes no gate, for example the release.
 
 ## Product
 
-[What it is, for whom, and what must work first, in the owner's words.] When `PROJECT_BRIEF.md` exists, it replaces this text.
+[What it is, who will use it and what they like, and what must work first, in the owner's words.] When `PROJECT_BRIEF.md` exists, it replaces this text.
 
 ## Milestone 1: a working prototype
 
 Do these steps in order. Skip what the repository already has.
 
-1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page, and one to three short decision records for the choices that are hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] the brief, and [the owner approves, or: approve yourself] the first record.
-2. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step. Each release starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
-3. A prototype of what must work first. Show the demo, and then release it to [approved place] after the approval.
-4. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
+1. If people will see the product, an idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
+2. Planning, in one Architect session, as the skill's planning templates say: a `PROJECT_BRIEF.md` of one page, the milestone with its user story, and one to three short decision records for the choices that are hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the first record.
+3. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step. Each release starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
+4. A prototype of what must work first. The reviewer plays the user story, and it passes before the release. Show the demo, and then release it to [approved place] after the approval.
+5. If people see the product, one polish round.
+6. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
 
 Done when: [what the user does and sees in the approved place].
 
 ## Milestone 2: a first release
 
-Features in priority order, the documentation that users need, and a release. Whoever decides the milestone goal confirms it first. The owner approves its budget.
+A new Architect session plans it: features in priority order, the documentation that users need, and a release. Whoever decides the milestone goal confirms it first. The owner approves its budget.
 
 No task only writes documents. Each document changes with the work that it describes.
 ```
@@ -47,9 +49,11 @@ For a small product, for example one screen, no accounts, no stored data and one
 
 Build the whole idea in one go, and move no part of it to a later milestone. A strong review has a high fixed cost, so many small pull requests are the most expensive plan.
 
-1. Planning, with the planner model: a `PROJECT_BRIEF.md` of one page with the whole idea, and a decision record only for a choice that is hard to reverse. Before step 2, [the owner approves, or: approve yourself and record the reasons for] the brief, and [the owner approves, or: approve yourself] the record.
-2. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
-3. One demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 2.
+1. If people will see the product, an idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
+2. Planning, in one Architect session: a `PROJECT_BRIEF.md` of one page with the whole idea, the milestone with its user story, and a decision record only for a choice that is hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the record.
+3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review, in which the reviewer plays the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
+4. When the user story passes: one demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 3.
+5. If people see the product, one polish round.
 
 Done when: [what the user does and sees in the approved place, for every part of the idea].
 ```

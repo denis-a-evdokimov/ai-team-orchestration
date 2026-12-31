@@ -19,9 +19,9 @@ The `ai-team-setup` skill prepares a repository: control level, budget, models, 
 The `ai-team-orchestration` skill includes:
 
 - delivery rules for cost, speed, independent work, demos, and milestones, learned from multi-agent projects;
-- planning templates: milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
+- planning templates: the planning session, milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
 - a concise project brief template;
-- brainstorm guidance with distinct perspectives;
+- formats for the idea round, the polish round and other brainstorms with distinct perspectives;
 - practical anti-patterns learned from multi-agent projects.
 
 Each project decides where its work state lives. The [plugin README](./plugins/ai-team-orchestration/README.md#planning-and-tracking) explains the **Planning and tracking** section of the repository instructions.
@@ -196,12 +196,14 @@ Adapt role personalities and project perspectives as needed. QA and independent 
 
 ## Versions
 
-Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. In the app, one Project does the setup and then becomes the Producer. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers.
+Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. In the app, one Project does the setup and then becomes the Producer. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers. [ADR 0007](./docs/decisions/0007-ideas-planning-and-questions.md) records the idea round, the planning session and the questions to the owner.
 
 - Setup: it offers one ordinary session, a guided team or an autonomous team, and recommends one ordinary session for a small product. For that choice, it writes no files and prints one prompt. It proposes 1,500 or 5,000 AI credits, lists the owner's own skills, and names a standing permission for branches, commits, pushes and pull requests.
-- Delivery rules: the Producer names a lane for each task: small, normal, or risky and uncertain. For a small product, milestone 1 is the whole idea, in one pull request. Demos have two questions: should we build it, and is it good to use? Before the review, the builder looks at the product, for a user interface in a laptop and a phone size. Each request to the owner is a question in the client. A builder gets one build and one fix, and then a stronger model takes over. A new coordinator session starts when the old one answers from outdated context or when its setup must change, not at each milestone.
-- Templates: the planning and tracking section moves to the setup skill. The worker kickoff is one short paragraph. A new review request asks for a verdict and at most five blocking findings.
-- Dev: it looks at the product before the review. After one round of fixes, the Dev reports what still fails.
+- Delivery rules: the Producer names a lane for each task: small, normal, or risky and uncertain. For a small product, milestone 1 is the whole idea, in one pull request. Before the review, the builder looks at the product, for a user interface in a laptop and a phone size. A builder gets one build and one fix, and then a stronger model takes over. A new coordinator session starts when the old one answers from outdated context or when its setup must change, not at each milestone.
+- Questions: no session opens a question form. A decision goes into the tracker and at the end of a chat message, with a recommendation, and only the work that needs it waits.
+- Ideas and planning: for a product that people see, the Producer runs an idea round. An Architect plans each milestone, with a user story that the reviewer plays before a release, and a Designer looks at what people see. A worker reports a bug, an idea or a wrong plan.
+- Templates: the planning and tracking section moves to the setup skill. The templates get the planning session. The worker kickoff is one short paragraph. A new review request asks for a verdict and at most five blocking findings.
+- Dev: it looks at the product before the review, and it may improve the look and the controls. After one round of fixes, the Dev reports what still fails.
 
 Version 2.4.0 adds **Delivery Rules** for cost, speed, independent work and milestones. They come from lessons of a private project. The rules are defaults, and a rule in the repository instructions wins. The Producer agent and the skill have the same section, and `npm run validate` keeps the two copies identical. Each rule takes one or two lines, and small, clear changes stay fast: they need no milestone, no plan and no new tracker item.
 
@@ -253,7 +255,7 @@ npm test
 
 ## Origin
 
-The original workflow grew from [Arcade After Dark](https://github.com/denis-a-evdokimov/guess-and-get), a multi-agent project built with distinct planning, implementation, design, and QA perspectives.
+The original workflow grew from Arcade After Dark, a multi-agent project built with distinct planning, implementation, design, and QA perspectives. A public example of the same team is [get-and-see](https://github.com/denis-a-evdokimov/get-and-see), a tool that copies photos from an iPhone to a Windows PC. Its [brainstorms](https://github.com/denis-a-evdokimov/get-and-see/tree/main/docs/brainstorm) show how the team works.
 
 ## License
 

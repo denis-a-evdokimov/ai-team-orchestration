@@ -1,0 +1,47 @@
+# 0007: Look for ideas, plan with an Architect and ask without a form
+
+- Status: Accepted
+- Date: 2026-12-31
+- Decided by: the repository owner approved the text of these rules (2026-12-31). Agent (Claude Sonnet 5.6) wrote the wording.
+- Review: see the pull request `## Review` section
+- Links: [ADR 0005](./0005-setup-skill.md), [ADR 0006](./0006-control-levels-budget-and-models.md)
+
+## Context
+
+- Two test games came from the same idea text. A guided team passed 10 of 14 checks and used 1,173 AI credits ([break-the-wall](https://github.com/denis-a-evdokimov/break-the-wall)). A later build passed 14 of 14 with 678 credits, but the game was correct and plain ([bounce-and-break](https://github.com/denis-a-evdokimov/bounce-and-break)).
+- Further tests made 17 test plans and 180 test ideas for the same game.
+- Studies on planning and idea diversity informed the design: [arXiv 2610.17471](https://arxiv.org/abs/2610.17471), [arXiv 2609.30492](https://arxiv.org/abs/2609.30492), [arXiv 2602.20408](https://arxiv.org/abs/2602.20408) and [ACL 2026 Findings](https://aclanthology.org/2026.findings-acl.13/).
+- Measured: an open question form stops all turns of a Project in the GitHub Copilot app, with the reports and error notices of its sessions.
+- Measured: a late check of fixes by the old reviewer cost about three times as much as a check by a new reviewer.
+
+## Options considered
+
+1. Plans: one planner, or an Architect with a Designer for what people see.
+2. Plan quality: a second model that judges the plan, or a user story that the reviewer plays on the product.
+3. Ideas: a quota of ideas, lists from three vendors, or two lists that do not see each other.
+4. Roles: permanent specialist agents, or roles for short sessions.
+5. Questions: the input request of the client, or a tracker item and the chat.
+
+## Decision
+
+- **No question form** after the first setup. A decision of the owner is a tracker item with the owner's status, and a question at the end of a chat message. Only the work that needs the answer waits. This replaces the rule of ADR 0006 that a gate is a question in the client.
+- **An idea round** for a new product, a milestone that people see, or on request. The team and six people of the product write two lists that do not see each other. The owner chooses.
+- **An Architect plans each milestone,** and a Designer from another vendor writes the part that people see. The plan has one scope and one user story. The Producer does not judge it. An owner's advocate helps when the goal is unclear.
+- **Builders may improve the look and the controls** inside their task. Findings are a bug, an idea or a wrong plan. A wrong plan, two failed builds or a failed user story lead to one more planning. The second time, the owner decides.
+- **A release needs the user story to pass** on the complete product. One polish round follows for what people see.
+- **A fix check by the same reviewer** only within about 30 minutes. Later, a new reviewer of the same model checks.
+
+Rejected: a second model that judges the plan, a quota of ideas, three vendors for the idea lists, and permanent specialists.
+
+## Consequences
+
+- Positive: a running team keeps working while a question waits.
+- Positive: the plan says what people will feel and see, and a test of it decides the release.
+- Negative: the owner gets no signal from a waiting question.
+- Negative: the idea round, the Designer and the owner's advocate cost credits that are not measured yet.
+- Negative: the delivery rules change at many points, and a low-cost Producer must follow them.
+
+## Revisit when
+
+- The client can ask a question without stopping the Project.
+- Measured milestones show the cost and the value of the idea round and of the Designer.

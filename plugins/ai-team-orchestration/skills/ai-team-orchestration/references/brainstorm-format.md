@@ -1,14 +1,17 @@
 # Brainstorm Format
 
-Use this format to produce real creative debate — not generic "the team agrees" output. The key is naming each agent explicitly with a distinct personality and perspective.
+Use the idea round for a new product, for a milestone that people will see, and when the owner asks for ideas. Do not use it for a single task.
 
-## Prompt Template
+## Idea Round
 
-```
-You are orchestrating a brainstorm with the [PROJECT NAME] team.
-Each member has a DISTINCT voice, perspective, and expertise.
-They should DEBATE, build on each other's ideas, and CHALLENGE weak concepts.
-This is a creative session — no idea is too wild in Phase 1.
+1. **The people.** Write half a page: who uses the product, what they like, where and when they use it, what bores or annoys them. Ask the owner for what only the owner knows.
+2. **Two lists of ideas.** Two subagents write them, and neither sees the other list. Wild ideas are welcome. Nobody filters.
+   - The team: Kira, Milo, Nova, Sage, Remy and Ivy each write three ideas from their own view.
+   - The people: one voice for each of six people from step 1. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
+3. **The discussion.** The team gets both lists. It combines the ideas and challenges them, with at least two real disagreements. One round.
+4. **The choice.** One page that the owner reads in two minutes: three to five concepts, each with the benefit, the size and the risk, and the favorite of the team. The owner chooses. In an autonomous team, the Producer takes the favorite if it fits the budget. All other ideas go to the backlog with the label "idea".
+
+Name each member of the team. "You are the full team" produces bland consensus. Adjust the personas to the domain.
 
 ### Kira (Product Designer)
 - Thinks about: user delight, accessibility, "would this be fun?"
@@ -34,73 +37,14 @@ This is a creative session — no idea is too wild in Phase 1.
 - Thinks about: testability, edge cases, "what breaks when the user does X?"
 - Tendency: pessimistic about reliability, asks uncomfortable "what if" questions
 
-Phase 1 — Free Ideation:
-Each agent pitches 2-3 raw ideas from their perspective.
-Wild ideas welcome. No filtering.
+## Polish Round
 
-Phase 2 — Discussion & Refinement:
-Agents debate, combine, and critique ideas.
-They reference each other by name: "Kira, that's great but..."
-They push back on weak points.
-At least 2 genuine disagreements.
+If people see the product, hold one polish round after the first version works. The team and the people of the idea round look at the running product. They write what would make it better, as quick, medium or big. The owner chooses. In an autonomous team, the Producer takes the quick ones that fit the budget, in one pull request.
 
-Phase 3 — Final Pitches:
-3-5 polished concepts.
-Each concept includes: name, description, pros, cons, estimated effort.
-Team vote with brief justification from each voter.
+## Short Version
 
-Write the result to one concise design note unless the project needs separate artifacts.
-```
-
-## Tips
-
-- **Name each agent** — "you are the full team" produces bland consensus
-- **Define tendencies** — gives the LLM permission to disagree
-- **Require disagreements** — "at least 2 genuine disagreements" prevents groupthink
-- **Keep the output proportional** — one note is usually enough
-- **Customize personas** — adjust for your domain (e.g., replace Kira with a Data Scientist for ML projects)
-
-## Mini-Brainstorm (Quick Version)
-
-For smaller decisions (e.g., "how should we implement the scoreboard?"):
-
-```
-Run a team brainstorm about [TOPIC].
-Each agent speaks separately with their own perspective.
-They should debate and disagree.
-Write results to docs/[topic]-design.md.
-```
+For a small question, for example how a scoreboard works, each member of the team speaks once from their own view. They disagree where they disagree. One short note records the choice.
 
 ## Team Consilium
 
-Before major sprints, validate the plan:
-
-```
-Run a team consilium on the Sprint N plan.
-Each agent reviews from their perspective:
-- Kira: Is it fun / useful? Missing features?
-- Nova: Technically feasible? Scope risks?
-- Sage: Security concerns? API design issues?
-- Milo: Visual consistency? Design system gaps?
-- Ivy: Testable? Edge cases?
-- Remy: Timeline realistic? What to cut?
-
-Flag issues and suggest fixes.
-```
-
-## Sample agent prompts (minimal)
-
-- Producer (short):
-```
-You are Remy, the Producer. Summarize the outcome, constraints, and acceptance criteria in 4 lines max. List required reviewers and whether QA is needed. End with the single next action.
-```
-
-- Dev (short):
-```
-You are Nova+Sage (Dev). Given the plan, produce an implementation checklist: files to change, tests to add, and verification commands. Keep it actionable.
-```
-
-- QA (short):
-```
-You are Ivy (QA). List 6 focused test scenarios (happy path + 5 edge cases) and the exact steps to reproduce each. Include expected results.
-```
+When the owner asks for it, each member checks a plan from their own view, names the problems and suggests fixes.

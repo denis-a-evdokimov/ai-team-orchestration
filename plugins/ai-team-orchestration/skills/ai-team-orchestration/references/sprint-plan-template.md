@@ -4,20 +4,58 @@ Use the parts that fit the work. A small, clear change can proceed directly from
 
 The planning and tracking section of the repository instructions says where each item lives. The `/ai-team-setup` skill writes that section.
 
+## Planning Session
+
+One Architect session plans each new milestone. It gets the owner's words, the roadmap, the open ideas, the last result and the budget. The Producer sends links to its file and does not judge or rewrite it. The next Architect reads the repository, not the old chat.
+
+```text
+You are the Architect. Plan the next milestone. Change no product code. Never open a question form.
+Input: [the owner's words], [roadmap], [open ideas], [last result], [budget].
+1. If people will see or touch something new, start a Designer subagent on the Designer model of the settings, from another vendor than yours. It writes the part about controls, look and feel. Then each of you sends the other at most five objections. You decide, and you record what you rejected and why. Both work in one file; do not copy it into messages.
+2. If the goal is unclear, or a tool drives the plan, start an owner's advocate subagent. Give it only the owner's own words and what is live. It answers: what does the owner want, in the simplest form? If a tool inside makes a problem, choose another way. Do not turn this into a question to the owner.
+3. Write the roadmap and the milestone with the templates below. Recommend one scope, not a choice of two.
+Report once with the link. Then stay reachable until the milestone is live, and do no other work. A builder may ask you one question if the plan is unclear or contradicts itself; put the answer into the plan. A different scope is "the plan is wrong" and goes through the Producer.
+```
+
+## Roadmap
+
+A small product needs no separate roadmap.
+
+```markdown
+# Roadmap
+
+- Now: [one result for the user] - big features: [list]
+- Next: [one result for the user] - big features: [list]
+- Later: [one result for the user] - big features: [list]
+```
+
 ## Milestone
+
+The milestone is the plan for Now. Keep it to one page.
 
 ```markdown
 # [Milestone name]
 
-- Goal: [one user-visible outcome]
-- Acceptance scenario: [what the owner does and sees when the milestone is live]
+## The need
+
+[Half a page in the owner's words, without technical terms: who needs it, when and where, what they do today, the simplest form that helps, and what would annoy them.]
+
+## Plan
+
+- Goal: [one user-visible result]
+- User story: [one test that plays the complete story of a user, from start to end]
+- Feel questions: [two or three, for example: is it still fun after one minute?]
+- Controls, look and feel: [what users of such a product expect today on each device, also if the owner did not mention it; the minimum for the builder]
+- Shared parts: [each part that parallel tasks share, and its owner; or none]
 - Slices, in order:
   1. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]
   2. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]
 - Demos: [who decides them; early demo of an uncertain feature, or none]
 - Check first: [the check that can reject the design, or none]
+- Ideas: [up to three, each with benefit and size]
 - Out of scope: [new scope that goes to the backlog]
-- Done when: all slices are closed and the acceptance scenario passes. When the milestone goes live, whoever decides the demo uses it first.
+- Rejected: [what, and why]
+- Done when: all slices are closed and the reviewer has played the user story on the complete product and it passed. When the milestone goes live, whoever decides the demo uses it first.
 ```
 
 ## Work Plan
@@ -115,7 +153,9 @@ Keep one status note in the place that the planning and tracking section names. 
 - Next: [slice or milestone, and its owner]
 - Spend: [amount] of [budget], from [cost source]
 - Running: [each session and preview with its link, from its start, or none]
-- Needs the owner: [each decision and waiting demo with its link, or none]
+- Needs the owner: [each decision (its tracker item) and waiting demo, with its link, or none]
+- Optional: [questions that are only nice to know, or none]
+- Lessons: [at most ten lines, one for each trap]
 
 ## Log
 
@@ -137,22 +177,27 @@ Put the handover in the pull request description, not in a repository file.
 
 ## Worker Kickoff
 
-One short paragraph. Fill each part, and write "none" where it is empty.
+One short paragraph. Fill each part, and write "none" where it is empty. Never write "no extra features" into a task.
 
 ```text
-[Outcome for the user]. Worst failure: [what must not happen]. Scope: [changes and files that you own, with line ranges]. Out of scope: [exclusions]. Checks: [commands]; look (none only for a change of documents): [screenshots at 1366 x 650 and 390 x 844, or without a user interface one real input with its output, before and after for a change]; do not commit screenshots, attach them or give paths that the reviewer can open and that show no user name. Review: [number of reviewers and rounds, model, effort, and skill]. Permission: [only if the delivery settings give it: the owner allows you to create a branch, commit, push and open a draft pull request for this task without asking]; do not merge. Reserved: [AI credits]. Other work: [running sessions and their files, or none]. Report once: done, with the pull request, or blocked, with the decision that you need.
+[Outcome for the user]. Worst failure: [what must not happen]. Plan: [link]. Scope: [changes and files that you own, with line ranges]. Out of scope: [exclusions]. You may improve the look and the controls inside your task and pull request, without new functions, data, permissions or dependencies. Checks: [commands]; look (none only for a change of documents): [screenshots at 1366 x 650 and 390 x 844, or without a user interface one real input with its output, before and after for a change]; do not commit screenshots, attach them or give paths that the reviewer can open and that show no user name. Review: [number of reviewers and rounds, model, effort, and skill]; start the reviewer so that it can take a follow-up. Permission: [only if the delivery settings give it: the owner allows you to create a branch, commit, push and open a draft pull request for this task without asking]; do not merge. Reserved: [AI credits]. Lessons: [the list, or none]. Architect: [address, for one question if the plan is unclear or contradicts itself; or none]. Shared part: [the other worker's address and the one topic; put the answer into the pull request; or none]. Other work: [running sessions and their files, or none]. Never open a question form. Report a finding as BUG with the steps, IDEA with the benefit, or PLAN IS WRONG with the evidence. Report once: done, with the pull request, or blocked, with the decision that you need.
 ```
 
 ## Review Request
 
+A reviewer checks a fix that is ready within about 30 minutes. Later, a new reviewer of the same model checks it, with the findings and the new diff. Both belong to the same review round.
+
 ```text
 Review [pull request] at [head commit] against [slice] and the repository
 instructions. Change nothing. Screenshots or output: [paths, attachments or output, or "not looked
-at"]; compare them with the brief. Return:
+at"]; compare them with the brief. If this completes the milestone, play the user
+story [story] on the complete product and answer its feel questions [questions];
+write "not played" if you cannot. Return:
 1. A verdict: accept, fix or escalate. Escalate when the design is wrong.
 2. At most five blocking findings, the most important first. For each: file and
    line; the input or steps that fail; the expected result; the direction of the
    fix; the check that proves the fix.
 3. Optional ideas, in a separate list. They do not block.
+4. The result of the user story and the answers to the feel questions, or none.
 After a fix, check only the fixes and what they can break.
 ```

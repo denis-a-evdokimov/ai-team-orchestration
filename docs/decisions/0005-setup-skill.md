@@ -4,7 +4,7 @@
 - Date: 2026-12-30
 - Decided by: the repository owner approved the plan of the setup skill, its questions, its outputs and its limits (2026-12-29). Agent (Claude Opus 5.6) designed the package, the files and the tests.
 - Review: see the pull request `## Review` section
-- Links: [ADR 0004](./0004-project-planning-and-tracking.md); control levels and budget: [ADR 0006](./0006-control-levels-budget-and-models.md)
+- Links: [ADR 0004](./0004-project-planning-and-tracking.md); control levels and budget: [ADR 0006](./0006-control-levels-budget-and-models.md); ideas, planning and questions: [ADR 0007](./0007-ideas-planning-and-questions.md)
 
 ## Context
 
@@ -26,7 +26,7 @@
 
 We chose option 3.
 
-- `/ai-team-setup` looks at the repository, asks at most six questions, shows one diff, and writes after one approval.
+- `/ai-team-setup` looks at the repository, asks at most six questions, shows one diff, and writes after one approval. A first setup uses the input request of the client, because no team runs yet. A change in a running project asks in the chat.
 - It writes three things: the "Planning and tracking" section with the delivery settings, the status note, and the first prompt. The first prompt is a file in the repository, so that it is stable and has a history.
 - The control question has three answers: one ordinary session, a guided team, or an autonomous team. For a choice of one ordinary session, setup writes no files. It prints one prompt and stops. After the first live test, the owner asked for this (2026-12-30).
 - Setup lists the owner's own skills that fit a job of the team. The approval shows which skill does which job and how many reviewers each review round has, and the settings record it.

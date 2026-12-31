@@ -9,15 +9,14 @@
 ## Context
 
 - An owner wants to choose how much he decides himself, and what a milestone may cost.
-- Agents usually act through the owner's account. GitHub does not let the author approve his own pull request, and it does not notify the owner about comments from his own account. Thus required approvals and mentions do not reach the owner.
-- The GitHub Copilot app has no limit for one project. Copilot CLI has a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session. On 2026-12-30, that page described a limit for the session, but the [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) said that the limit starts again with each user message. The same reference has a cap for one autopilot objective. An [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) works for the whole account.
+- Agents usually act through the owner's account. GitHub does not let the author approve his own pull request, and it does not notify the owner about comments from his own account. Thus required approvals and mentions do not reach the owner.- The GitHub Copilot app has no limit for one project. Copilot CLI has a [soft limit](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit) for one session. On 2026-12-30, that page described a limit for the session, but the [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) said that the limit starts again with each user message. The same reference has a cap for one autopilot objective. An [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) works for the whole account.
 - The local session data of the app and the CLI has the AI credits of each model call. An agent can read it with a read-only query. The table is not documented.
 - Model names and prices change often. GitHub's [price page](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) gives a category and a price for each model. Some models cost more above a prompt size. A category does not give a price.
 
 ## Options considered
 
 1. Control: a free list of gates, one fixed level, or two presets with single changes. A free list needs many questions. One fixed level does not fit all owners.
-2. Gates: required approvals on GitHub, or questions in the client. The first option does not work when the agents use the owner's account.
+2. Gates: required approvals on GitHub, or questions to the owner. The first option does not work when the agents use the owner's account.
 3. Budget: only the limit of the client, or a brake that the Producer applies before each new worker. The client limits do not cover a project.
 4. Models: fixed names in the plugin, automatic selection, or tiers that setup fills with real names. Fixed names become old. Automatic selection cannot guarantee a reviewer from another vendor.
 5. Workers: a number for each budget band, or one limit for all budgets. The dependencies between tasks limit parallel work, not the budget. The brake already limits the spend.
@@ -25,13 +24,13 @@
 ## Decision
 
 - **Two presets, guided and autonomous.** Guided is the default. The owner can change each gate. In both presets, more budget, paid services, secrets, personal data, deletion and a new public place stay with the owner.
-- **A gate is a question in the client.** Questions come in one numbered list, each with a recommendation. An owner can skip a demo, and the record says so. Silence is not approval. At most three demos wait.
+- **A gate is a question to the owner,** not a required approval on GitHub. [ADR 0007](./0007-ideas-planning-and-questions.md) records how to ask it. An owner can skip a demo, and the record says so. At most three demos wait.
 - **A brake at 80, 90 and 100% of the milestone budget.** The Producer measures the spend before each new worker, and reserves the credits for its review and one fix. If an agent cannot measure it, setup refuses the autonomous level.
-- **Fixed shares, no fixed price for a task.** The shares of the budget are 8% planning, 45% tasks, 17% Producer, 10% rescue and 20% reserve. Setup estimates the price of a task from the project, and the first finished task replaces the estimate. In one public test, an ordinary session with a standard model at medium effort built and published a small browser game, with tests and a deployment, in 26 model calls for about 100 AI credits. A task in a large codebase or with a strong builder can cost ten times as much.
+- **Fixed shares, no fixed price for a task.** The shares of the budget are 13% ideas, planning and polish, 40% tasks, 17% Producer, 10% rescue and 20% reserve. Setup estimates the price of a task from the project, and the first finished task replaces the estimate. In one public test, an ordinary session with a standard model at medium effort built and published a small browser game, with tests and a deployment, in 26 model calls for about 100 AI credits. A task in a large codebase or with a strong builder can cost ten times as much.
 - **Setup says when a team is too much.** The control question has three answers: one ordinary session, guided team, autonomous team. For a small product, setup recommends one ordinary session. See [the first live test](#the-first-live-test).
 - **Tiers, no names.** The plugin names tiers and efforts. Setup writes the names that the owner confirms into the project. A strong model plans, a standard model builds, and a strong model from another vendor reviews at every budget. Without a second vendor, another model of the same vendor reviews, the pull request records that the review is not independent, and a risky change waits for the owner. The Producer still merges.
 - **Up to three workers at any budget,** for independent tasks. Heavy checks on the owner's computer have their own limit.
-- **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain. A demo answers "should we build it?" or "is it good to use?".
+- **Lanes and demos in the delivery rules.** The Producer names a lane for each task: small, normal, or risky and uncertain.
 - **A new coordinator when it is necessary,** not at each milestone: when the old one answers from outdated context, or when its setup must change.
 
 ADR 0004 says that the plugin names no models and no numbers. The plugin still names no model. The setup skill now proposes numbers, and the owner approves them.
@@ -52,7 +51,7 @@ The owner approved these changes on 2026-12-30:
 - For a small product, milestone 1 is the whole idea, in one pull request with one review and one demo.
 - The control question offers one ordinary session, and setup then writes no files.
 - Setup lists the owner's own skills.
-- Each request to the owner is a question in the client.
+- Each request to the owner is a question in the client. [ADR 0007](./0007-ideas-planning-and-questions.md) later replaced this.
 - The settings give a standing permission for branches, commits, pushes and pull requests. It includes no gate.
 - The budget proposal is 1,500 credits for a small product and 5,000 for one with stored data or accounts.
 - The status note lists open items and running sessions with links, and the last message gives the words that continue the work.

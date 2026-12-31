@@ -21,9 +21,9 @@ The agents intentionally omit `tools` and `model` frontmatter. They inherit the 
 `/ai-team-orchestration` provides:
 
 - delivery rules for cost, speed, independent work, demos, and milestones;
-- planning templates: milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
+- planning templates: the planning session, milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
 - a concise project brief template;
-- brainstorm guidance with distinct perspectives;
+- formats for the idea round, the polish round and other brainstorms with distinct perspectives;
 - practical anti-patterns for multi-agent work.
 
 ## Default Workflow
@@ -43,7 +43,7 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
 4. The Project starts one small session, "AI team setup", that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
 5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
-6. Answer its questions. At the guided level, the first one is the approval of the brief and the first decision record.
+6. Answer its questions in the chat. At the guided level, if people see the product, you first choose a concept. Then you approve the brief, the plan and the first decision record.
 
 To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in the repository of this Project.`
 
@@ -55,7 +55,7 @@ We did not test these steps in the app yet. A Project is a preview feature of th
 2. Run `/ai-team-setup`. The command list of Copilot CLI shows it as `/ai-team-orchestration:ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
 3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it. Without a remote, setup commits to the branch that you approve.
 4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
-5. Answer the Producer's questions. At the guided level, the first one is the approval of the brief and the first decision record.
+5. Answer the Producer's questions in the chat. At the guided level, if people see the product, you first choose a concept. Then you approve the brief, the plan and the first decision record.
 
 ### Your settings
 
@@ -65,7 +65,7 @@ For a team, you choose the control level:
 
 | Gate | Autonomous | Guided (default) |
 |---|---|---|
-| Brief and milestone goal | Producer | You |
+| Brief, milestone goal and plan | Producer | You |
 | Design | Producer | You, if it is hard to reverse |
 | Demo | Producer, with recorded proof | You |
 | Merge, and spending within the budget | Producer | Producer |
@@ -74,12 +74,13 @@ For a team, you choose the control level:
 
 - **Permission.** The settings let agents create branches, commit, push, and open and update pull requests for approved tasks, without asking. This includes no gate.
 - **Your skills.** Setup lists your own skills that fit a job, for example review or tests, and you can remove one. The kickoff of a task names them. Your settings win over a skill for gates, models, budget and the number of reviewers in each round, by default one.
+- **Ideas and planning.** If people will see the product, the team first collects ideas and offers you a few concepts. Then one Architect session plans the milestone, with a user story that must pass before a release. After the release, one polish round can follow.
 - **Small products.** Milestone 1 is the whole idea, in one pull request with one review and one demo.
 - **The look.** Before the review, the builder looks at the product in a laptop and a phone size.
 - **Budget.** Setup proposes 1,500 AI credits for a small product and 5,000 for one with stored data or accounts. You approve the credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. The measured number uses list prices, so the usage page of your plan can show a different one. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers no autonomous team.
-- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names. A reviewer from another vendor than the builder checks each pull request. If your models are all from one vendor, another model of that vendor reviews, and a risky change waits for you.
+- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names, also for the Architect and the Designer. A reviewer from another vendor than the builder checks each pull request. If your models are all from one vendor, another model of that vendor reviews, and a risky change waits for you.
 - **Workers.** Up to three workers run at the same time, when tasks are independent.
-- **Progress.** One status note says what is live, what is next, what it cost, what needs you, and which sessions and previews run, with links. Each request to you is a question in the client. When work stops or a milestone is live, the last message gives the link, what is missing, the spend and the words that continue the work.
+- **Progress.** One status note says what is live, what is next, what it cost, what needs you, and which sessions and previews run, with links. The team never opens a question form, which would stop the whole project. Each decision that you owe is an item in your tracker and a question at the end of a chat message. When work stops or a milestone is live, the last message gives the link, what is missing, the spend and the words that continue the work.
 
 Run `/ai-team-setup` again to change a setting. To continue with a new Producer in Copilot CLI, paste the same first prompt.
 
@@ -162,4 +163,4 @@ The Dev and Producer instructions also tell these agents to read the repository 
 
 ## Origin
 
-The plugin grew from [Arcade After Dark](https://github.com/denis-a-evdokimov/guess-and-get), a multi-agent project built with distinct planning, implementation, design, and QA perspectives.
+The plugin grew from Arcade After Dark, a multi-agent project built with distinct planning, implementation, design, and QA perspectives. A public example of the same team is [get-and-see](https://github.com/denis-a-evdokimov/get-and-see), a tool that copies photos from an iPhone to a Windows PC. Its [brainstorms](https://github.com/denis-a-evdokimov/get-and-see/tree/main/docs/brainstorm) show how the team works.

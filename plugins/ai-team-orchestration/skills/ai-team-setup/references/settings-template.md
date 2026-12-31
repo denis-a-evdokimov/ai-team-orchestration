@@ -8,17 +8,18 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 
 | Gate | Autonomous | Guided |
 |---|---|---|
-| Brief and milestone goal | Producer | Owner |
+| Brief, milestone goal and plan | Producer | Owner |
 | Design | Producer | Owner, if it is hard to reverse |
 | Demo | Producer, with recorded proof | Owner |
 | Merge, and spending within the budget | Producer | Producer |
 | Release to the approved place | Producer | Owner |
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
+- An autonomous team starts a plan only if it has no open question, fits the budget and has the test of the user story.
 - A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
 - The approval of a place includes its first activation, for example switching on GitHub Pages. An activation that publishes the product is a release, and it waits for the release gate.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
-- Agents usually act through the owner's account. Then GitHub does not let the owner approve the pull request, and it does not notify the owner about agent comments. Thus a gate is a question in the client, not a required approval.
+- Agents usually act through the owner's account. Then GitHub does not let the owner approve the pull request, and it does not notify the owner about agent comments. Thus a gate is a question in a tracker item and in the chat, not a required approval. No session opens a question form.
 
 ## Section for the Instruction File
 
@@ -31,6 +32,8 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | Milestone | [for example a milestone, a version or an iteration] | [route] |
 | Slice | [one issue, ticket or work item for each pull request] | [route] |
 | Status note | [one item that agents edit in place] | [route] |
+| Owner's decision | [item with the owner's status, for example an issue with the label `needs-owner`] | [route] |
+| Idea | [backlog, with the label `idea`] | [route] |
 | Handover | The pull request description | [route] |
 | Decision | The pull request; significant decisions in [decision records] | [route] |
 | Bug | [place] | [route] |
@@ -45,7 +48,7 @@ Control level: [guided or autonomous].
 
 | Gate | Who decides |
 |---|---|
-| Brief and milestone goal | [owner or Producer] |
+| Brief, milestone goal and plan | [owner or Producer] |
 | Design | [value] |
 | Demo | [value] |
 | Merge, and spending within the budget | [value] |
@@ -56,7 +59,8 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 
 | Role | Model | Effort |
 |---|---|---|
-| Planner, once for each milestone | [name] | [high] |
+| Architect, once for each milestone | [name] | [high] |
+| Designer, also owner's advocate and idea subagents, [from another vendor than the Architect, or: another model of the same vendor] | [name] | [medium] |
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
 | Reviewer of each pull request, in a subagent, [from another vendor than the builder, or: another model of the same vendor, or: the only model] | [name] | [high] |
@@ -68,7 +72,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time. Checks on GitHub need no slot.
 - Heavy checks run on: [GitHub or this PC].
-- Reviewers in each review round: [1], counted in total. A skill says how to review. Its own reviewers count in this number, and it adds no reviewer and no review round. The same reviewer's check of the fixes, also called a challenge round, belongs to its round.
+- Reviewers in each review round: [1], counted in total. A skill says how to review. Its own reviewers count in this number, and it adds no reviewer and no review round. The check of the fixes belongs to its round: the same reviewer checks a fix that is ready within about 30 minutes, a new reviewer of the same model a later one.
 - Skills of the owner: [job: skill, for planning, design, review, tests, records or release, or: none]. A kickoff names the ones that its task needs; for another job, the plugin's rules apply. These settings win over a skill for gates, models, budget and the number of reviewers. A task's reservation counts all agents that a skill starts.
 - Merge only after the review accepts and the checks pass, both on the exact head commit. [With two or more models: the reviewer is not the model that wrote the change.] [Only with models from one vendor: the pull request records "not independent: same vendor", and a risky change also waits for the owner, whose approval replaces the second review by another model family. Only with one model: it reviews in a new subagent, the record says "no second model", and the same applies to a risky change.] Merge rules on GitHub: [the verified rules, none, or not known].
 - Approved place: [place], with its first activation. Paid services: [none, or the list].
@@ -82,8 +86,10 @@ Without a tracker, name repository files as places, for example `docs/status.md`
 # Status
 
 - Live: nothing yet
-- Next: milestone 1, first step: the brief. Owner: Producer
+- Next: milestone 1, first step: the idea round or the plan. Owner: Producer
 - Needs the owner: [each item with its link, for example the approval of the brief, or nothing]
+- Optional: [questions that are only nice to know, or none]
+- Lessons: [at most ten lines, one for each trap, or none]
 - Running: [each session and preview with its link, from its start, or none]
 - Spend: not measured yet, of [budget] AI credits. [Only in the app without the query: start number of `/usage`: not reported yet]
 - Sessions to count: [the ID of this Project, or: none yet; each Producer adds its session ID, and the ID of each worker session without this repository]

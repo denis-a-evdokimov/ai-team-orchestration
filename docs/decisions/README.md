@@ -12,6 +12,7 @@ This folder holds the architecture decision records (ADRs) of this repository. E
 | [0004](./0004-project-planning-and-tracking.md) | Let each project name where its work state lives | Accepted |
 | [0005](./0005-setup-skill.md) | Set up a project with a second skill | Accepted |
 | [0006](./0006-control-levels-budget-and-models.md) | Offer two control levels, a budget brake and model tiers | Accepted |
+| [0007](./0007-ideas-planning-and-questions.md) | Look for ideas, plan with an Architect and ask without a form | Accepted |
 
 ## Rules
 
@@ -27,8 +28,8 @@ This folder holds the architecture decision records (ADRs) of this repository. E
 
 - Status: Proposed | Accepted | Superseded by NNNN
 - Date: YYYY-MM-DD
-- Decided by: agent (model) | Denis
-- Review: reviewer model; agreed | disagreement decided by Denis; confidence high | medium | low
+- Decided by: agent (model) | the owner
+- Review: reviewer model; agreed | disagreement decided by the owner; confidence high | medium | low
 - Links: pull request, issue, supersedes NNNN
 
 ## Context

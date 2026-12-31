@@ -15,17 +15,18 @@ If the page is not available, ask the owner for the vendor and the category. The
 
 | Role | Tier | Effort |
 |---|---|---|
-| Planner, once for each milestone | Strong | High |
+| Architect, once for each milestone | Strong | High |
+| Designer, for what people see; also the owner's advocate and idea subagents | Standard, from another vendor than the Architect | Medium |
 | Builder | Standard | Low; medium for fixes and user interfaces |
 | Reviewer | Strong, from another vendor than the builder | High, at every budget |
-| Producer | Standard | Medium; low with a small budget |
+| Producer | Standard; for a large project, also offer a strong one | Medium; low with a small budget |
 | Rescue | Strong, from the vendor of the builder, so that the reviewer stays independent | Medium |
 
 - The builder decides the vendors that can review, so choose the two as a pair. The cheapest builder can force the most expensive reviewer. For each pair, add the prices of both, and take the cheaper pair within the same tiers.
 - A light builder is not a default. The owner can try one.
 - Never use the maximum effort by default.
 - With two or more models, the reviewer is never the model that wrote the change. After a rescue by the reviewer's model, another model reviews.
-- If all available models are from one vendor, the reviewer is another model of that vendor, preferably a strong one. Each pull request records "not independent: same vendor". The Producer still merges, but a risky change waits for the owner. Tell the owner that a model from another vendor removes this limit.
+- If all available models are from one vendor, the Designer and the reviewer are another model of that vendor, preferably a strong reviewer. Each pull request records "not independent: same vendor". The Producer still merges, but a risky change waits for the owner. Tell the owner that a model from another vendor removes this limit.
 - If there is only one model, it reviews in a new subagent. The record says "no second model", and a risky change waits for the owner. There is no rescue: after one build and one fix, the task goes to the owner as blocked.
 - In both cases, the owner's approval of a risky change replaces the second review by another model family.
 - The owner can choose automatic model selection, for example Auto or Fusion. It is not the default, because nobody can guarantee the vendor of the reviewer. Never use it for the independent review.
@@ -34,9 +35,9 @@ If the page is not available, ask the owner for the vendor and the category. The
 
 | Band | AI credits | Difference |
 |---|---|---|
-| Small | Under 8,000 | Strong planner only for the brief and hard-to-reverse choices. Producer at low effort. |
+| Small | Under 8,000 | Producer at low effort. |
 | Normal | 8,000 to 25,000 | The roles as above |
-| Large | Over 25,000 | A strong builder is possible for hard tasks |
+| Large | Over 25,000 | A strong builder is possible for hard tasks. Also offer a strong Producer. |
 
 The bands only guide the choice of models. A small budget is normal for a small product. The number of parallel workers does not depend on the band. Up to three workers can run as soon as there are independent tasks. In a new project, the first tasks depend on each other: brief, skeleton, pipeline, prototype. A small product instead has one delivery task for the skeleton, the pipeline and the complete product.
 
@@ -46,13 +47,13 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 
 | Item | Share | Small new project, 1,500 credits | Large codebase or strong builder, 10,000 credits |
 |---|---|---|---|
-| Planning | 8% | 120 | 800 |
-| Tasks: build, review, one fix | 45% | three of about 225: 675 | five of about 900: 4,500 |
+| Ideas, planning and polish | 13% | 195 | 1,300 |
+| Tasks: build, review, one fix | 40% | three of about 200: 600 | five of about 800: 4,000 |
 | Producer | 17% | 255 | 1,700 |
 | One rescue by a stronger model | 10% | 150 | 1,000 |
 | Reserve | 20% | 300 | 2,000 |
 
-- Measured in a small new project: planning 40 to 50, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
+- Measured in a small new project: planning by one planner 40 to 50, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. The idea round, the Designer and the owner's advocate are not measured yet. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
 - Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder.
 - The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
 - The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.
