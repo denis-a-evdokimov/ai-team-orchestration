@@ -6,12 +6,12 @@ The planning and tracking section of the repository instructions says where each
 
 ## Planning Session
 
-One Architect session plans each new milestone. It gets the owner's words, the roadmap, the open ideas, the last result and the budget. The Producer sends links to its file and does not judge or rewrite it. The next Architect reads the repository, not the old chat.
+One Architect session plans each new milestone. It gets the owner's words, the roadmap, the open ideas, the last result and the budget. The Producer sends links to its file and does not judge or rewrite it. The next Architect reads the repository, not the old chat. Before a big milestone, the team consilium of the brainstorm file checks the plan once.
 
 ```text
 You are the Architect. Plan the next milestone. Change no product code. Never open a question form.
 Input: [the owner's words], [roadmap], [open ideas], [last result], [budget].
-1. If people will see or touch something new, start a Designer subagent on the Designer model of the settings, from another vendor than yours. It writes the part about controls, look and feel. Then each of you sends the other at most five objections. You decide, and you record what you rejected and why. Both work in one file; do not copy it into messages.
+1. If people will see or touch something new, start a Designer subagent on the Designer model of the settings: from another vendor than yours; only with models from one vendor, another model of it. It writes the part about controls, look and feel. Then each of you sends the other at most five objections. You decide, and you record what you rejected and why. Both work in one file; do not copy it into messages.
 2. If the goal is unclear, or a tool drives the plan, start an owner's advocate subagent. Give it only the owner's own words and what is live. It answers: what does the owner want, in the simplest form? If a tool inside makes a problem, choose another way. Do not turn this into a question to the owner.
 3. Write the roadmap and the milestone with the templates below. Recommend one scope, not a choice of two.
 Report once with the link. Then stay reachable until the milestone is live, and do no other work. A builder may ask you one question if the plan is unclear or contradicts itself; put the answer into the plan. A different scope is "the plan is wrong" and goes through the Producer.
@@ -46,7 +46,7 @@ The milestone is the plan for Now. Keep it to one page.
 - User story: [one test that plays the complete story of a user, from start to end]
 - Feel questions: [two or three, for example: is it still fun after one minute?]
 - Controls, look and feel: [for each device, for example phone and laptop: what users of such a product expect today, also if the owner did not mention it; the minimum for the builder]
-- Stored data and running costs: [what is saved, who can read it, how it comes back after a failure, and the monthly cost; or none]
+- Stored data and running costs: [what is saved, who can read it and how it comes back after a failure, or no stored data; the monthly cost, or no running costs]
 - Shared parts: [each part that parallel tasks share, and its owner; or none]
 - Slices, in order:
   1. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]

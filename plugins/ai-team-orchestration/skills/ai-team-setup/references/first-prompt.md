@@ -33,7 +33,7 @@ Do these steps in order. Skip what the repository already has.
 
 Done when: [what the user does and sees in the approved place].
 
-## Milestone 2: a first release
+## Milestone 2: the next release
 
 A new Architect session plans it: features in priority order, the documentation that users need, and a release. Whoever decides the milestone goal confirms it first. The owner approves its budget.
 

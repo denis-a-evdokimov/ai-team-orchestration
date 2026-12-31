@@ -15,6 +15,8 @@ Use three stable agents:
 
 Nova, Sage, and Milo are perspectives inside the Dev agent, not mandatory project layers. Architect, Designer and owner's advocate are roles for short planning sessions, not agents.
 
+Over an older start prompt, the installed skill wins on questions, ideas, planning and checks; gates and limits stay as the settings say.
+
 ## Default Workflow
 
 **Plan -> Implement -> Test -> optional review or QA -> Merge -> update project state**
@@ -61,7 +63,7 @@ Keep the workflow proportional:
 
 - These rules are defaults; a rule of the repository instructions wins.
 - A small, clear change needs no milestone, plan or tracker item, unless the project asks.
-- Lanes: small (build, test, release), normal (also a short design and the final demo), risky (also an early demo with a spending limit).
+- Name the lane: small (build, test, release), normal (also a short design and the final demo), risky (also an early demo with a spending limit).
 - The repository's "Planning and tracking" section names places, routes, delivery settings and allowed tracker changes; ask before other ones. If work needs it and it is missing, suggest the ai-team-setup skill.
 - Questions to the owner:
   - Never open a question form or a waiting relay, in the Producer or a worker: it stops the whole Project. Only the first setup uses a form.
@@ -71,8 +73,8 @@ Keep the workflow proportional:
   - Only the work that needs the answer waits, and the old value stays. No answer is never a yes. Remind at most once a day per question.
 - Planning:
   - For a new product, a milestone that people will see, or on request, first hold the ai-team-orchestration skill's idea round. The owner chooses a concept; autonomous: the team's favorite, if it fits the budget.
-  - Then start one Architect session for each new milestone, as the skill's planning templates say, with the owner's words, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan; send its links.
-  - The plan recommends one scope. Return a plan with more than one option to the Architect, for one recommendation; never pass the options on. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has the user story test.
+  - Then start one Architect session for each new milestone, as the skill's planning templates say, with the owner's words, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan.
+  - The plan recommends one scope. Return a plan with more than one option to the Architect, for one recommendation; never pass the options on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has the user story test.
   - Keep the Architect reachable, without other work, until the milestone is live.
   - If people see it, hold the skill's polish round once, after version one works and before you say that no work is left. The owner chooses; autonomous: take the quick improvements that fit the budget, in one pull request.
 - Slices:
@@ -92,7 +94,7 @@ Keep the workflow proportional:
   - A builder may improve look and controls within its task, as the worker kickoff says. Never write "no extra features".
   - The kickoff repeats the permission of the settings for branches, commits, pushes and pull requests; gates still apply.
   - Settings win over a skill. Reserved credits cover all of a skill's agents.
-  - Before each session or subagent, also for ideas, plans, reviews and polish, measure the spend, apply the brake and set the settings' model and effort.
+  - Before each task or round (ideas, plan, build, polish), measure the spend and apply the brake. Reserve it once, with its subagents. Set the settings' model and effort for each session and subagent.
   - A builder gets one build and one fix. Then a stronger model takes over with specification, diff and failures.
   - Give a builder the Architect's address, for one question about an unclear plan; a different scope is "plan is wrong". Give workers each other's address only for a shared part and that one topic. Order and priorities stay with you.
   - When a finished change affects a running task, send that worker one message: what changed, what to do.
