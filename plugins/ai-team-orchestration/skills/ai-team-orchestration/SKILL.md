@@ -94,7 +94,7 @@ Keep the workflow proportional:
   - A builder may improve look and controls within its task, as the worker kickoff says. Never write "no extra features".
   - The kickoff repeats the permission of the settings for branches, commits, pushes and pull requests; gates still apply.
   - Settings win over a skill. Reserved credits cover all of a skill's agents.
-  - Before each task or round (ideas, plan, build, polish), measure the spend and apply the brake. Reserve it once, with its subagents. Set the settings' model and effort for each session and subagent.
+  - Before each task or round (ideas, plan, build, polish), measure the spend, apply the brake and reserve it once, with its subagents. Check the brake again before each further session or subagent; reserved costs count once. Set the settings' model and effort for each.
   - A builder gets one build and one fix. Then a stronger model takes over with specification, diff and failures.
   - Give a builder the Architect's address, for one question about an unclear plan; a different scope is "plan is wrong". Give workers each other's address only for a shared part and that one topic. Order and priorities stay with you.
   - When a finished change affects a running task, send that worker one message: what changed, what to do.
