@@ -35,7 +35,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 
 | Band | AI credits | Difference |
 |---|---|---|
-| Small | Under 8,000 | Producer at low effort. |
+| Small | Under 8,000 | The Architect works only on the brief, the plan and the hard-to-reverse choices. Producer at low effort. |
 | Normal | 8,000 to 25,000 | The roles as above |
 | Large | Over 25,000 | A strong builder is possible for hard tasks. Also offer a strong Producer. |
 
@@ -53,7 +53,7 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | One rescue by a stronger model | 10% | 150 | 1,000 |
 | Reserve | 20% | 300 | 2,000 |
 
-- Measured in a small new project: planning by one planner 40 to 50, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. The idea round, the Designer and the owner's advocate are not measured yet. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
+- Measured in a small new project: an idea round 20 to 40, a plan by Architect and Designer 25 to 45, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. The owner's advocate and the polish round are not measured yet. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
 - Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder.
 - The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
 - The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.

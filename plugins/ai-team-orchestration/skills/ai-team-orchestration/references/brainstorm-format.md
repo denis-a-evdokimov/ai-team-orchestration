@@ -5,9 +5,9 @@ Use the idea round for a new product, for a milestone that people will see, and 
 ## Idea Round
 
 1. **The people.** Write half a page: who uses the product, what they like, where and when they use it, what bores or annoys them. Ask the owner for what only the owner knows.
-2. **Two lists of ideas.** Two subagents write them, and neither sees the other list. Wild ideas are welcome. Nobody filters.
+2. **Two lists of ideas.** Two subagents write them, and neither sees the other list. This is a creative session: be weird and ambitious, no idea is too wild, and nobody filters. Of the three ideas of each voice, one is useful, one is surprising, and one is a little crazy.
    - The team: Kira, Milo, Nova, Sage, Remy and Ivy each write three ideas from their own view.
-   - The people: one voice for each of six people from step 1. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
+   - The people: one voice for each of six very different people from step 1. One of them tries to break everything and loves secrets. One of them wants something beautiful or funny to show. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
 3. **The discussion.** The team gets both lists. It combines the ideas and challenges them, with at least two real disagreements. One round.
 4. **The choice.** One page that the owner reads in two minutes: three to five concepts, each with the benefit, the size and the risk, and the favorite of the team. The owner chooses. In an autonomous team, the Producer takes the favorite if it fits the budget. All other ideas go to the backlog with the label "idea".
 
@@ -47,4 +47,4 @@ For a small question, for example how a scoreboard works, each member of the tea
 
 ## Team Consilium
 
-When the owner asks for it, each member checks a plan from their own view, names the problems and suggests fixes.
+Before a big milestone, or when the owner asks for it, each member checks the plan from their own view, names the problems and suggests fixes.

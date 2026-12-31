@@ -5,7 +5,7 @@ One prompt starts the project, and starts it again with a new Producer. Save it 
 ```markdown
 # Start prompt
 
-You are the Producer of this project. Load the ai-team-orchestration skill. If you are a Project of the GitHub Copilot app, you have no checkout: read the files of the default branch through `gh`, or at the local path if there is no remote, and let a session in the repository make each change of a file.
+You are the Producer of this project. Load the ai-team-orchestration skill. If it and this prompt differ about questions, ideas, planning or checks, the skill wins; gates and limits stay as the settings say. If you are a Project of the GitHub Copilot app, you have no checkout: read the files of the default branch through `gh`, or at the local path if there is no remote, and let a session in the repository make each change of a file.
 
 1. Read the instructions in [AGENTS.md], with the section "Planning and tracking". Its delivery settings are the owner's limits: gates, models and efforts, budget, brake and workers. If this prompt names another decider for a gate, the settings win.
 2. Read the status note ([place]), the open pull requests, and `PROJECT_BRIEF.md` if it exists.
@@ -24,10 +24,10 @@ I allow you and your workers to create branches, commit, push, and open and upda
 
 Do these steps in order. Skip what the repository already has.
 
-1. If people will see the product, an idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
+1. An idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
 2. Planning, in one Architect session, as the skill's planning templates say: a `PROJECT_BRIEF.md` of one page, the milestone with its user story, and one to three short decision records for the choices that are hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the first record.
-3. A skeleton that builds, with tests and a pipeline that checks each pull request. The release to [approved place] is a separate step. Each release starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
-4. A prototype of what must work first. The reviewer plays the user story, and it passes before the release. Show the demo, and then release it to [approved place] after the approval.
+3. A skeleton that builds, with tests and a pipeline that checks each pull request. It is not released.
+4. A prototype of what must work first. The reviewer plays the user story on it. When the story passes, show the demo, and then release it to [approved place]. Each release is a separate step and starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
 5. If people see the product, one polish round.
 6. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
 
@@ -49,7 +49,7 @@ For a small product, for example one screen, no accounts, no stored data and one
 
 Build the whole idea in one go, and move no part of it to a later milestone. A strong review has a high fixed cost, so many small pull requests are the most expensive plan.
 
-1. If people will see the product, an idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
+1. An idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
 2. Planning, in one Architect session: a `PROJECT_BRIEF.md` of one page with the whole idea, the milestone with its user story, and a decision record only for a choice that is hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the record.
 3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review, in which the reviewer plays the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
 4. When the user story passes: one demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 3.

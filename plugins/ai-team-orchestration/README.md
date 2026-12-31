@@ -43,7 +43,7 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
 4. The Project starts one small session, "AI team setup", that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
 5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
-6. Answer its questions in the chat. At the guided level, if people see the product, you first choose a concept. Then you approve the brief, the plan and the first decision record.
+6. Answer its questions in the chat. At the guided level, you first choose a concept. Then you approve the brief, the plan and the first decision record.
 
 To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in the repository of this Project.`
 
@@ -55,7 +55,7 @@ We did not test these steps in the app yet. A Project is a preview feature of th
 2. Run `/ai-team-setup`. The command list of Copilot CLI shows it as `/ai-team-orchestration:ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
 3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it. Without a remote, setup commits to the branch that you approve.
 4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
-5. Answer the Producer's questions in the chat. At the guided level, if people see the product, you first choose a concept. Then you approve the brief, the plan and the first decision record.
+5. Answer the Producer's questions in the chat. At the guided level, you first choose a concept. Then you approve the brief, the plan and the first decision record.
 
 ### Your settings
 
@@ -74,7 +74,7 @@ For a team, you choose the control level:
 
 - **Permission.** The settings let agents create branches, commit, push, and open and update pull requests for approved tasks, without asking. This includes no gate.
 - **Your skills.** Setup lists your own skills that fit a job, for example review or tests, and you can remove one. The kickoff of a task names them. Your settings win over a skill for gates, models, budget and the number of reviewers in each round, by default one.
-- **Ideas and planning.** If people will see the product, the team first collects ideas and offers you a few concepts. Then one Architect session plans the milestone, with a user story that must pass before a release. After the release, one polish round can follow.
+- **Ideas and planning.** For a new product, the team first collects ideas and offers you a few concepts. Then one Architect session plans the milestone, with a user story that must pass before a release. If people see the product, one polish round follows.
 - **Small products.** Milestone 1 is the whole idea, in one pull request with one review and one demo.
 - **The look.** Before the review, the builder looks at the product in a laptop and a phone size.
 - **Budget.** Setup proposes 1,500 AI credits for a small product and 5,000 for one with stored data or accounts. You approve the credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. The measured number uses list prices, so the usage page of your plan can show a different one. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers no autonomous team.

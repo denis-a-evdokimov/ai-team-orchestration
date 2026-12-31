@@ -11,6 +11,8 @@
 - Two test games came from the same idea text. A guided team passed 10 of 14 checks and used 1,173 AI credits ([break-the-wall](https://github.com/denis-a-evdokimov/break-the-wall)). A later build passed 14 of 14 with 678 credits, but the game was correct and plain ([bounce-and-break](https://github.com/denis-a-evdokimov/bounce-and-break)).
 - Further tests made 17 test plans and 180 test ideas for the same game.
 - Studies on planning and idea diversity informed the design: [arXiv 2610.17471](https://arxiv.org/abs/2610.17471), [arXiv 2609.30492](https://arxiv.org/abs/2609.30492), [arXiv 2602.20408](https://arxiv.org/abs/2602.20408) and [ACL 2026 Findings](https://aclanthology.org/2026.findings-acl.13/).
+- A blind test compared plans from the old and the new text, with the same strong model as planner. For a shared to-do app, the old text got 4 and 6.5 of 18 points, the new text 11 and 12. For the browser game, it was 4.5 against 8 and 7.5 of 13.
+- Two idea rounds with a short wording found 3 of 6 favorites of the owner each. With "no idea is too wild" and one crazy idea for each voice, two rounds found 4 each. So the strong wording stays.
 - Measured: an open question form stops all turns of a Project in the GitHub Copilot app, with the reports and error notices of its sessions.
 - Measured: a late check of fixes by the old reviewer cost about three times as much as a check by a new reviewer.
 
@@ -37,8 +39,8 @@ Rejected: a second model that judges the plan, a quota of ideas, three vendors f
 
 - Positive: a running team keeps working while a question waits.
 - Positive: the plan says what people will feel and see, and a test of it decides the release.
-- Negative: the owner gets no signal from a waiting question.
-- Negative: the idea round, the Designer and the owner's advocate cost credits that are not measured yet.
+- Negative: the client does not mark a waiting question like a form. So the Producer reminds the owner, at most once a day.
+- Negative: an idea round costs 20 to 40 AI credits, and a plan by Architect and Designer 25 to 45, about 10 to 30 more than one planner. The owner's advocate and the polish round are not measured yet.
 - Negative: the delivery rules change at many points, and a low-cost Producer must follow them.
 
 ## Revisit when

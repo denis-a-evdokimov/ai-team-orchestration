@@ -43,7 +43,7 @@ Read first, and ask nothing yet. Use read-only commands.
 
 If the repository has code but no instructions, stop. Ask the user to run the built-in `/init` first. Do not write those instructions yourself.
 
-If the settings exist already, this is a change: ask in the chat; a form stops a running team. Show the current values, ask only about the ones that the user wants to change, and keep the others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask question 6. If a gate changes, the diff also has the lines of the first prompt that name its decider. Do not rewrite the rest of the first prompt or the status note, and skip step 5: say only when the change takes effect. Keep the start time of a running budget too: a new one deletes the measured spend, so set it only for a new milestone budget that the owner approves.
+If the settings exist already, this is a change: ask in the chat; a form stops a running team. Show the current values, ask only about the ones that the user wants to change, and keep the others. The diff has only the lines that change, and lines that your look proves wrong, for example the merge rules. Ask question 6. If a gate changes, the diff also has the lines of the first prompt that name its decider. If the first prompt comes from an older version, the diff also updates it. Do not rewrite the rest of the first prompt or the status note, and skip step 5: say only when the change takes effect. Keep the start time of a running budget too: a new one deletes the measured spend, so set it only for a new milestone budget that the owner approves.
 
 ## 2. Ask
 

@@ -38,7 +38,7 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | Decision | The pull request; significant decisions in [decision records] | [route] |
 | Bug | [place] | [route] |
 
-Agents may make these tracker changes without asking: [for example create and edit slices and bugs, comment, close a slice when its pull request merges, edit the status note].
+Agents may make these tracker changes without asking: [for example create and edit slices, bugs, ideas and items for the owner's decisions, set their labels, comment, close a slice when its pull request merges, close a decision after the owner's answer, edit the status note]. No item contains secrets or personal data.
 
 The owner allows agents to create branches, commit, push, and open and update pull requests for approved tasks, without asking. Each kickoff repeats this. It includes no gate, for example the release.
 
@@ -60,7 +60,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Role | Model | Effort |
 |---|---|---|
 | Architect, once for each milestone | [name] | [high] |
-| Designer, also owner's advocate and idea subagents, [from another vendor than the Architect, or: another model of the same vendor] | [name] | [medium] |
+| Designer, also owner's advocate and idea subagents, [from another vendor than the Architect; only with models from one vendor: another model of it] | [name] | [medium] |
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
 | Reviewer of each pull request, in a subagent, [from another vendor than the builder, or: another model of the same vendor, or: the only model] | [name] | [high] |
@@ -68,7 +68,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values; its number uses list prices]. [Without the query, in Copilot CLI: the owner reports `/usage` of each session, and the Producer adds them. In the app: the owner reports `/usage` of the plan. The spend is at most the difference from the start number in the status note.] Work that this source does not count, for example cloud agents, needs the owner's approval.
-- Brake: before each new worker, add the spend, the unused reservations of all unfinished tasks, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
+- Brake: before each new worker, also an Architect, a Designer, an idea list or a polish round, add the spend, the unused reservations of all unfinished tasks, and the estimate of the new worker with its review and one fix. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time. Checks on GitHub need no slot.
 - Heavy checks run on: [GitHub or this PC].

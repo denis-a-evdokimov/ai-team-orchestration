@@ -38,14 +38,15 @@ The milestone is the plan for Now. Keep it to one page.
 
 ## The need
 
-[Half a page in the owner's words, without technical terms: who needs it, when and where, what they do today, the simplest form that helps, and what would annoy them.]
+[Half a page in the owner's words, without technical terms: who needs it; two or three typical moments, with when and where; what they do today; the simplest form that helps; what would annoy them. Mark what you assume.]
 
 ## Plan
 
 - Goal: [one user-visible result]
 - User story: [one test that plays the complete story of a user, from start to end]
 - Feel questions: [two or three, for example: is it still fun after one minute?]
-- Controls, look and feel: [what users of such a product expect today on each device, also if the owner did not mention it; the minimum for the builder]
+- Controls, look and feel: [for each device, for example phone and laptop: what users of such a product expect today, also if the owner did not mention it; the minimum for the builder]
+- Stored data and running costs: [what is saved, who can read it, how it comes back after a failure, and the monthly cost; or none]
 - Shared parts: [each part that parallel tasks share, and its owner; or none]
 - Slices, in order:
   1. [slice] - owner: [role] - acceptance test: [user-visible check] - files: [paths that it owns]
@@ -199,5 +200,6 @@ write "not played" if you cannot. Return:
    fix; the check that proves the fix.
 3. Optional ideas, in a separate list. They do not block.
 4. The result of the user story and the answers to the feel questions, or none.
-After a fix, check only the fixes and what they can break.
+After a fix, check only the fixes and what they can break. If a fix changes what
+the user sees or does, play the user story again on the complete product.
 ```
