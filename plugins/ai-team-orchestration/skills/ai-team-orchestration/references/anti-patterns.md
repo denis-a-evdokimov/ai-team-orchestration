@@ -15,6 +15,7 @@
 | A third and fourth fix by the same builder | A stronger model with the specification, the diff and the failures | Repeated fixes cost more than one change of model. |
 | Progress messages, polling, and scheduled check-ins | One report from each worker: done or blocked | Each message costs a turn and interrupts the owner. |
 | QA fixes application source | QA reports behavior; Dev implements fixes | Separation preserves independent verification. |
+| A subagent without a named model and effort | Name both each time | It takes over those of the chat that starts it. One question to an expert cost 218 credits instead of about 25. |
 | Treating every automated suggestion as a requirement | Assess relevance, confidence, scope, and practical risk | Review should improve the product, not expand scope without limit. |
 
 ## Role responsibilities (Do / Don't)

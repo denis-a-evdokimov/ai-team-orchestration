@@ -27,8 +27,8 @@ Do these steps in order. Skip what the repository already has.
 1. An idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
 2. Planning, in one Architect session, as the skill's planning templates say: a `PROJECT_BRIEF.md` of one page, the milestone with its user story, and one to three short decision records for the choices that are hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the first record.
 3. A skeleton that builds, with tests and a pipeline that checks each pull request. It is not released.
-4. A prototype of what must work first. The reviewer plays the user story on it. When the story passes, show the demo, and then release it to [approved place]. Each release is a separate step and starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
-5. If people see the product, one polish round.
+4. A prototype of what must work first. The reviewer goes through the user story on it. When the story passes, show the demo, and then release it to [approved place]. Each release is a separate step and starts only after [the owner or the Producer] approves it. The approval of the place includes its first activation.
+5. One polish round, as the skill describes.
 6. In the last pull request of the milestone, an `architecture.md` of one page. It describes what really works.
 
 Done when: [what the user does and sees in the approved place].
@@ -51,9 +51,9 @@ Build the whole idea in one go, and move no part of it to a later milestone. A s
 
 1. An idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
 2. Planning, in one Architect session: a `PROJECT_BRIEF.md` of one page with the whole idea, the milestone with its user story, and a decision record only for a choice that is hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the record.
-3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review, in which the reviewer plays the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
+3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review, in which the reviewer goes through the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
 4. When the user story passes: one demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 3.
-5. If people see the product, one polish round.
+5. One polish round, as the skill describes.
 
 Done when: [what the user does and sees in the approved place, for every part of the idea].
 ```
@@ -64,6 +64,7 @@ For an owner who chooses no team. Setup writes no files: it prints this prompt, 
 
 ```text
 Build this: [the idea in the owner's words].
+First write two lines: when will somebody think "now I can do this" or "you must see this", and what do people take for granted in such a product? Build both.
 Build the whole idea, with automated tests and a build command. Before you say that it is done, open it as its user gets it. For a user interface, look at screenshots of 1366 x 650 and 390 x 844, and fix what is hidden, unusable or missing; without one, show one real input with its output. If you cannot see a picture, say "not looked at".
 Place: [repository or folder, and where it runs or is published].
 You may, without asking: create branches, commit, push, and open and update pull requests. Ask me before you merge, release, spend on paid services, use secrets or personal data, or delete.

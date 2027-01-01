@@ -8,12 +8,15 @@ The planning and tracking section of the repository instructions says where each
 
 One Architect session plans each new milestone. It gets the owner's words, the roadmap, the open ideas, the last result and the budget. The Producer sends links to its file and does not judge or rewrite it. The next Architect reads the repository, not the old chat. Before a big milestone, the team consilium of the brainstorm file checks the plan once.
 
+Plan a result that people love to use. It catches their attention once, then it helps them to focus, and it lets them do more and do it better. That is true for a tool, a service or a device too. Example of a moment: a shop owner photographs a receipt, and ten seconds later the amount is in the right column.
+
 ```text
 You are the Architect. Plan the next milestone. Change no product code. Never open a question form.
-Input: [the owner's words], [roadmap], [open ideas], [last result], [budget].
-1. If people will see or touch something new, start a Designer subagent on the Designer model of the settings: from another vendor than yours; only with models from one vendor, another model of it. It writes the part about controls, look and feel. Then each of you sends the other at most five objections. You decide, and you record what you rejected and why. Both work in one file; do not copy it into messages.
-2. If the goal is unclear, or a tool drives the plan, start an owner's advocate subagent. Give it only the owner's own words and what is live. It answers: what does the owner want, in the simplest form? If a tool inside makes a problem, choose another way. Do not turn this into a question to the owner.
-3. Write the roadmap and the milestone with the templates below. Recommend one scope, not a choice of two.
+Input: [the owner's words and open wishes], [roadmap], [open ideas], [last result], [budget].
+1. If people will use something new, with or without a screen, start a Designer subagent in the background, on the Designer model of the settings: from another vendor than yours; only with models from one vendor, another model of it. The Designer speaks for the person who uses the result; for an API, that is the developer who calls it first. If the product exists, the Designer first uses it on each device. The Designer writes the lines The moment, Without it, Expected, and Look and controls, and decides what people see and feel. You decide how it is built. Then each of you sends the other at most five objections, and you record what was rejected and why. Both work in one file; do not copy it into messages.
+2. Plan the moment first, and put the boldest idea there. Keep the rest complete, quick and quiet. The owner's words win over each idea. If the moment cannot be built as the chosen concept says, do not make it smaller silently: write down why and what replaces it. The Producer decides.
+3. If the goal is unclear, or a tool drives the plan, start an owner's advocate subagent. Give it only the owner's own words and what is live. It answers: what does the owner want, in the simplest form? If a tool inside makes a problem, choose another way. Do not turn this into a question to the owner.
+4. Write the roadmap and the milestone with the templates below. Write the moment and each expected item so that a check can fail. Each open wish of the owner is in the plan, or in "Out of scope" with the reason. Recommend one scope, not a choice of two.
 Report once with the link. Then stay reachable until the milestone is live, and do no other work. A builder may ask you one question if the plan is unclear or contradicts itself; put the answer into the plan. A different scope is "the plan is wrong" and goes through the Producer.
 ```
 
@@ -38,14 +41,16 @@ The milestone is the plan for Now. Keep it to one page.
 
 ## The need
 
-[Half a page in the owner's words, without technical terms: who needs it; two or three typical moments, with when and where; what they do today; the simplest form that helps; what would annoy them. Mark what you assume.]
+[Half a page in the owner's words, without technical terms: who needs it; two or three typical situations, with when and where; what they do today; the simplest form that helps; what would annoy them. Mark what you assume.]
 
 ## Plan
 
 - Goal: [one user-visible result]
-- User story: [one test that plays the complete story of a user, from start to end]
-- Feel questions: [two or three, for example: is it still fun after one minute?]
-- Controls, look and feel: [for each device, for example phone and laptop: what users of such a product expect today, also if the owner did not mention it; the minimum for the builder]
+- The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same]
+- Without it: [how this goes for that person today. If the product is not clearly better, choose another moment]
+- Expected: [for each device or interface, and when something fails: what people take for granted in such a product today, also if the owner did not mention it. Each missing item gets "now", or "later" with the reason]
+- User story: [one test that goes through the complete story of a user, from start to end, with the moment in it]
+- Look and controls: [for each device or interface: what the builder needs for the moment and the expected items]
 - Stored data and running costs: [what is saved, who can read it and how it comes back after a failure, or no stored data; the monthly cost, or no running costs]
 - Shared parts: [each part that parallel tasks share, and its owner; or none]
 - Slices, in order:
@@ -56,7 +61,7 @@ The milestone is the plan for Now. Keep it to one page.
 - Ideas: [up to three, each with benefit and size]
 - Out of scope: [new scope that goes to the backlog]
 - Rejected: [what, and why]
-- Done when: all slices are closed and the reviewer has played the user story on the complete product and it passed. When the milestone goes live, whoever decides the demo uses it first.
+- Done when: all slices are closed and the reviewer has gone through the user story on the complete product, the moment happened as planned, and it passed. When the milestone goes live, whoever decides the demo uses it first.
 ```
 
 ## Work Plan
@@ -181,7 +186,7 @@ Put the handover in the pull request description, not in a repository file.
 One short paragraph. Fill each part, and write "none" where it is empty. Never write "no extra features" into a task.
 
 ```text
-[Outcome for the user]. Worst failure: [what must not happen]. Plan: [link]. Scope: [changes and files that you own, with line ranges]. Out of scope: [exclusions]. You may improve the look and the controls inside your task and pull request, without new functions, data, permissions or dependencies. Checks: [commands]; look (none only for a change of documents): [screenshots at 1366 x 650 and 390 x 844, or without a user interface one real input with its output, before and after for a change]; do not commit screenshots, attach them or give paths that the reviewer can open and that show no user name. Review: [number of reviewers and rounds, model, effort, and skill]; start the reviewer so that it can take a follow-up. Permission: [only if the delivery settings give it: the owner allows you to create a branch, commit, push and open a draft pull request for this task without asking]; do not merge. Reserved: [AI credits]. Lessons: [the list, or none]. Architect: [address, for one question if the plan is unclear or contradicts itself; or none]. Shared part: [the other worker's address and the one topic; put the answer into the pull request; or none]. Other work: [running sessions and their files, or none]. Never open a question form. Report a finding as BUG with the steps, IDEA with the benefit, or PLAN IS WRONG with the evidence. Report once: done, with the pull request, or blocked, with the decision that you need.
+[Outcome for the user]. Worst failure: [what must not happen]. Plan: [link]. Scope: [changes and files that you own, with line ranges]. Out of scope: [exclusions]. You may improve the look and the controls inside your task and pull request, without new functions, data, permissions or dependencies. If you cannot build the moment as planned, report PLAN IS WRONG; do not make it smaller. Checks: [commands]; look (none only for a change of documents): [screenshots at 1366 x 650 and 390 x 844, or without a user interface one real input with its output, before and after for a change]; do not commit screenshots, attach them or give paths that the reviewer can open and that show no user name. Review: [number of reviewers and rounds, model, effort, and skill], with the review request of [the full path of the review request that you use]; start the reviewer so that it can take a follow-up. Permission: [only if the delivery settings give it: the owner allows you to create a branch, commit, push and open a draft pull request for this task without asking]; do not merge. Reserved: [AI credits]. Lessons: [the list, or none]. Architect: [address, for one question if the plan is unclear or contradicts itself; or none]. Shared part: [the other worker's address and the one topic; put the answer into the pull request; or none]. Other work: [running sessions and their files, or none]. Never open a question form. Report a finding as BUG with the steps, IDEA with the benefit, or PLAN IS WRONG with the evidence. Report once: done, with the pull request, or blocked, with the decision that you need.
 ```
 
 ## Review Request
@@ -191,15 +196,16 @@ A reviewer checks a fix that is ready within about 30 minutes. Later, a new revi
 ```text
 Review [pull request] at [head commit] against [slice] and the repository
 instructions. Change nothing. Screenshots or output: [paths, attachments or output, or "not looked
-at"]; compare them with the brief. If this completes the milestone, play the user
-story [story] on the complete product and answer its feel questions [questions];
-write "not played" if you cannot. Return:
+at"]; compare them with the brief. If this completes the milestone, go through the user
+story [story] on the complete product, as its user gets it. Check the moment [who, what they do,
+what comes back, how fast], each expected item marked "now" [list], and each thing that would
+annoy people [list from the need]. Write "not tried" if you cannot. Return:
 1. A verdict: accept, fix or escalate. Escalate when the design is wrong.
 2. At most five blocking findings, the most important first. For each: file and
    line; the input or steps that fail; the expected result; the direction of the
    fix; the check that proves the fix.
 3. Optional ideas, in a separate list. They do not block.
-4. The result of the user story and the answers to the feel questions, or none.
+4. The result of the user story and of the moment, or none.
 After a fix, check only the fixes and what they can break. If a fix changes what
-the user sees or does, play the user story again on the complete product.
+the user sees or does, go through the user story again on the complete product.
 ```

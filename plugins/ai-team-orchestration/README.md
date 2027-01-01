@@ -38,7 +38,7 @@ Use the lightest process that fits the work. Small changes can proceed directly;
 
 ### In the GitHub Copilot app
 
-1. Next to **Projects** in the sidebar, click **+**. Under **Which repositories should this Project use?**, add your repository. It can be empty. If it has code but no instructions for agents, run `/init` in a session of the repository first.
+1. Next to **Projects** in the sidebar, click **+**. The app first asks for the kind of work: choose the one for parallel tasks. Then it asks for the source: add your repository. It can be empty. If it has code but no instructions for agents, run `/init` in a session of the repository first.
 2. Type `/ai-team-setup`, with your idea after it if you like, and send it.
 3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
 4. The Project starts one small session, "AI team setup", that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
@@ -74,13 +74,13 @@ For a team, you choose the control level:
 
 - **Permission.** The settings let agents create branches, commit, push, and open and update pull requests for approved tasks, without asking. This includes no gate.
 - **Your skills.** Setup lists your own skills that fit a job, for example review or tests, and you can remove one. The kickoff of a task names them. Your settings win over a skill for gates, models, budget and the number of reviewers in each round, by default one.
-- **Ideas and planning.** For a new product, the team first collects ideas and offers you a few concepts. Then one Architect session plans the milestone, with a user story that must pass before a release. If people see the product, one polish round follows.
+- **Ideas and planning.** For a new product, or a milestone that gives people something new, the team first collects ideas and offers you a few concepts, each with its moment: the point where a person thinks "now I can do this" or "you must see this". Then one Architect session plans the milestone, with the moment and a user story that must pass before a release. After version one works, one polish round follows, unless the plan has no moment.
 - **Small products.** Milestone 1 is the whole idea, in one pull request with one review and one demo.
 - **The look.** Before the review, the builder looks at the product in a laptop and a phone size.
 - **Budget.** Setup proposes 1,500 AI credits for a small product and 5,000 for one with stored data or accounts. You approve the credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. The measured number uses list prices, so the usage page of your plan can show a different one. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers no autonomous team.
 - **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names, also for the Architect and the Designer. A reviewer from another vendor than the builder checks each pull request. If your models are all from one vendor, another model of that vendor reviews, and a risky change waits for you.
 - **Workers.** Up to three workers run at the same time, when tasks are independent.
-- **Progress.** One status note says what is live, what is next, what it cost, what needs you, and which sessions and previews run, with links. The team never opens a question form, which would stop the whole project. Each decision that you owe is an item in your tracker and a question at the end of a chat message. When work stops or a milestone is live, the last message gives the link, what is missing, the spend and the words that continue the work.
+- **Progress.** One status note says what is live, what is next, what it cost, what needs you, and which sessions and previews run, with links. The team never opens a question form, which would stop the whole project. Each decision that you owe is an item in your tracker and a question at the end of a chat message. When work stops or a milestone is live, the last message gives the link, what is missing, the best three open ideas, the spend and the words that continue the work.
 
 Run `/ai-team-setup` again to change a setting. To continue with a new Producer in Copilot CLI, paste the same first prompt.
 

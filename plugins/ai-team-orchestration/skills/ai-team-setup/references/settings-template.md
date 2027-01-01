@@ -15,7 +15,7 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | Release to the approved place | Producer | Owner |
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
-- An autonomous team starts a plan only if it has no open question, fits the budget and has the test of the user story.
+- An autonomous team starts a plan only if it has no open question, fits the budget, and has a moment and the test of the user story.
 - A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
 - The approval of a place includes its first activation, for example switching on GitHub Pages. An activation that publishes the product is a release, and it waits for the release gate.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
@@ -38,7 +38,7 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | Decision | The pull request; significant decisions in [decision records] | [route] |
 | Bug | [place] | [route] |
 
-Agents may make these tracker changes without asking: [for example create and edit slices, bugs, ideas and items for the owner's decisions, set their labels, comment, close a slice when its pull request merges, close a decision after the owner's answer, edit the status note]. No item contains secrets or personal data.
+Agents may make these tracker changes without asking: [for example create and edit slices, bugs, ideas and items for the owner's decisions, set their labels, comment, close a slice when its pull request merges, close a decision after the owner's answer, edit the status note]. They may also create the labels that this section names. No item contains secrets or personal data.
 
 The owner allows agents to create branches, commit, push, and open and update pull requests for approved tasks, without asking. Each kickoff repeats this. It includes no gate, for example the release.
 
@@ -68,7 +68,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
 - Cost source: [the query with its values; its number uses list prices]. [Without the query, in Copilot CLI: the owner reports `/usage` of each session, and the Producer adds them. In the app: the owner reports `/usage` of the plan. The spend is at most the difference from the start number in the status note.] Work that this source does not count, for example cloud agents, needs the owner's approval.
-- Brake: before each new task or round (ideas, plan, build, polish), add the spend, the unused reservations of all unfinished tasks, and the estimate of the new one with its subagents; for a build, also its review and one fix. Check it again before each further session or subagent of the task; reserved costs count once. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
+- Brake: before each new task or round (ideas, plan, build, polish), add the spend, the unused reservations of all unfinished tasks, and the estimate of the new one with its subagents; for a build, also its review and one fix, and from the start of the first build the polish round. Check it again before each further session or subagent of the task; reserved costs count once. Start it only if the sum stays below 80% of the budget. A reservation stays with its task until the task ends. The review and the fix use it, so do not add them again. Measure again when a worker returns. At 80% start nothing new; a review or a fix with reserved credits can finish. At 90% write handovers only. At 100% stop and ask the owner.
 - When money is short, save in this order: fewer tasks, fewer workers, less effort, a cheaper model. Never save on automatic checks, the independent review, hard-to-reverse design or the owner's gates.
 - Parallel workers: at most 3, for independent tasks. Heavy checks on the owner's PC: at most [1] at a time. Checks on GitHub need no slot.
 - Heavy checks run on: [GitHub or this PC].

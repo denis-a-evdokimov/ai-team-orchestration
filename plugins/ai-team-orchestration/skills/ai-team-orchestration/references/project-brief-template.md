@@ -11,6 +11,8 @@ Use this only when the project benefits from durable context across sessions. Ke
 
 [What the project is, who it serves, and the outcome it should create.]
 
+What people love: [the moments that must stay, one line each]
+
 ## 2. Current Scope
 
 **In scope**

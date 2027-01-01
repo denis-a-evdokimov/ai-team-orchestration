@@ -27,10 +27,11 @@
 ## Decision
 
 - **No question form** after the first setup. A decision of the owner is a tracker item with the owner's status, and a question at the end of a chat message. Only the work that needs the answer waits. This replaces the rule of ADR 0006 that a gate is a question in the client.
-- **An idea round** for a new product, a milestone that people see, or on request. The team and six people of the product write two lists that do not see each other. The owner chooses.
-- **An Architect plans each milestone,** and a Designer from another vendor writes the part that people see. The plan has one scope and one user story. The Producer does not judge it. An owner's advocate helps when the goal is unclear.
+- **An idea round** for a new product, a milestone that gives people something new, or on request. The team and six people of the product write two lists that do not see each other. The owner chooses.
+- **An Architect plans each milestone,** and a Designer from another vendor decides what people see and feel. The plan has one scope and one user story. The Producer does not judge it. An owner's advocate helps when the goal is unclear.
+- **The moment** (added 2027-01-01). Each plan names the point where a person thinks "now I can do this" or "you must see this". The concept choice, the review and the polish round check it. Nobody makes it smaller silently. The plugin only asks for it, and each project gives its own answer, so the text is not narrow for one domain. Rejected: one promise of the product (it describes the product and not the person, so a plain product passes it); a text for each kind of project (this list never ends); a score for joy by an AI (an AI can only guess it). Evidence: in the live test, two judges that took no part saw only pictures, and both named the boldest idea first.
 - **Builders may improve the look and the controls** inside their task. Findings are a bug, an idea or a wrong plan. A wrong plan, two failed builds or a failed user story lead to one more planning. The second time, the owner decides.
-- **A release needs the user story to pass** on the complete product. One polish round follows for what people see.
+- **A release needs the user story to pass** on the complete product. One polish round follows, unless the plan has no moment.
 - **A fix check by the same reviewer** only within about 30 minutes. Later, a new reviewer of the same model checks.
 
 Rejected: a second model that judges the plan, a quota of ideas, three vendors for the idea lists, and permanent specialists.

@@ -1,6 +1,6 @@
 # Review profile: AI Team Orchestration
 
-> Durable review memory for the at-code-review skill. Manual edits are authoritative.
+> Durable review memory for the owner's review skill. Manual edits are authoritative.
 > Status: draft, bootstrapped in #18. A later review or the owner confirms it.
 
 ## Artifact policy

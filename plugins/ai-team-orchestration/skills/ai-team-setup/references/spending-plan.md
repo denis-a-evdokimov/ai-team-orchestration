@@ -16,7 +16,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 | Role | Tier | Effort |
 |---|---|---|
 | Architect, once for each milestone | Strong | High |
-| Designer, for what people see; also the owner's advocate and idea subagents | Standard, from another vendor than the Architect | Medium |
+| Designer, for what people see and feel; also the owner's advocate and idea subagents | Standard, from another vendor than the Architect | Medium |
 | Builder | Standard | Low; medium for fixes and user interfaces |
 | Reviewer | Strong, from another vendor than the builder | High, at every budget |
 | Producer | Standard; for a large project, also offer a strong one | Medium; low with a small budget |

@@ -1,20 +1,20 @@
 # Brainstorm Format
 
-Use the idea round for a new product, for a milestone that people will see, and when the owner asks for ideas. Do not use it for a single task.
+Use the idea round for a new product, for a milestone that gives people something new, and when the owner asks for ideas. Do not use it for a single task.
 
 ## Idea Round
 
-1. **The people.** Write half a page: who uses the product, what they like, where and when they use it, what bores or annoys them. Ask the owner for what only the owner knows.
+1. **The people.** Write half a page: who uses the product, what they like, where and when they use it, what bores or annoys them, what they want to be able to do, and what would make them tell somebody about it. Ask the owner for what only the owner knows.
 2. **Two lists of ideas.** Two subagents write them, and neither sees the other list. This is a creative session: be weird and ambitious, no idea is too wild, and nobody filters. Of the three ideas of each voice, one is useful, one is surprising, and one is a little crazy.
    - The team: Kira, Milo, Nova, Sage, Remy and Ivy each write three ideas from their own view.
-   - The people: one voice for each of six very different people from step 1. One of them tries to break everything and loves secrets. One of them wants something beautiful or funny to show. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
+   - The people: one voice for each of six very different people from step 1. One of them tries to break everything and loves secrets. One of them wants something to show: beautiful, funny or impressive. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
 3. **The discussion.** The team gets both lists. It combines the ideas and challenges them, with at least two real disagreements. One round.
-4. **The choice.** One page that the owner reads in two minutes: three to five concepts, each with the benefit, the size and the risk, and the favorite of the team. The owner chooses. In an autonomous team, the Producer takes the favorite if it fits the budget. All other ideas go to the backlog with the label "idea".
+4. **The choice.** One page that the owner reads in two minutes: three to five concepts, each with its moment (who, what they do, what comes back), the benefit, the size and the risk, and the favorite of the team. The favorite is the concept with the strongest moment that fits the budget, not the safest one. The owner chooses. In an autonomous team, the Producer takes the favorite if it fits the budget. All other ideas go to the backlog with the label "idea". Create the label if it is missing.
 
 Name each member of the team. "You are the full team" produces bland consensus. Adjust the personas to the domain.
 
 ### Kira (Product Designer)
-- Thinks about: user delight, accessibility, "would this be fun?"
+- Thinks about: user delight, accessibility, "would people love this?"
 - Tendency: pushes for features that spark joy, pushes back on anything that feels like homework
 
 ### Milo (Experience/Design Perspective)
@@ -39,7 +39,16 @@ Name each member of the team. "You are the full team" produces bland consensus. 
 
 ## Polish Round
 
-If people see the product, hold one polish round after the first version works. The team and the people of the idea round look at the running product. They write what would make it better, as quick, medium or big. The owner chooses. In an autonomous team, the Producer takes the quick ones that fit the budget, in one pull request.
+After version one works, hold one polish round on the running product. It is the work of the team, never a part of the builder's kickoff. Reserve its credits when the build starts: the checks, one small change and its review. Skip it only if the plan has no moment.
+
+1. Fresh helpers on a cheap model, without the plan and the code, try three checks:
+   - **First time.** One gets only the link or the command, and uses the product. Fails if this helper does not reach the moment, or needs more steps or waiting than planned.
+   - **Not plain.** One sees only pictures, a recording or the output, and says what is special. Fails if the answer is not the moment.
+   - **Tenth time.** One repeats the moment ten times, also with a bad connection or wrong input. Fails if something gets lost, or if an effect, a text or a question only costs time.
+2. The team and the people of the idea round use the product, read the results, and write what would make the moment stronger, as quick, medium or big.
+3. The owner chooses. In an autonomous team, the Producer takes what makes the moment strongest and fits the budget, in one pull request. If all checks pass and nobody has a strong idea, the round ends here.
+
+These checks find obstacles. They cannot show that people love the product, so ask the owner to use it first.
 
 ## Short Version
 
