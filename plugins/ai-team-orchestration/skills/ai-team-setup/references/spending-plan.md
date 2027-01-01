@@ -19,6 +19,7 @@ If the page is not available, ask the owner for the vendor and the category. The
 | Designer, for what people see and feel; also the owner's advocate and idea subagents | Standard, from another vendor than the Architect | Medium |
 | Builder | Standard | Low; medium for fixes and user interfaces |
 | Reviewer | Strong, from another vendor than the builder | High, at every budget |
+| Helpers of the polish round, one for each check | Light, if it can use the product and see pictures; otherwise standard | Medium |
 | Producer | Standard; for a large project, also offer a strong one | Medium; low with a small budget |
 | Rescue | Strong, from the vendor of the builder, so that the reviewer stays independent | Medium |
 
@@ -53,8 +54,8 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 | One rescue by a stronger model | 10% | 150 | 1,000 |
 | Reserve | 20% | 300 | 2,000 |
 
-- Measured in a small new project: an idea round 20 to 40, a plan by Architect and Designer 25 to 45, a build 20 to 85, a strong review 20 to 100, depending on the model, and the setup itself about 90. The owner's advocate and the polish round are not measured yet. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
-- Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, and about 500 to 1,500 in a large codebase or with a strong builder.
+- Measured in small projects: an idea round 20 to 40, a plan by Architect and Designer 25 to 100, a build 20 to 85 in a new project and 230 to 350 for a milestone that gives people something new in a live product, a strong review 20 to 125, depending on the model, the checks of a polish round about 40, and the setup itself about 90. In two such milestones, the Producer used about 30% of the spend, more than its share in the table: after a wait of more than a few minutes, each wake-up loads its whole chat again. The owner's advocate is not measured yet. A review has a high fixed cost, because the reviewer loads its instructions and tools first. Thus plan few, big tasks.
+- Estimate the price of one task from the project: about 150 to 250 credits in a small new project with a standard builder, about 330 to 470 for something new in a small live product, and about 500 to 1,500 in a large codebase or with a strong builder.
 - The first finished task calibrates the plan. From then on, the measured cost replaces the estimate. If it is higher, plan fewer tasks.
 - The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.
 - The planned work without the reserve is 80% of the budget. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.

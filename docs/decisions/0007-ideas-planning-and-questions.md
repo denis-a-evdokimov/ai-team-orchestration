@@ -15,6 +15,7 @@
 - Two idea rounds with a short wording found 3 of 6 favorites of the owner each. With "no idea is too wild" and one crazy idea for each voice, two rounds found 4 each. So the strong wording stays.
 - Measured: an open question form stops all turns of a Project in the GitHub Copilot app, with the reports and error notices of its sessions.
 - Measured: a late check of fixes by the old reviewer cost about three times as much as a check by a new reviewer.
+- Measured in a live test of this text (2027-01-01): one start message led to the release of a milestone for 908 AI credits. The product passed 14 of 14 checks. Two judges that took no part gave it 8 of 10 for "I would send it on", and the version before it 5 and 4. The team met 5 of the 10 rules that the test checked, and the goal was 8. Three missed rules were unclear, and two did not reach the worker that needs them. The text is clearer now, but it had no new live test.
 
 ## Options considered
 
@@ -27,11 +28,11 @@
 ## Decision
 
 - **No question form** after the first setup. A decision of the owner is a tracker item with the owner's status, and a question at the end of a chat message. Only the work that needs the answer waits. This replaces the rule of ADR 0006 that a gate is a question in the client.
-- **An idea round** for a new product, a milestone that gives people something new, or on request. The team and six people of the product write two lists that do not see each other. The owner chooses.
+- **An idea round** for a new product, a milestone that gives people something new, or on request. The team and six people of the product write two lists that do not see each other. The owner chooses. All other ideas are one backlog item (added 2027-01-01). Rejected: one item for each idea, because nobody chose them yet.
 - **An Architect plans each milestone,** and a Designer from another vendor decides what people see and feel. The plan has one scope and one user story. The Producer does not judge it. An owner's advocate helps when the goal is unclear.
 - **The moment** (added 2027-01-01). Each plan names the point where a person thinks "now I can do this" or "you must see this". The concept choice, the review and the polish round check it. Nobody makes it smaller silently. The plugin only asks for it, and each project gives its own answer, so the text is not narrow for one domain. Rejected: one promise of the product (it describes the product and not the person, so a plain product passes it); a text for each kind of project (this list never ends); a score for joy by an AI (an AI can only guess it). Evidence: in the live test, two judges that took no part saw only pictures, and both named the boldest idea first.
 - **Builders may improve the look and the controls** inside their task. Findings are a bug, an idea or a wrong plan. A wrong plan, two failed builds or a failed user story lead to one more planning. The second time, the owner decides.
-- **A release needs the user story to pass** on the complete product. One polish round follows, unless the plan has no moment.
+- **A release needs the user story to pass** on the complete product. One polish round follows, unless the plan has no moment. Three helpers do its three checks, one each (added 2027-01-01). Rejected: one helper for all three, because it knows the product after the first check.
 - **A fix check by the same reviewer** only within about 30 minutes. Later, a new reviewer of the same model checks.
 - **An estimate does not stop a worker** (added 2027-01-01). A worker that needs more than its reserved credits finishes its task and reports the real spend. Only the budget of the project, with its brake, stops work. Rejected: a hard credit limit for each worker. Reason: the repository owner saw that estimates are often wrong and that such workers stop working. Two sessions that built this plugin stopped before their last checks.
 
@@ -42,7 +43,7 @@ Rejected: a second model that judges the plan, a quota of ideas, three vendors f
 - Positive: a running team keeps working while a question waits.
 - Positive: the plan says what people will feel and see, and a test of it decides the release.
 - Negative: the client does not mark a waiting question like a form. So the Producer reminds the owner, at most once a day.
-- Negative: an idea round costs 20 to 40 AI credits, and a plan by Architect and Designer 25 to 45, about 10 to 30 more than one planner. The owner's advocate and the polish round are not measured yet.
+- Negative: an idea round costs 20 to 40 AI credits, a plan by Architect and Designer 25 to 100, and the checks of a polish round about 40. The owner's advocate is not measured yet.
 - Negative: the delivery rules change at many points, and a low-cost Producer must follow them.
 
 ## Revisit when

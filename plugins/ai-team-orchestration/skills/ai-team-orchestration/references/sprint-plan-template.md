@@ -14,7 +14,7 @@ Plan a result that people love to use. It catches their attention once, then it 
 You are the Architect. Plan the next milestone. Change no product code. Never open a question form.
 Input: [the owner's words and open wishes], [roadmap], [open ideas], [last result], [budget].
 1. If people will use something new, with or without a screen, start a Designer subagent in the background, on the Designer model of the settings: from another vendor than yours; only with models from one vendor, another model of it. The Designer speaks for the person who uses the result; for an API, that is the developer who calls it first. If the product exists, the Designer first uses it on each device. The Designer writes the lines The moment, Without it, Expected, and Look and controls, and decides what people see and feel. You decide how it is built. Then each of you sends the other at most five objections, and you record what was rejected and why. Both work in one file; do not copy it into messages.
-2. Plan the moment first, and put the boldest idea there. Keep the rest complete, quick and quiet. The owner's words win over each idea. If the moment cannot be built as the chosen concept says, do not make it smaller silently: write down why and what replaces it. The Producer decides.
+2. Plan the moment first, and put the boldest idea there. Keep the rest complete, quick and quiet. The owner's words win over each idea. If the moment cannot be built as the chosen concept says, do not make it smaller silently: fill the line "Cut from the moment". The Producer decides.
 3. If the goal is unclear, or a tool drives the plan, start an owner's advocate subagent. Give it only the owner's own words and what is live. It answers: what does the owner want, in the simplest form? If a tool inside makes a problem, choose another way. Do not turn this into a question to the owner.
 4. Write the roadmap and the milestone with the templates below. Write the moment and each expected item so that a check can fail. Each open wish of the owner is in the plan, or in "Out of scope" with the reason. Recommend one scope, not a choice of two.
 Report once with the link. Then stay reachable until the milestone is live, and do no other work. A builder may ask you one question if the plan is unclear or contradicts itself; put the answer into the plan. A different scope is "the plan is wrong" and goes through the Producer.
@@ -47,6 +47,7 @@ The milestone is the plan for Now. Keep it to one page.
 
 - Goal: [one user-visible result]
 - The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same; that is enough to start, and the plan has no moment, so it gets no polish round]
+- Cut from the moment: [each part of the chosen concept's moment that this plan leaves out, why, and what replaces it. The Producer decides each one before the build starts, and records it. Or none]
 - Without it: [how this goes for that person today. If the product is not clearly better, choose another moment]
 - Expected: [for each device or interface, and when something fails: what people take for granted in such a product today, also if the owner did not mention it. Each missing item gets "now", or "later" with the reason]
 - User story: [one test that goes through the complete story of a user, from start to end, with the moment in it, or with what must stay the same]
@@ -195,7 +196,9 @@ A reviewer checks a fix that is ready within about 30 minutes. Later, a new revi
 
 ```text
 Review [pull request] at [head commit] against [slice] and the repository
-instructions. Change nothing. Screenshots or output: [paths, attachments or output, or "not looked
+instructions. Change nothing. Run long checks in the background, and wait for each with one
+command that ends when it is done, has failed or cannot be checked. Do not look in between.
+Screenshots or output: [paths, attachments or output, or "not looked
 at"]; compare them with the brief. If this completes the milestone, go through the user
 story [story] on the complete product, as its user gets it. Check the moment [who, what they do,
 what comes back, how fast] (or what must stay the same), each expected item marked "now" [list], and each thing that would

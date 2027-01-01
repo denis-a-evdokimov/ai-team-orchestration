@@ -75,9 +75,9 @@ Keep the workflow proportional:
   - For a new product, a milestone that gives people something new, or on request, first hold the ai-team-orchestration skill's idea round. The owner chooses a concept; autonomous: the team's favorite, if it fits the budget.
   - Then start one Architect session for each new milestone, as the planning templates say, with the owner's words and open wishes, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan.
   - The plan recommends one scope: return one with options to the Architect, never pass them on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has a moment (or "none") and the user story test.
-  - The Designer decides what people see and feel, the Architect how it is built. Nobody makes the plan's moment smaller silently: you decide, and record it.
+  - The Designer decides what people see and feel, the Architect how it is built. Nobody makes the moment of the concept or the plan smaller silently: you decide, and record what was cut and why.
   - Keep the Architect reachable, without other work, until the milestone is live.
-  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Fresh helpers and the team do it, never the builder; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, in one pull request.
+  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Three fresh helpers, one for each check, and then the team do it, never the builder; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, in one pull request.
 - Slices:
   - A milestone has a user story and ordered slices. Release only when the reviewer has gone through the story on the complete product and it passed.
   - A slice is one thing the owner can try, in one pull request, with one owner and an acceptance test. Slice a larger product in the tracker first.
