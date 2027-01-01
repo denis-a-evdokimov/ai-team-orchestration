@@ -19,7 +19,7 @@
 ## Options considered
 
 1. Plans: one planner, or an Architect with a Designer for what people see.
-2. Plan quality: a second model that judges the plan, or a user story that the reviewer plays on the product.
+2. Plan quality: a second model that judges the plan, or a user story that the reviewer goes through on the product.
 3. Ideas: a quota of ideas, lists from three vendors, or two lists that do not see each other.
 4. Roles: permanent specialist agents, or roles for short sessions.
 5. Questions: the input request of the client, or a tracker item and the chat.

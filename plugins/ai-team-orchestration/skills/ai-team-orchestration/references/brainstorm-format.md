@@ -42,7 +42,7 @@ Name each member of the team. "You are the full team" produces bland consensus. 
 After version one works, hold one polish round on the running product. It is the work of the team, never a part of the builder's kickoff. Reserve its credits when the build starts: the checks, one small change and its review. Skip it only if the plan has no moment.
 
 1. Fresh helpers on a cheap model, without the plan and the code, try three checks:
-   - **First time.** One gets only the link or the command, and uses the product. Fails if this helper does not reach the moment, or needs more steps or waiting than planned.
+   - **First time.** One gets only the way in that a user gets, for example a link or a command, and uses the product. Fails if this helper does not reach the moment, or needs more steps or waiting than planned.
    - **Not plain.** One sees only pictures, a recording or the output, and says what is special. Fails if the answer is not the moment.
    - **Tenth time.** One repeats the moment ten times, also with a bad connection or wrong input. Fails if something gets lost, or if an effect, a text or a question only costs time.
 2. The team and the people of the idea round use the product, read the results, and write what would make the moment stronger, as quick, medium or big.

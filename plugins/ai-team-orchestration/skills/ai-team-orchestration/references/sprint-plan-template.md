@@ -46,10 +46,10 @@ The milestone is the plan for Now. Keep it to one page.
 ## Plan
 
 - Goal: [one user-visible result]
-- The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same]
+- The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same; that line then counts as the moment]
 - Without it: [how this goes for that person today. If the product is not clearly better, choose another moment]
 - Expected: [for each device or interface, and when something fails: what people take for granted in such a product today, also if the owner did not mention it. Each missing item gets "now", or "later" with the reason]
-- User story: [one test that goes through the complete story of a user, from start to end, with the moment in it]
+- User story: [one test that goes through the complete story of a user, from start to end, with the moment in it, or with what must stay the same]
 - Look and controls: [for each device or interface: what the builder needs for the moment and the expected items]
 - Stored data and running costs: [what is saved, who can read it and how it comes back after a failure, or no stored data; the monthly cost, or no running costs]
 - Shared parts: [each part that parallel tasks share, and its owner; or none]
@@ -61,7 +61,7 @@ The milestone is the plan for Now. Keep it to one page.
 - Ideas: [up to three, each with benefit and size]
 - Out of scope: [new scope that goes to the backlog]
 - Rejected: [what, and why]
-- Done when: all slices are closed and the reviewer has gone through the user story on the complete product, the moment happened as planned, and it passed. When the milestone goes live, whoever decides the demo uses it first.
+- Done when: all slices are closed and the reviewer has gone through the user story on the complete product, the moment happened as planned (or what must stay the same did), and it passed. When the milestone goes live, whoever decides the demo uses it first.
 ```
 
 ## Work Plan
@@ -198,7 +198,7 @@ Review [pull request] at [head commit] against [slice] and the repository
 instructions. Change nothing. Screenshots or output: [paths, attachments or output, or "not looked
 at"]; compare them with the brief. If this completes the milestone, go through the user
 story [story] on the complete product, as its user gets it. Check the moment [who, what they do,
-what comes back, how fast], each expected item marked "now" [list], and each thing that would
+what comes back, how fast] (or what must stay the same), each expected item marked "now" [list], and each thing that would
 annoy people [list from the need]. Write "not tried" if you cannot. Return:
 1. A verdict: accept, fix or escalate. Escalate when the design is wrong.
 2. At most five blocking findings, the most important first. For each: file and

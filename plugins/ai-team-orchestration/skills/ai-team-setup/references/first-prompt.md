@@ -51,7 +51,7 @@ Build the whole idea in one go, and move no part of it to a later milestone. A s
 
 1. An idea round, as the skill describes. [The owner chooses, or: take the team's favorite if it fits the budget.]
 2. Planning, in one Architect session: a `PROJECT_BRIEF.md` of one page with the whole idea, the milestone with its user story, and a decision record only for a choice that is hard to reverse. Before step 3, [the owner approves, or: approve yourself and record the reasons for] the brief and the plan, and [the owner approves, or: approve yourself] the record.
-3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes. Then one review, in which the reviewer goes through the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
+3. One slice, one pull request: skeleton, tests, pipeline and the complete product. The builder looks at it in both sizes, or without a user interface at one real input with its output. Then one review, in which the reviewer goes through the user story. A risky change gets a second one. Publishing to free static hosting alone does not make the change risky; secrets, money, personal data or stored data do.
 4. When the user story passes: one demo of the complete product, and the release to [approved place] after [the owner or the Producer] approves it. The approval of the place includes its first activation. `architecture.md`, one page, goes into the pull request of step 3.
 5. One polish round, as the skill describes.
 

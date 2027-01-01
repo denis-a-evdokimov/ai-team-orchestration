@@ -61,7 +61,7 @@ Keep the workflow proportional:
 
 ## Delivery Rules
 
-- These rules are defaults; a rule of the repository instructions wins.
+- These rules are defaults; repository instructions win.
 - A small, clear change needs no milestone, plan or tracker item, unless the project asks.
 - Name the lane: small (build, test, release), normal (also a short design and the final demo), risky (also an early demo with a spending limit).
 - The repository's "Planning and tracking" section names places, routes, delivery settings and allowed tracker changes; ask before others. If work needs a missing section, suggest the ai-team-setup skill.
@@ -105,8 +105,8 @@ Keep the workflow proportional:
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
   - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, ask at once.
   - The owner decides a demo, unless the settings name the Producer. Record a skipped one as "not tried by the owner", with the proof. At most three demos wait, counting tasks that need one. Stop a preview when its demo is decided.
-  - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until all of them are there.
-  - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment,   gets a second, by another model family than the author's.
+  - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, checks and approvals exist.
+    - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
     - The builder starts the reviewer as a background agent, for a follow-up. It checks a fix that is ready within about 30 minutes of its findings; later, a new reviewer of the same model does, with the findings and the new diff. Same review round.
 - Status:
   - One status note, edited in place: live, merged, tested, implemented, next, needs the owner, and each running session and preview from its start, with links.
