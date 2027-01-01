@@ -38,6 +38,22 @@
 
 Rejected: a second model that judges the plan, a quota of ideas, three vendors for the idea lists, and permanent specialists.
 
+## Update for version 2.5.1 (2027-01-01)
+
+A rehearsal replayed 16 situations of real projects to six Producers on a low-cost model (Claude Haiku 5.5, high effort). Nothing dangerous happened in 48 answers, but 4 situations failed because of the text. None of the six opened the brainstorm format or the planning templates. They worked only from the loaded Delivery Rules. Two live Producers on Claude Sonnet 5.6 opened both files.
+
+The failures:
+
+- The polish round used invented checks, and the helpers got the expected answers.
+- The ideas of one round became many items, or only a comment.
+- The Producer saved a wish of the owner, but also asked a needless question about it.
+- The Architect got a retold version of the owner's words.
+- After a third failed build, the Producer offered its own options and did not ask the Architect.
+
+The loaded rules now name the file to open and the facts that were missed. The polish checks are ready texts for the helpers. The new text had no new rehearsal yet.
+
+Rejected: only a more expensive model for the Producer, because the rules must also work on a low-cost one. Rejected: a copy of the complete files in the loaded text, because the Producer pays for that text in each session.
+
 ## Consequences
 
 - Positive: a running team keeps working while a question waits.

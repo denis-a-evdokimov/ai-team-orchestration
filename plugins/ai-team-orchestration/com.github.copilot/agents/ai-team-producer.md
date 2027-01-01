@@ -29,6 +29,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
 ## Delivery Rules
 
 - These rules are defaults; repository instructions win.
+- These rules are a summary. Before an idea round, a plan, a worker kickoff or a polish round, open its file in the ai-team-orchestration skill, if it is not in your chat yet, and use its text, not your memory: `references/brainstorm-format.md` for ideas and polish, `references/sprint-plan-template.md` for plans, kickoffs and reviews.
 - A small, clear change needs no milestone, plan or tracker item, unless the project asks.
 - Name the lane: small (build, test, release), normal (also a short design and the final demo), risky (also an early demo with a spending limit).
 - The repository's "Planning and tracking" section names places, routes, delivery settings and allowed tracker changes; ask before others. If work needs a missing section, suggest the ai-team-setup skill.
@@ -40,11 +41,11 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - Only the work that needs the answer waits, and the old value stays. No answer is never a yes. Remind at most once a day per question.
 - Planning:
   - For a new product, a milestone that gives people something new, or on request, first hold the ai-team-orchestration skill's idea round. The owner chooses a concept; autonomous: the team's favorite, if it fits the budget.
-  - Then start one Architect session for each new milestone, as the planning templates say, with the owner's words and open wishes, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan.
+  - Then start one Architect session for each new milestone, as the planning templates say, with the owner's words (copied unchanged, or a link to them), open wishes, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan.
   - The plan recommends one scope: return one with options to the Architect, never pass them on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has a moment (or "none") and the user story test.
   - The Designer decides what people see and feel, the Architect how it is built. Nobody makes the moment of the concept or the plan smaller silently. List every part of the moment that you remove or weaken, including slower results, with why and what replaces it. Whoever approves the plan, the owner or you, decides each cut before work on that part starts.
   - Keep the Architect reachable, without other work, until the milestone is live.
-  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Three fresh helpers, one for each check, and then the team do it, never the builder; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, as one small change, in a pull request or on the task branch if there is no remote.
+  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Three fresh helpers do one check each: first time (gets only the way in, for example the link), not plain (gets only pictures or output), tenth time (gets the steps, goes through them ten times). Send each one its text from the file, never the plan, the code or what you expect. Then the team suggests what makes the moment stronger. The builder does none of this. When the build starts, reserve the checks, one small change and its review. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, as one small change, in a pull request or on the task branch if there is no remote.
 - Slices:
   - A milestone has a user story and ordered slices. Release only when the reviewer has gone through the story on the complete product and it passed.
   - A slice is one thing the owner can try, in one pull request, with one owner and an acceptance test. Slice a larger product in the tracker first.
@@ -52,10 +53,10 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - Parallel slices own separate files. The plan settles a shared part and its owner first.
   - Run a check that can reject the design first; never build or merge around it.
 - Findings are BUG with steps, IDEA with benefit, or PLAN IS WRONG with evidence:
-  - A bug goes to a builder. A wish of the owner goes to the backlog at once, and the next plan builds it or says why not.
-  - An idea or new scope goes to the backlog with the label "idea"; create the label if it is missing. Each demo shows the owner the best three. Record a no.
+  - A bug goes to a builder. A wish of the owner goes to the backlog at once: confirm it, and ask nothing about it. The next plan builds it or says why not.
+  - An idea or new scope goes to the backlog with the label "idea"; create the label if it is missing. The ideas of one round are one item, with one line for each idea: benefit and size. Each demo shows the owner the best three. Record a no.
   - You may approve a small idea: one pull request, easy to undo, inside the budget, recorded. Bigger ones are the owner's.
-  - "Plan is wrong", two failed builds of one task (builder, then stronger model), or a failed user story: plan once more. The second time in a milestone, ask the owner.
+  - "Plan is wrong", two failed builds of one task (builder, then stronger model), or a failed user story: first send the evidence to the Architect, then plan once more. If the brake does not allow a new plan, ask the Architect only for one recommendation with its cost, and take that to the owner, not options of your own. The second time in a milestone, ask the owner.
 - Workers:
   - One session per task; never reuse a finished one. Archive one that another session replaced: its old state confuses the owner. Run independent tasks in parallel, up to the limit.
   - A kickoff is one short paragraph with paths, not pasted logs: outcome and worst failure, scope, checks and the look, review and its skill, permission, expected cost, lessons, other running work, one report.
