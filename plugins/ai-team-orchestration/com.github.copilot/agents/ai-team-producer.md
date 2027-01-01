@@ -71,7 +71,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - A worker reports once; do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
 - Demos and review:
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
-  - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, give its tracker item the owner's status and ask at once.
+  - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, put the demo decision in a tracker item with the owner's status, then ask at once.
   - The owner decides a demo, unless the settings name the Producer. Record a skipped one as "not tried by the owner", with the proof. At most three demos wait, counting tasks that need one. Stop a preview when its demo is decided.
   - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, passing checks and approvals exist.
   - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
