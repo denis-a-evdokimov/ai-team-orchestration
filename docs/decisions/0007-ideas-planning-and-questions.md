@@ -50,7 +50,7 @@ The missed points:
 - The Architect got a retold version of the owner's words.
 - After a third failed build, the Producer offered its own options and did not ask the Architect.
 
-The loaded rules now name the file to open and the facts that were missed. The polish checks are ready texts for the helpers. The new text had no new rehearsal yet.
+The loaded rules now name the file to open and the facts that were missed. The polish checks are ready texts for the helpers. A repeat with this text (commit `7689df3`) passed 13 of 16 situations. The rule was 14, so it did not pass. No answer was dangerous, and the four repaired situations passed. The weak part was the message to the owner: the Producer wrote "Missing: your decision", left out why a part gets smaller or what replaces it, and asked for a demo without a tracker item. The rules now name these facts. The results are in the [Progress issue](https://github.com/denis-a-evdokimov/ai-team-orchestration/issues/15).
 
 Rejected: only a more expensive model for the Producer, because the rules must also work on a low-cost one. Rejected: a copy of the complete files in the loaded text, because the Producer pays for that text in each session.
 

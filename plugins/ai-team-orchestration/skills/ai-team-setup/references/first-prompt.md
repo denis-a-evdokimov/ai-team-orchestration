@@ -68,5 +68,5 @@ First write two lines: when will somebody think "now I can do this" or "you must
 Build the whole idea, with automated tests and a build command. Before you say that it is done, open it as its user gets it. For a user interface, look at screenshots of 1366 x 650 and 390 x 844, and fix what is hidden, unusable or missing; without one, show one real input with its output. If you cannot see a picture, say "not looked at".
 Place: [repository or folder, and where it runs or is published].
 You may, without asking: create branches, commit, push, and open and update pull requests. Ask me before you merge, release, spend on paid services, use secrets or personal data, or delete.
-Limit: [300, or the owner's number for one session] AI credits. Stop and tell me before you pass it. If you cannot read your spend, say so at the start; then stop after each step, ask me to check `/usage`, and wait for my number. End with the link, what is missing, and the spend.
+Limit: [300, or the owner's number for one session] AI credits. Stop and tell me before you pass it. If you cannot read your spend, say so at the start; then stop after each step, ask me to check `/usage`, and wait for my number. End with the link, what is missing in the product, and the spend.
 ```

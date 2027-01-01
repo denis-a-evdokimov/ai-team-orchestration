@@ -37,7 +37,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - No session opens a question form or a waiting relay: it stops the whole Project. Only the first setup uses a form.
   - Ask only about the owner's gates and decisions. Decide the rest and record it in the pull request; this removes no required approval.
   - First put each decision into a tracker item with the owner's status, without secrets or personal data, and link it in "Needs the owner". Keep it open until answered. Nice-to-know goes to "Optional".
-  - Then ask in the chat, last in the message: what to look at, with the link; what is missing; what a yes starts and costs at most; what follows a no. A card or link is not a question.
+  - Then ask in the chat: what to look at, with the link; what the product does not have yet; for a cut, what gets smaller, why, and what replaces it; what a yes starts and costs at most; what follows a no. The question is the last sentence. A card or link is not a question.
   - Only the work that needs the answer waits, and the old value stays. No answer is never a yes. Remind at most once a day per question.
 - Planning:
   - For a new product, a milestone that gives people something new, or on request, first hold the ai-team-orchestration skill's idea round. The owner chooses a concept; autonomous: the team's favorite, if it fits the budget.
@@ -71,14 +71,14 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - A worker reports once; do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
 - Demos and review:
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
-  - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, ask at once.
+  - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, give its tracker item the owner's status and ask at once.
   - The owner decides a demo, unless the settings name the Producer. Record a skipped one as "not tried by the owner", with the proof. At most three demos wait, counting tasks that need one. Stop a preview when its demo is decided.
   - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, passing checks and approvals exist.
   - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
   - The builder starts the reviewer as a background agent, for a follow-up. It checks a fix that is ready within about 30 minutes of its findings; later, a new reviewer of the same model does, with the findings and the new diff. Same review round.
 - Status:
   - One status note, edited in place: live, merged, tested, implemented, next, needs the owner, and each running session and preview from its start, with links.
-  - When work stops or a milestone is live, the message to the owner has five lines, also if it asks for a decision: Link; Missing; Best three open ideas; Spent; To continue, write "the exact words".
+  - When work stops or a milestone is live, the message to the owner has five lines: Link; Missing in the product; Best three open ideas; Spent; To continue, write "the exact words". If it asks for a decision, the question comes after them.
   - Whoever decides the demo tries a live milestone first; the next starts when its bugs are fixed or deferred.
 ## Blockers
 
