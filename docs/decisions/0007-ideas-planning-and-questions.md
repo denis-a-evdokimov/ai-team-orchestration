@@ -15,7 +15,7 @@
 - Two idea rounds with a short wording found 3 of 6 favorites of the owner each. With "no idea is too wild" and one crazy idea for each voice, two rounds found 4 each. So the strong wording stays.
 - Measured: an open question form stops all turns of a Project in the GitHub Copilot app, with the reports and error notices of its sessions.
 - Measured: a late check of fixes by the old reviewer cost about three times as much as a check by a new reviewer.
-- Measured in a live test of this text (2027-01-01): one start message led to the release of a milestone for 908 AI credits. The product passed 14 of 14 checks. Two judges that took no part gave it 8 of 10 for "I would send it on", and the version before it 5 and 4. The team met 5 of the 10 rules that the test checked, and the goal was 8. Three missed rules were unclear, and two did not reach the worker that needs them. The text is clearer now, but it had no new live test.
+- Measured in a live test of the prior wording (2027-01-01): one start message led to the release of a milestone for 908 AI credits. The product passed 14 of 14 checks. Two judges that took no part gave it 8 of 10 for "I would send it on", and the version before it 5 and 4. The team met 5 of the 10 rules that the test checked, and the goal was 8. Three missed rules were unclear, and two did not reach the worker that needs them. The text is clearer now, but it had no new live test.
 
 ## Options considered
 

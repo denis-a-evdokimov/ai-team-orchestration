@@ -64,7 +64,7 @@ The owner requires these models and efforts. Set them explicitly for each sessio
 | Producer | [name] | [effort] |
 | Builder | [name] | [low; medium for fixes and user interfaces] |
 | Reviewer of each pull request, in a subagent, [from another vendor than the builder, or: another model of the same vendor, or: the only model] | [name] | [high] |
-| Helpers of the polish round, one subagent for each check | [name of a light model] | [medium] |
+| Helpers of the polish round, one subagent for each check | [name; a light model that can do the check, or a standard model] | [medium] |
 | Rescue after one build and one fix | [name, or: none, report blocked] | [effort] |
 
 - Budget: [number] AI credits for [milestone], counted from [UTC time of the approval].
