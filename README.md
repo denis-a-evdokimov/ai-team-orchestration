@@ -196,7 +196,7 @@ Adapt role personalities and project perspectives as needed. QA and independent 
 
 ## Versions
 
-Version 2.5.1 fixes text after a rehearsal with a low-cost Producer: the Delivery Rules now say which skill file to open before an idea round, a plan, a worker kickoff or a polish round, and they name the facts that were missed.
+Version 2.5.1 fixes text after a rehearsal with a low-cost Producer: the Delivery Rules now say which skill file to open before an idea round, a plan, a worker kickoff or a polish round, and they name the facts that were missed. Each message to the owner and each worker report now has at most 80 words.
 
 Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. In the app, one Project does the setup and then becomes the Producer. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers. [ADR 0007](./docs/decisions/0007-ideas-planning-and-questions.md) records the idea round, the planning session and the questions to the owner.
 

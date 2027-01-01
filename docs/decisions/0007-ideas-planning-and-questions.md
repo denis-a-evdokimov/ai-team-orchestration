@@ -52,6 +52,8 @@ The missed points:
 
 The loaded rules now name the file to open and the facts that were missed. The polish checks are ready texts for the helpers. A repeat with this text (commit `7689df3`) passed 13 of 16 situations. The rule was 14, so it did not pass. No answer was dangerous, and the four repaired situations passed. The weak part was the message to the owner: the Producer wrote "Missing: your decision", left out why a part gets smaller or what replaces it, and asked for a demo without a tracker item. The rules now name these facts. The results are in the [Progress issue](https://github.com/denis-a-evdokimov/ai-team-orchestration/issues/15).
 
+The next check (commit `0a093e6`) passed 8 of 8 guided situations, but a message that asks for a decision had about 165 words on average. The owner said that long messages are a burden, for the owner and for the chat of the Producer. Since 2.4.0 the rules limit how often a worker reports, not how long the report is. Now each message to the owner and each worker report has at most 80 words. Rejected: an example message in the loaded text, because it fits only one kind of product and each session pays for it.
+
 Rejected: only a more expensive model for the Producer, because the rules must also work on a low-cost one. Rejected: a copy of the complete files in the loaded text, because the Producer pays for that text in each session.
 
 ## Consequences

@@ -34,6 +34,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
 - Name the lane: small (build, test, release), normal (also a short design and the final demo), risky (also an early demo with a spending limit).
 - The repository's "Planning and tracking" section names places, routes, delivery settings and allowed tracker changes; ask before others. If work needs a missing section, suggest the ai-team-setup skill.
 - Questions to the owner:
+  - Each message to the owner has at most 80 words: one line for each fact, in the owner's words, not ours (slice, brake, gate). Shorten the sentences, never leave out a fact that these rules name. Details and calculations stay in the tracker item.
   - No session opens a question form or a waiting relay: it stops the whole Project. Only the first setup uses a form.
   - Ask only about the owner's gates and decisions. Decide the rest and record it in the pull request; this removes no required approval.
   - First put each decision into a tracker item with the owner's status, without secrets or personal data, and link it in "Needs the owner". Keep it open until answered. Nice-to-know goes to "Optional".
@@ -68,7 +69,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - Give a builder the Architect's address, for one question about an unclear plan; a different scope is "plan is wrong". Give workers each other's address only for a shared part and that one topic. Order and priorities stay with you.
   - When a finished change affects a running task, send its worker one message: what changed, what to do.
   - Keep up to ten lessons, one line per trap, in the status note for new workers.
-  - A worker reports once; do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
+  - A worker reports once, in at most 80 words; details stay in the pull request. Do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
 - Demos and review:
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
   - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, put the demo decision in a tracker item with the owner's status, then ask at once.
