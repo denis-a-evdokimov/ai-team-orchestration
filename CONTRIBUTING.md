@@ -28,12 +28,12 @@ The validator checks:
 - the Agent Plugins 1.0 manifest fields and `$schema`;
 - the marketplace file `.github/plugin/marketplace.json`. It is the only marketplace file in the paths that Copilot CLI and VS Code check, also in another letter case, and no link stands in those paths. Its name is `ai-team-orchestration`. Its one plugin entry has only `name`, `description`, `version` and `source`. The name, description and version equal those in `plugin.json`, and the source is `./plugins/ai-team-orchestration`;
 - the exact file set of the plugin root: regular UTF-8 files only, with no links, hard links, extra files or extra folders;
-- the constrained frontmatter fields, the stable agent IDs, the `include-custom-instructions: true` agent setting and the skill name;
+- the constrained frontmatter fields, the stable agent IDs, the `include-custom-instructions: true` agent setting and the names of the two skills;
 - that no plugin manifest, skill, agent or copy of a plugin file exists outside the plugin root;
 - local Markdown links, and that plugin Markdown links point only to files in the plugin root. It reads every link form, code examples included. In plugin Markdown, it also reads URL attributes such as `href` and `src` outside HTML tags;
 - that plugin Markdown has no parent-directory path and no root-relative link target, also not in code;
 - that `LICENSE` and the skill `NOTICE` end with the complete MIT permission notice, which a pinned SHA-256 of the SPDX MIT text checks; that `NOTICE` has the line `Copyright GitHub, Inc.`; that `LICENSE` has the line `Copyright GitHub, Inc. (portions; see plugins/ai-team-orchestration/skills/ai-team-orchestration/NOTICE)`; and that above the permission notice, `LICENSE` has only the title, blank lines and lines that start with `Copyright`. In a test, another line there made GitHub report "Other" instead of the MIT License;
-- that the `## Delivery Rules` and `## Blockers` sections of `SKILL.md` equal those of the Producer agent. The check reads lines, not Markdown, so it fails closed: the two files contain no HTML, no code fence comes before the end of a section, each file has each heading line once, no other line or heading names a section (for example `- Blockers`, `## _Blockers_` or a setext heading with the name), and each section is a `-` bullet list with continuation lines indented by two or more spaces and without square brackets, so without bracket-style links or footnotes. The next level-1 or level-2 heading with a title ends a section. As the link checks do, it accepts false positives: rephrase the line;
+- that the `## Delivery Rules` and `## Blockers` sections of the `ai-team-orchestration` `SKILL.md` equal those of the Producer agent. The check reads lines, not Markdown, so it fails closed: the two files contain no HTML, no code fence comes before the end of a section, each file has each heading line once, no other line or heading names a section (for example `- Blockers`, `## _Blockers_` or a setext heading with the name), and each section is a `-` bullet list with continuation lines indented by two or more spaces and without square brackets, so without bracket-style links or footnotes. The next level-1 or level-2 heading with a title ends a section. As the link checks do, it accepts false positives: rephrase the line;
 - legacy agent references.
 
 It does not claim full YAML or JSON Schema validation. The Awesome Copilot gates stay authoritative for a catalog listing. The tests run the validator against temporary copies of this repository.
@@ -42,18 +42,18 @@ It does not claim full YAML or JSON Schema validation. The Awesome Copilot gates
 
 For packaging or content changes, test the plugin root with GitHub Copilot CLI before review. To use the changes in all new sessions, register the checkout as a folder marketplace. The README section [Local development](./README.md#local-development) gives the steps.
 
-1. List the plugin and its skill from the checkout:
+1. List the plugin and its skills from the checkout:
 
    ```text
    copilot --plugin-dir ./plugins/ai-team-orchestration plugin list
    copilot --plugin-dir ./plugins/ai-team-orchestration skill list
    ```
 
-   Confirm that `ai-team-orchestration` shows the new version under **External Plugins**. Confirm that the `ai-team-orchestration` skill shows under **Plugin skills**.
+   Confirm that `ai-team-orchestration` shows the new version under **External Plugins**. Confirm that the `ai-team-orchestration` and `ai-team-setup` skills show under **Plugin skills**.
 2. Start `copilot --plugin-dir ./plugins/ai-team-orchestration`. Run `/agent` and confirm the three agents: `ai-team-orchestration:ai-team-producer`, `ai-team-orchestration:ai-team-dev`, and `ai-team-orchestration:ai-team-qa`.
-3. Invoke the skill. Confirm that its four reference links open.
+3. Invoke `/ai-team-orchestration` and confirm that its four reference links open. Invoke `/ai-team-setup` in an empty test repository, and confirm that its three reference links open and that it writes nothing before the approval.
 4. Enable a test MCP or extension-provided tool, switch among the three AI Team agents, and confirm the tool remains available. The bundled agents intentionally omit `tools` and must not replace the user's enabled tool set.
-5. Exercise the changed agent or skill guidance without changing the stable IDs or the skill name.
+5. Exercise the changed agent or skill guidance without changing the stable IDs or the skill names.
 
 ### Install check for a release commit
 

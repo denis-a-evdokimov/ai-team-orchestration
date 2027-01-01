@@ -22,6 +22,7 @@ import { sectionCopyErrors } from './section-copy.mjs';
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AGENTS = ['com.github.copilot', 'agents'];
 const SKILL = ['skills', 'ai-team-orchestration'];
+const SETUP_SKILL = ['skills', 'ai-team-setup'];
 
 function createRepositoryCopy(context) {
   const targetRoot = mkdtempSync(path.join(tmpdir(), 'ai-team-validate-'));
@@ -180,14 +181,15 @@ test('validator enforces the three stable agent IDs and file names', async (cont
 });
 
 test('validator enforces the skill identity and frontmatter', async (context) => {
-  for (const [name, oldText, newText, pattern] of [
-    ['another name', 'name: ai-team-orchestration', 'name: ai-team', /must match folder name/],
-    ['quoted name', 'name: ai-team-orchestration', "name: 'ai-team-orchestration'", /name line must be exactly "name: ai-team-orchestration"/],
-    ['extra field', "description: 'Bootstrap", "tools: []\ndescription: 'Bootstrap", /unsupported frontmatter field "tools"/],
+  for (const [name, skill, oldText, newText, pattern] of [
+    ['another name', SKILL, 'name: ai-team-orchestration', 'name: ai-team', /must match folder name/],
+    ['quoted name', SKILL, 'name: ai-team-orchestration', "name: 'ai-team-orchestration'", /name line must be exactly "name: ai-team-orchestration"/],
+    ['extra field', SKILL, "description: 'Bootstrap", "tools: []\ndescription: 'Bootstrap", /unsupported frontmatter field "tools"/],
+    ['setup skill with the name of the other skill', SETUP_SKILL, 'name: ai-team-setup', 'name: ai-team-orchestration', /must match folder name "ai-team-setup"/],
   ]) {
     await context.test(name, (subtest) => {
       const targetRoot = createRepositoryCopy(subtest);
-      mutateText(pluginPath(targetRoot, ...SKILL, 'SKILL.md'), oldText, newText);
+      mutateText(pluginPath(targetRoot, ...skill, 'SKILL.md'), oldText, newText);
       assertRejected(targetRoot, pattern);
     });
   }
@@ -485,6 +487,16 @@ test('validator keeps the installed file set exact', async (context) => {
     const targetRoot = createRepositoryCopy(subtest);
     rmSync(pluginPath(targetRoot, ...SKILL, 'references', 'anti-patterns.md'));
     assertRejected(targetRoot, /references\/anti-patterns\.md is missing or is not a regular file/);
+  });
+  await context.test('missing reference of the setup skill', (subtest) => {
+    const targetRoot = createRepositoryCopy(subtest);
+    rmSync(pluginPath(targetRoot, ...SETUP_SKILL, 'references', 'first-prompt.md'));
+    assertRejected(targetRoot, /skills\/ai-team-setup\/references\/first-prompt\.md is missing or is not a regular file/);
+  });
+  await context.test('reference in the folder of the other skill', (subtest) => {
+    const targetRoot = createRepositoryCopy(subtest);
+    copyFile(pluginPath(targetRoot, ...SKILL, 'references', 'anti-patterns.md'), pluginPath(targetRoot, ...SETUP_SKILL, 'references', 'anti-patterns.md'));
+    assertRejected(targetRoot, /skills\/ai-team-setup\/references\/anti-patterns\.md is not part of the plugin file set/);
   });
   await context.test('missing third-party notice', (subtest) => {
     const targetRoot = createRepositoryCopy(subtest);

@@ -3,22 +3,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PLUGIN_NAME = 'ai-team-orchestration';
-export const SKILL_NAME = 'ai-team-orchestration';
 export const PLUGIN_ROOT_PATH = `plugins/${PLUGIN_NAME}`;
 export const PLUGIN_ROOT = path.join(REPO_ROOT, ...PLUGIN_ROOT_PATH.split('/'));
 export const AGENTS_PATH = 'com.github.copilot/agents';
-export const SKILL_PATH = `skills/${SKILL_NAME}`;
+// The skill that shares sections with the Producer agent and carries the third-party notice.
+export const SKILL_PATH = 'skills/ai-team-orchestration';
 export const EXPECTED_AGENT_IDS = Object.freeze([
   'ai-team-dev',
   'ai-team-producer',
   'ai-team-qa',
 ]);
-const SKILL_REFERENCES = Object.freeze([
-  'anti-patterns.md',
-  'brainstorm-format.md',
-  'project-brief-template.md',
-  'sprint-plan-template.md',
-]);
+// Each skill is the folder skills/<name> with SKILL.md and these references.
+const SKILL_REFERENCES = Object.freeze({
+  'ai-team-orchestration': [
+    'anti-patterns.md',
+    'brainstorm-format.md',
+    'project-brief-template.md',
+    'sprint-plan-template.md',
+  ],
+  'ai-team-setup': [
+    'first-prompt.md',
+    'settings-template.md',
+    'spending-plan.md',
+  ],
+});
+export const EXPECTED_SKILL_NAMES = Object.freeze(Object.keys(SKILL_REFERENCES));
 // The MIT notice of github/awesome-copilot for the material that github/awesome-copilot#2946 added to
 // the references. It stays in the skill folder, because a skill install copies only that folder.
 export const SKILL_NOTICE = `${SKILL_PATH}/NOTICE`;
@@ -27,8 +36,10 @@ export const PLUGIN_FILES = Object.freeze([
   'README.md',
   'plugin.json',
   ...EXPECTED_AGENT_IDS.map((id) => `${AGENTS_PATH}/${id}.md`),
-  `${SKILL_PATH}/SKILL.md`,
-  ...SKILL_REFERENCES.map((fileName) => `${SKILL_PATH}/references/${fileName}`),
+  ...Object.entries(SKILL_REFERENCES).flatMap(([name, references]) => [
+    `skills/${name}/SKILL.md`,
+    ...references.map((fileName) => `skills/${name}/references/${fileName}`),
+  ]),
   SKILL_NOTICE,
 ].sort());
 export const PLUGIN_DIRECTORIES = new Set(PLUGIN_FILES.flatMap((file) => {

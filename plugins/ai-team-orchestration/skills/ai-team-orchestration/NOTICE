@@ -9,8 +9,6 @@ The material is in these parts of the reference files:
 
 - references/anti-patterns.md: the sections "Role responsibilities
   (Do / Don't)" and "Decision logging guidance".
-- references/brainstorm-format.md: the section "Sample agent prompts
-  (minimal)".
 - references/project-brief-template.md: the sections "Onboarding checklist
   (add to brief)" and "Where to record decisions".
 - references/sprint-plan-template.md: in "Acceptance Criteria", the example

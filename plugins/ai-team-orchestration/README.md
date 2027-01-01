@@ -14,14 +14,16 @@ Run a lightweight, role-separated AI development team with flexible tools, devel
 
 The agents intentionally omit `tools` and `model` frontmatter. They inherit the developer's enabled built-in, MCP, and extension tools and use the developer-selected model. Role boundaries remain in the instructions and normal permission and approval controls.
 
-### Skill
+### Skills
+
+`/ai-team-setup` prepares a repository once, and changes its settings later. See [Set Up a Project](#set-up-a-project).
 
 `/ai-team-orchestration` provides:
 
-- delivery rules for cost, speed, independent work, and milestones;
-- planning templates: the planning and tracking section, milestones, work plans, status notes, and handovers;
+- delivery rules for cost, speed, independent work, demos, and milestones;
+- planning templates: the planning session, milestones, work plans, status notes, handovers, worker kickoffs, and review requests;
 - a concise project brief template;
-- brainstorm guidance with distinct perspectives;
+- formats for the idea round, the polish round and other brainstorms with distinct perspectives;
 - practical anti-patterns for multi-agent work.
 
 ## Default Workflow
@@ -31,6 +33,56 @@ Plan -> Implement -> Test -> optional review or QA -> Merge -> update project st
 ```
 
 Use the lightest process that fits the work. Small changes can proceed directly; substantial or risky changes benefit from a short plan, independent review, or dedicated QA.
+
+## Set Up a Project
+
+### In the GitHub Copilot app
+
+1. Next to **Projects** in the sidebar, click **+**. The app first asks for the kind of work: choose the one for parallel tasks. Then it asks for the source: add your repository. It can be empty. If it has code but no instructions for agents, run `/init` in a session of the repository first.
+2. Type `/ai-team-setup`, with your idea after it if you like, and send it.
+3. Answer the questions, at most six. The last one shows a spending plan and all files. Nothing is written before you approve.
+4. The Project starts one small session, "AI team setup", that writes and commits these files. In a repository with existing work, it opens a pull request, and you merge it.
+5. Select the model and the effort that the Project names for the Producer. Then write `start`. The same Project is now the Producer.
+6. Answer its questions in the chat. At the guided level, you first choose a concept. Then you approve the brief, the plan and the first decision record.
+
+To continue with a new Producer, create a new Project with the same repository, and write the restart sentence that setup gave you, for example `Follow docs/start-prompt.md in the repository of this Project.`
+
+We did not test these steps in the app yet. A Project is a preview feature of the app.
+
+### In Copilot CLI or in a repository session
+
+1. Open a session in your repository, or in an empty folder. If the repository has code but no instructions for agents, run `/init` first.
+2. Run `/ai-team-setup`. The command list of Copilot CLI shows it as `/ai-team-orchestration:ai-team-setup`. It reads the repository, asks at most six questions, and shows a spending plan and one diff. It writes nothing before you approve.
+3. Make sure that the files are on the default branch. In a repository with existing work, setup opens a pull request, and you merge it. Without a remote, setup commits to the branch that you approve.
+4. Start the Producer with the first prompt that setup prints. Use a new Project in the GitHub Copilot app, or a Copilot CLI session.
+5. Answer the Producer's questions in the chat. At the guided level, you first choose a concept. Then you approve the brief, the plan and the first decision record.
+
+### Your settings
+
+You first choose between one ordinary session, a guided team and an autonomous team. For a small product, for example one screen, no accounts, no stored data and one release, setup recommends one ordinary session. In a test with the same small browser game, [one ordinary session](https://github.com/denis-a-evdokimov/break-the-wall-solo) used 130 AI credits and passed 14 of 14 checks, and [a guided team](https://github.com/denis-a-evdokimov/break-the-wall) used 1,173 and passed 10. If you choose one session, setup writes no files and prints one prompt for it. A team pays off when the product has several features, needs reviews and releases over time, or must continue without one long chat.
+
+For a team, you choose the control level:
+
+| Gate | Autonomous | Guided (default) |
+|---|---|---|
+| Brief, milestone goal and plan | Producer | You |
+| Design | Producer | You, if it is hard to reverse |
+| Demo | Producer, with recorded proof | You |
+| Merge, and spending within the budget | Producer | Producer |
+| Release to the approved place | Producer | You |
+| More budget, paid services, secrets, personal data, deletion, a new public place | You | You |
+
+- **Permission.** The settings let agents create branches, commit, push, and open and update pull requests for approved tasks, without asking. This includes no gate.
+- **Your skills.** Setup lists your own skills that fit a job, for example review or tests, and you can remove one. The kickoff of a task names them. Your settings win over a skill for gates, models, budget and the number of reviewers in each round, by default one.
+- **Ideas and planning.** For a new product, or a milestone that gives people something new, the team first collects ideas and offers you a few concepts, each with its moment: the point where a person thinks "now I can do this" or "you must see this". Then one Architect session plans the milestone, with the moment and a user story that must pass before a release. After version one works, one polish round follows, unless the plan has no moment.
+- **Small products.** Milestone 1 is the whole idea, in one pull request with one review and one demo.
+- **The look.** Before the review, the builder looks at the product in a laptop and a phone size.
+- **Budget.** Setup proposes 1,500 AI credits for a small product and 5,000 for one with stored data or accounts. You approve the credits for a milestone. The Producer measures the spend before each new worker, starts nothing new at 80%, and stops at 100%. This brake is an instruction, not a technical limit. The measured number uses list prices, so the usage page of your plan can show a different one. For a hard limit, set an [AI credits budget](https://docs.github.com/en/billing/how-tos/set-up-budgets) for your account. If agents cannot measure the spend in your client, setup offers no autonomous team.
+- **Models.** The plugin names no model. Setup sorts the models that you have, and you confirm the names, also for the Architect and the Designer. A reviewer from another vendor than the builder checks each pull request. If your models are all from one vendor, another model of that vendor reviews, and a risky change waits for you.
+- **Workers.** Up to three workers run at the same time, when tasks are independent.
+- **Progress.** One status note says what is live, what is next, what it cost, what needs you, and which sessions and previews run, with links. The team never opens a question form, which would stop the whole project. Each decision that you owe is an item in your tracker and a question at the end of a chat message. When work stops or a milestone is live, the message to you gives the link, what is missing, the best three open ideas, the spend and the words that continue the work, also if it asks for a decision.
+
+Run `/ai-team-setup` again to change a setting. To continue with a new Producer in Copilot CLI, paste the same first prompt.
 
 ## Planning and Tracking
 
@@ -46,9 +98,9 @@ The plugin does not choose where your work state lives. Add a **Planning and tra
 | Decision | The pull request, and decision records in the repository | `gh` for the pull request; Git for the records |
 | Bug | A GitHub issue with the `bug` label | `gh` |
 
-A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, the decisions that only you make, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. The [planning templates](./skills/ai-team-orchestration/references/sprint-plan-template.md) have a template for the section.
+A project board, Jira, Azure Boards or files in the repository work in the same way, through a command-line tool or an MCP server. The section also lists the tracker changes that agents may make without asking, and your delivery settings: who decides each gate, your model and effort policy, your budget and its cost source, and the maximum number of parallel workers. `/ai-team-setup` writes the section. You can also fill its [template](./skills/ai-team-setup/references/settings-template.md) yourself.
 
-If the section is missing, the Producer proposes one from what the repository already uses, and you confirm it once. Knowledge that changes with the code, such as the architecture and decision records, stays in the repository. A team agent that runs as a subagent gets the section only in clients that give it the repository instructions. See [Delegation and Repository Instructions](#delegation-and-repository-instructions).
+If the section is missing, the Producer suggests `/ai-team-setup` or proposes a section from what the repository already uses, and you confirm it once. Knowledge that changes with the code, such as the architecture and decision records, stays in the repository. A team agent that runs as a subagent gets the section only in clients that give it the repository instructions. See [Delegation and Repository Instructions](#delegation-and-repository-instructions).
 
 ## Quick Start
 
@@ -111,4 +163,4 @@ The Dev and Producer instructions also tell these agents to read the repository 
 
 ## Origin
 
-The plugin grew from [Arcade After Dark](https://github.com/denis-a-evdokimov/guess-and-get), a multi-agent project built with distinct planning, implementation, design, and QA perspectives.
+The plugin grew from Arcade After Dark, a multi-agent project built with distinct planning, implementation, design, and QA perspectives. A public example of the same team is [get-and-see](https://github.com/denis-a-evdokimov/get-and-see), a tool that copies photos from an iPhone to a Windows PC. Its [brainstorms](https://github.com/denis-a-evdokimov/get-and-see/tree/main/docs/brainstorm) show how the team works.

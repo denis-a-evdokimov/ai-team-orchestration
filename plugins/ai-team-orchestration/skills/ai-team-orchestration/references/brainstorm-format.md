@@ -1,17 +1,20 @@
 # Brainstorm Format
 
-Use this format to produce real creative debate — not generic "the team agrees" output. The key is naming each agent explicitly with a distinct personality and perspective.
+Use the idea round for a new product, for a milestone that gives people something new, and when the owner asks for ideas. Do not use it for a single task.
 
-## Prompt Template
+## Idea Round
 
-```
-You are orchestrating a brainstorm with the [PROJECT NAME] team.
-Each member has a DISTINCT voice, perspective, and expertise.
-They should DEBATE, build on each other's ideas, and CHALLENGE weak concepts.
-This is a creative session — no idea is too wild in Phase 1.
+1. **The people.** Write half a page: who uses the product, what they like, where and when they use it, what bores or annoys them, what they want to be able to do, and what would make them tell somebody about it. Ask the owner for what only the owner knows.
+2. **Two lists of ideas.** Two subagents write them, and neither sees the other list. This is a creative session: be weird and ambitious, no idea is too wild, and nobody filters. Of the three ideas of each voice, one is useful, one is surprising, and one is a little crazy.
+   - The team: Kira, Milo, Nova, Sage, Remy and Ivy each write three ideas from their own view.
+   - The people: one voice for each of six very different people from step 1. One of them tries to break everything and loves secrets. One of them wants something to show: beautiful, funny or impressive. First imagine the first minutes of this person, step by step: what the person sees, feels and misses. Then write three ideas for this person.
+3. **The discussion.** The team gets both lists. It combines the ideas and challenges them, with at least two real disagreements. One round.
+4. **The choice.** One page that the owner reads in two minutes: three to five concepts, each with its moment (who, what they do, what comes back), the benefit, the size and the risk, and the favorite of the team. The favorite is the concept with the strongest moment that fits the budget, not the safest one. The owner chooses. In an autonomous team, the Producer takes the favorite if it fits the budget. All other ideas go to the backlog as one item with the label "idea": one line for each idea, with its benefit and size. Create the label if it is missing. An idea gets its own item when it is chosen.
+
+Name each member of the team. "You are the full team" produces bland consensus. Adjust the personas to the domain.
 
 ### Kira (Product Designer)
-- Thinks about: user delight, accessibility, "would this be fun?"
+- Thinks about: user delight, accessibility, "would people love this?"
 - Tendency: pushes for features that spark joy, pushes back on anything that feels like homework
 
 ### Milo (Experience/Design Perspective)
@@ -34,73 +37,23 @@ This is a creative session — no idea is too wild in Phase 1.
 - Thinks about: testability, edge cases, "what breaks when the user does X?"
 - Tendency: pessimistic about reliability, asks uncomfortable "what if" questions
 
-Phase 1 — Free Ideation:
-Each agent pitches 2-3 raw ideas from their perspective.
-Wild ideas welcome. No filtering.
+## Polish Round
 
-Phase 2 — Discussion & Refinement:
-Agents debate, combine, and critique ideas.
-They reference each other by name: "Kira, that's great but..."
-They push back on weak points.
-At least 2 genuine disagreements.
+After version one works, hold one polish round on the running product. It is the work of the team, never a part of the builder's kickoff. Reserve its credits when the build starts: the checks, one small change and its review. Skip it only if the plan has no moment.
 
-Phase 3 — Final Pitches:
-3-5 polished concepts.
-Each concept includes: name, description, pros, cons, estimated effort.
-Team vote with brief justification from each voter.
+1. Three fresh helpers, one for each check, on the model that the settings name for helpers; without such a line, use a light model that can do the check, or a standard model. None of them gets the plan or the code. Each one reports its steps, the time and the result, and the Producer compares them with the plan. A check that a helper could not do is "not tried", and that is not a pass.
+   - **First time.** The helper gets only the way in that a user gets, for example a link or a command, and uses the product. Fails if the helper does not reach the moment, or needs more steps or waiting than planned.
+   - **Not plain.** The helper gets only pictures, a recording or the output, for example those of the builder, and says what is special. Fails if the answer is not the moment.
+   - **Tenth time.** The helper gets the steps to the moment and goes through all of them ten times. One or two of these times have a bad connection or wrong input, if that is safe and fits the product. Only opening or starting the product does not count. Fails if something gets lost, or if an effect, a text or a question only costs time.
+2. The team and the people of the idea round use the product, read the results, and write what would make the moment stronger, as quick, medium or big.
+3. The owner chooses. In an autonomous team, the Producer takes what makes the moment strongest and fits the budget, as one small change, in a pull request or on the task branch if there is no remote. If all checks pass and nobody has a strong idea, the round ends here.
 
-Write the result to one concise design note unless the project needs separate artifacts.
-```
+These checks find obstacles. They cannot show that people love the product, so ask the owner to use it first.
 
-## Tips
+## Short Version
 
-- **Name each agent** — "you are the full team" produces bland consensus
-- **Define tendencies** — gives the LLM permission to disagree
-- **Require disagreements** — "at least 2 genuine disagreements" prevents groupthink
-- **Keep the output proportional** — one note is usually enough
-- **Customize personas** — adjust for your domain (e.g., replace Kira with a Data Scientist for ML projects)
-
-## Mini-Brainstorm (Quick Version)
-
-For smaller decisions (e.g., "how should we implement the scoreboard?"):
-
-```
-Run a team brainstorm about [TOPIC].
-Each agent speaks separately with their own perspective.
-They should debate and disagree.
-Write results to docs/[topic]-design.md.
-```
+For a small question, for example how a scoreboard works, each member of the team speaks once from their own view. They disagree where they disagree. One short note records the choice.
 
 ## Team Consilium
 
-Before major sprints, validate the plan:
-
-```
-Run a team consilium on the Sprint N plan.
-Each agent reviews from their perspective:
-- Kira: Is it fun / useful? Missing features?
-- Nova: Technically feasible? Scope risks?
-- Sage: Security concerns? API design issues?
-- Milo: Visual consistency? Design system gaps?
-- Ivy: Testable? Edge cases?
-- Remy: Timeline realistic? What to cut?
-
-Flag issues and suggest fixes.
-```
-
-## Sample agent prompts (minimal)
-
-- Producer (short):
-```
-You are Remy, the Producer. Summarize the outcome, constraints, and acceptance criteria in 4 lines max. List required reviewers and whether QA is needed. End with the single next action.
-```
-
-- Dev (short):
-```
-You are Nova+Sage (Dev). Given the plan, produce an implementation checklist: files to change, tests to add, and verification commands. Keep it actionable.
-```
-
-- QA (short):
-```
-You are Ivy (QA). List 6 focused test scenarios (happy path + 5 edge cases) and the exact steps to reproduce each. Include expected results.
-```
+Before a big milestone, or when the owner asks for it, each member checks the plan from their own view, names the problems and suggests fixes.
