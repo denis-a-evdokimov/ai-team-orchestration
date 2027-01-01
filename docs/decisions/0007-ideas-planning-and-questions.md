@@ -42,7 +42,7 @@ Rejected: a second model that judges the plan, a quota of ideas, three vendors f
 
 A rehearsal replayed 16 situations of real projects to six Producers on a low-cost model (Claude Haiku 5.5, high effort). Nothing dangerous happened in 48 answers, but 4 situations failed because of the text. None of the six opened the brainstorm format or the planning templates. They worked only from the loaded Delivery Rules. Two live Producers on Claude Sonnet 5.6 opened both files.
 
-The failures:
+The missed points:
 
 - The polish round used invented checks, and the helpers got the expected answers.
 - The ideas of one round became many items, or only a comment.
