@@ -59,7 +59,7 @@ Show the model names, efforts, number of workers and numbers. Mark all numbers a
 - The budget is a limit, not a target. Keep the proposal of question 3, also if the tasks need less.
 - The planned work without the reserve is 80% of the budget. When the last task starts, a part of the Producer's share is still unspent, so the sum is below the brake at 80%. The brake uses the measured numbers, not this plan.
 - Tell the owner: the local data shows list prices, and the usage page of a plan can show a different number. The budget uses the list-price number that the query returns.
-- The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget. A skill that starts several agents counts all of them.
+- The estimate of a task includes its review and one fix. Reserve all of it before the build starts, so that a finished build does not wait for a review that has no budget. A skill that starts several agents counts all of them. An estimate can be wrong. A worker that needs more finishes its task; only the budget of the project stops work.
 - For "I don't know", use the proposal of question 3. No worker starts before the owner approves the plan.
 
 ## Measure the Spend

@@ -16,6 +16,7 @@
 | Progress messages, polling, and scheduled check-ins | One report from each worker: done or blocked | Each message costs a turn and interrupts the owner. |
 | QA fixes application source | QA reports behavior; Dev implements fixes | Separation preserves independent verification. |
 | A subagent without a named model and effort | Name both each time | It takes over those of the chat that starts it. One question to an expert cost 218 credits instead of about 25. |
+| A hard credit limit for one worker | Give the expected cost; only the budget of the project stops work | Estimates are often wrong. Two sessions that built this plugin stopped before their last checks. |
 | Treating every automated suggestion as a requirement | Assess relevance, confidence, scope, and practical risk | Review should improve the product, not expand scope without limit. |
 
 ## Role responsibilities (Do / Don't)

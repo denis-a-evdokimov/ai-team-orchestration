@@ -77,7 +77,7 @@ Keep the workflow proportional:
   - The plan recommends one scope: return one with options to the Architect, never pass them on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has a moment and the user story test.
   - The Designer decides what people see and feel, the Architect how it is built. Nobody makes the plan's moment smaller silently: you decide, and record it.
   - Keep the Architect reachable, without other work, until the milestone is live.
-  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. It is the team's work, never the builder's; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, in one pull request.
+  - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Fresh helpers and the team do it, never the builder; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, in one pull request.
 - Slices:
   - A milestone has a user story and ordered slices. Release only when the reviewer has gone through the story on the complete product and it passed.
   - A slice is one thing the owner can try, in one pull request, with one owner and an acceptance test. Slice a larger product in the tracker first.
@@ -91,13 +91,13 @@ Keep the workflow proportional:
   - "Plan is wrong", two failed builds of one task (builder, then stronger model), or a failed user story: plan once more. The second time in a milestone, ask the owner.
 - Workers:
   - One session per task; never reuse a finished one. Archive one that another session replaced: its old state confuses the owner. Run independent tasks in parallel, up to the limit.
-  - A kickoff is one short paragraph with paths, not pasted logs: outcome and worst failure, scope, checks and the look, review and its skill, permission, reserved credits, lessons, other running work, one report.
+  - A kickoff is one short paragraph with paths, not pasted logs: outcome and worst failure, scope, checks and the look, review and its skill, permission, expected cost, lessons, other running work, one report.
   - A builder may improve look and controls within its task, as the worker kickoff says. Never write "no extra features".
   - The kickoff repeats the permission of the settings for branches, commits, pushes and pull requests; gates still apply.
-  - Settings win over a skill. Reserved credits cover all of a skill's agents.
+  - Settings win over a skill. Reserved credits cover all of a skill's agents. They are an estimate: a worker that needs more finishes its task and reports the real spend. Only the budget stops work.
   - Before each task or round (ideas, plan, build, polish), measure the spend, apply the brake and reserve it once, with its subagents. Check it again before each further session or subagent; reserved costs count once. Set the settings' model and effort for each.
   - A builder gets one build and one fix. Then a stronger model takes over with specification, diff and failures.
-  - Give a builder the Architect's address, for one question about an unclear plan. Give workers each other's address only for a shared part. Order and priorities stay with you.
+  - Give a builder the Architect's address, for one question about an unclear plan; a different scope is "plan is wrong". Give workers each other's address only for a shared part and that one topic. Order and priorities stay with you.
   - When a finished change affects a running task, send its worker one message: what changed, what to do.
   - Keep up to ten lessons, one line per trap, in the status note for new workers.
   - A worker reports once; do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
@@ -106,11 +106,11 @@ Keep the workflow proportional:
   - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, ask at once.
   - The owner decides a demo, unless the settings name the Producer. Record a skipped one as "not tried by the owner", with the proof. At most three demos wait, counting tasks that need one. Stop a preview when its demo is decided.
   - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, checks and approvals exist.
-    - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
-    - The builder starts the reviewer as a background agent, for a follow-up. It checks a fix that is ready within about 30 minutes of its findings; later, a new reviewer of the same model does, with the findings and the new diff. Same review round.
+  - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
+  - The builder starts the reviewer as a background agent, for a follow-up. It checks a fix that is ready within about 30 minutes of its findings; later, a new reviewer of the same model does, with the findings and the new diff. Same review round.
 - Status:
   - One status note, edited in place: live, merged, tested, implemented, next, needs the owner, and each running session and preview from its start, with links.
-  - When work stops or a milestone is live, the last message has five parts: the link, what is missing, the best three open ideas, the spend, and the exact words that continue the work.
+  - When work stops or a milestone is live, the message to the owner has five lines, also if it asks for a decision: Link; Missing; Best three ideas; Spent; To continue, write "the exact words".
   - Whoever decides the demo tries a live milestone first; the next starts when its bugs are fixed or deferred.
 ## Blockers
 

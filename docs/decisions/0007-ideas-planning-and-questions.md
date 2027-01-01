@@ -33,6 +33,7 @@
 - **Builders may improve the look and the controls** inside their task. Findings are a bug, an idea or a wrong plan. A wrong plan, two failed builds or a failed user story lead to one more planning. The second time, the owner decides.
 - **A release needs the user story to pass** on the complete product. One polish round follows, unless the plan has no moment.
 - **A fix check by the same reviewer** only within about 30 minutes. Later, a new reviewer of the same model checks.
+- **An estimate does not stop a worker** (added 2027-01-01). A worker that needs more than its reserved credits finishes its task and reports the real spend. Only the budget of the project, with its brake, stops work. Rejected: a hard credit limit for each worker. Reason: the repository owner saw that estimates are often wrong and that such workers stop working. Two sessions that built this plugin stopped before their last checks.
 
 Rejected: a second model that judges the plan, a quota of ideas, three vendors for the idea lists, and permanent specialists.
 
