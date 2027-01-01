@@ -41,7 +41,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
 - Planning:
   - For a new product, a milestone that gives people something new, or on request, first hold the ai-team-orchestration skill's idea round. The owner chooses a concept; autonomous: the team's favorite, if it fits the budget.
   - Then start one Architect session for each new milestone, as the planning templates say, with the owner's words and open wishes, roadmap, open ideas, last result and budget. Do not judge or rewrite its plan.
-  - The plan recommends one scope: return one with options to the Architect, never pass them on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has a moment and the user story test.
+  - The plan recommends one scope: return one with options to the Architect, never pass them on. Then send its links. Guided: the owner approves it. Autonomous: start if it has no open question, fits the budget and has a moment (or "none") and the user story test.
   - The Designer decides what people see and feel, the Architect how it is built. Nobody makes the plan's moment smaller silently: you decide, and record it.
   - Keep the Architect reachable, without other work, until the milestone is live.
   - Hold the skill's polish round once, after version one works and before you say that no work is left, unless the plan has no moment. Fresh helpers and the team do it, never the builder; reserve its credits when the build starts. The owner chooses; autonomous: take what makes the moment stronger and fits the budget, in one pull request.
@@ -72,12 +72,12 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
   - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, ask at once.
   - The owner decides a demo, unless the settings name the Producer. Record a skipped one as "not tried by the owner", with the proof. At most three demos wait, counting tasks that need one. Stop a preview when its demo is decided.
-  - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, checks and approvals exist.
+  - Keep a pull request in draft until its review is recorded and the required checks pass on the exact head commit; a pending or skipped check is not a pass. Mark it ready earlier only if a required check or review needs it, the owner approves it, and a verified merge rule blocks the merge until review, passing checks and approvals exist.
   - An ordinary change gets one review round. A risky or uncertain one, for example in security, privacy, data or deployment, gets a second, by another model family than the author's.
   - The builder starts the reviewer as a background agent, for a follow-up. It checks a fix that is ready within about 30 minutes of its findings; later, a new reviewer of the same model does, with the findings and the new diff. Same review round.
 - Status:
   - One status note, edited in place: live, merged, tested, implemented, next, needs the owner, and each running session and preview from its start, with links.
-  - When work stops or a milestone is live, the message to the owner has five lines, also if it asks for a decision: Link; Missing; Best three ideas; Spent; To continue, write "the exact words".
+  - When work stops or a milestone is live, the message to the owner has five lines, also if it asks for a decision: Link; Missing; Best three open ideas; Spent; To continue, write "the exact words".
   - Whoever decides the demo tries a live milestone first; the next starts when its bugs are fixed or deferred.
 ## Blockers
 

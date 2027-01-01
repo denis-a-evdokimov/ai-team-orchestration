@@ -46,7 +46,7 @@ The milestone is the plan for Now. Keep it to one page.
 ## Plan
 
 - Goal: [one user-visible result]
-- The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same; that line then counts as the moment]
+- The moment: [when does somebody think "now I can do this" or "you must see this"? Write who, what they do, what comes back, and how fast. Without a screen, take the person who needs the result. If nobody will notice the milestone, for example an upgrade, write "none" and what must stay the same; that is enough to start, and the plan has no moment, so it gets no polish round]
 - Without it: [how this goes for that person today. If the product is not clearly better, choose another moment]
 - Expected: [for each device or interface, and when something fails: what people take for granted in such a product today, also if the owner did not mention it. Each missing item gets "now", or "later" with the reason]
 - User story: [one test that goes through the complete story of a user, from start to end, with the moment in it, or with what must stay the same]

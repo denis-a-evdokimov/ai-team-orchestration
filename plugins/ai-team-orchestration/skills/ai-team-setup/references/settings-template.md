@@ -15,7 +15,7 @@ Two presets for a team. The owner can change each gate. Write only the chosen va
 | Release to the approved place | Producer | Owner |
 | More budget, paid services, secrets, personal data, deletion, a new public place | Owner | Owner |
 
-- An autonomous team starts a plan only if it has no open question, fits the budget, and has a moment and the test of the user story.
+- An autonomous team starts a plan only if it has no open question, fits the budget, and has a moment (or "none") and the test of the user story.
 - A named place is not an approved release. Whoever decides the release gate decides each release, also the first one.
 - The approval of a place includes its first activation, for example switching on GitHub Pages. An activation that publishes the product is a release, and it waits for the release gate.
 - If a merge releases automatically, the release gate also applies to that merge. At the guided level, prefer a pipeline that releases with a separate step.
