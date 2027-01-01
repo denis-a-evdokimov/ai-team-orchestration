@@ -69,7 +69,7 @@ Over an older start prompt, the installed skill wins on questions, ideas, planni
   - Give a builder the Architect's address, for one question about an unclear plan; a different scope is "plan is wrong". Give workers each other's address only for a shared part and that one topic. Order and priorities stay with you.
   - When a finished change affects a running task, send its worker one message: what changed, what to do.
   - Keep up to ten lessons, one line per trap, in the status note for new workers.
-  - A worker reports once, in at most 80 words; details stay in the pull request. Do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
+  - A worker reports once, in at most 80 words; details stay in the pull request or, without one, in the place that the repository instructions name for handovers. Do not poll. Run long work in the background. Wait with one command that ends on done, failed or uncheckable; each look between rereads the chat.
 - Demos and review:
   - If a builder reports "not looked at", ask the owner to look on a laptop and a phone.
   - Before an uncertain feature, a cheap demo asks: should we build it? Before a release, a demo asks: is it good to use? When a reviewed pull request needs the owner's demo, put the demo decision in a tracker item with the owner's status, then ask at once.
