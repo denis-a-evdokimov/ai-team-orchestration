@@ -80,7 +80,7 @@ The marketplace file gives the plugin root as a relative source. Thus you get th
 
 ### VS Code
 
-The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.5.0 package.
+The [Awesome Copilot documentation](https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/website/src/content/docs/learning-hub/installing-and-using-plugins.md#browsing-in-vs-code) states that VS Code also has the `awesome-copilot` marketplace by default. Search for `@agentPlugins` in the Extensions view, or run **Chat: Plugins**. For the latest channel, add `denis-a-evdokimov/ai-team-orchestration` to the `chat.plugins.marketplaces` setting, as the [VS Code documentation](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference#_marketplace-source-formats) describes. This repository has not verified VS Code with the version 2.5.1 package.
 
 ### GitHub Copilot app
 
@@ -195,6 +195,8 @@ Keep the stable agent IDs:
 Adapt role personalities and project perspectives as needed. QA and independent review are optional unless repository policy or risk makes them necessary.
 
 ## Versions
+
+Version 2.5.1 fixes text after a rehearsal with a low-cost Producer: the Delivery Rules now say which skill file to open before an idea round, a plan, a worker kickoff or a polish round, and they name the facts that were missed. Each message to the owner and each worker report now has at most 80 words.
 
 Version 2.5.0 adds the `/ai-team-setup` skill. It reads a repository, asks at most six questions, shows one diff, and writes the delivery settings, a status note and the first prompt after one approval. In the app, one Project does the setup and then becomes the Producer. [ADR 0005](./docs/decisions/0005-setup-skill.md) records the skill. [ADR 0006](./docs/decisions/0006-control-levels-budget-and-models.md) records the control levels, the budget brake and the model tiers. [ADR 0007](./docs/decisions/0007-ideas-planning-and-questions.md) records the idea round, the planning session and the questions to the owner.
 
